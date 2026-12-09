@@ -45,7 +45,7 @@ Getting the project ready for ongoing development.
 | F6 | Branch protection on `master` | ✅ | Pull request and passing CI required |
 | F7 | This master plan | ✅ | |
 | F8 | Clear the 38 lint warnings in existing code | ✅ | PR #5. Lint now fails on any warning |
-| F9 | Unique usernames enforced by the database | 📋 | Two simultaneous sign-ups with one name can both succeed today |
+| F9 | Unique usernames enforced by the database | ✅ | PR #7. Unique ignoring case and surrounding spaces |
 | F10 | Bring older docs in line with the code | 📋 | `SETUP_GUIDE.md` and `docs/app-map.md` describe earlier behavior |
 | F11 | Choose a license for the repository | 📋 | None today, and the repository is public |
 | F12 | Verified TLS certificate for the database connection | 📋 | Staging trusts a self-signed certificate |

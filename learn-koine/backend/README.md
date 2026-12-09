@@ -101,3 +101,5 @@ The repository ignores `appsettings.json` for local overrides. Do not commit rea
 - User and verse-score data are stored in PostgreSQL
 - Passwords are hashed with ASP.NET Core's `PasswordHasher` (salted PBKDF2). Older SHA-256 hashes are accepted once at login and upgraded.
 - JWT tokens expire after 24 hours
+- Usernames are unique ignoring case and surrounding whitespace (and Greek final sigma, so `ΖΑΧΑΡΊΑΣ` matches `Ζαχαρίας`). Registration and login trim the name; the stored `Username` keeps the casing the user typed, and `NormalizedUsername` carries a unique index. A registration that loses a race with another for the same name gets the same `400 Username already exists` as the pre-check. The `AddUniqueNormalizedUsername` migration stops with an error naming the clashing usernames if existing accounts collide; it never deletes rows.
+- `dotnet-ef` is a local tool: run `dotnet tool restore` in `learn-koine/`, then `dotnet tool run dotnet-ef ...`. Design-time commands need `ConnectionStrings__DefaultConnection` and `Jwt__Key` set (any values will do for `migrations add`).

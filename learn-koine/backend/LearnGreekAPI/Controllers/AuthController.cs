@@ -1,4 +1,5 @@
 using LearnGreekAPI.Models;
+using LearnGreekAPI.Models.Data;
 using LearnGreekAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
@@ -10,6 +11,8 @@ namespace LearnGreekAPI.Controllers;
 [EnableRateLimiting(RateLimitPolicies.Auth)]
 public class AuthController : ControllerBase
 {
+    private const string DuplicateUsernameMessage = "Username already exists";
+
     private readonly IUserService _userService;
 
     public AuthController(IUserService userService)
@@ -30,13 +33,25 @@ public class AuthController : ControllerBase
             return BadRequest("Password must be at least 8 characters long");
         }
 
-        var existingUser = await _userService.GetUserByUsername(request.Username);
+        var username = request.Username.Trim();
+
+        var existingUser = await _userService.GetUserByUsername(username);
         if (existingUser != null)
         {
-            return BadRequest("Username already exists");
+            return BadRequest(DuplicateUsernameMessage);
         }
 
-        var user = await _userService.CreateUser(request.Username, request.Password);
+        User user;
+        try
+        {
+            user = await _userService.CreateUser(username, request.Password);
+        }
+        catch (DuplicateUsernameException)
+        {
+            // Lost a race with a simultaneous registration of the same name;
+            // answer exactly as the pre-check does.
+            return BadRequest(DuplicateUsernameMessage);
+        }
         var token = _userService.GenerateJwtToken(user);
 
         return Ok(new AuthResponse
