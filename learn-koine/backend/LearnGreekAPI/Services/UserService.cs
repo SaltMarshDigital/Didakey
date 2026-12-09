@@ -4,6 +4,8 @@ using System.Security.Cryptography;
 using System.Text;
 using LearnGreekAPI.Models.Data;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Microsoft.IdentityModel.Tokens;
 using LearnGreekAPI.Models;
 
@@ -22,24 +24,53 @@ public class UserService : IUserService
         _passwordHasher = passwordHasher;
     }
 
-    public Task<User?> GetUserByUsername(string username)
+    /// <summary>
+    /// The form usernames are compared in: surrounding whitespace removed,
+    /// lower-cased, and Greek final sigma (ς) folded to σ so that "ΖΑΧΑΡΊΑΣ"
+    /// matches "Ζαχαρίας". Must stay in step with the backfill in the
+    /// <c>AddUniqueNormalizedUsername</c> migration.
+    /// </summary>
+    public static string NormalizeUsername(string username) =>
+        username.Trim().ToLowerInvariant().Replace('ς', 'σ');
+
+    public async Task<User?> GetUserByUsername(string username)
     {
-        var user = _context.Users.FirstOrDefault(u => u.Username.ToLower() == username.ToLower());
-        return Task.FromResult(user);
+        var normalized = NormalizeUsername(username);
+        return await _context.Users.FirstOrDefaultAsync(u => u.NormalizedUsername == normalized);
     }
+
     public async Task<User> CreateUser(string username, string password)
     {
+        var displayName = username.Trim();
         var user = new User
         {
             Id = Guid.NewGuid(),
-            Username = username,
+            Username = displayName,
+            NormalizedUsername = NormalizeUsername(displayName),
             CreatedAt = DateTime.UtcNow
         };
         user.PasswordHash = _passwordHasher.HashPassword(user, password);
         _context.Users.Add(user);
-        await _context.SaveChangesAsync();
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (IsDuplicateUsername(ex))
+        {
+            // Another registration for the same name won the race past the
+            // controller's pre-check. Leave the context usable.
+            _context.Entry(user).State = EntityState.Detached;
+            throw new DuplicateUsernameException(displayName, ex);
+        }
         return user;
     }
+
+    private static bool IsDuplicateUsername(DbUpdateException ex) =>
+        ex.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: AppDbContext.UsernameUniqueIndex
+        };
 
     public async Task<bool> ValidatePassword(User user, string password)
     {
