@@ -68,6 +68,7 @@ See the [authentication setup guide](SETUP_GUIDE.md) for details.
 - `POST /api/auth/login` - Login with username and password
 - `GET`, `POST /api/VerseScores` and `GET`, `DELETE /api/VerseScores/{verseReference}` - the signed-in user's verse high scores
 - `GET /api/health` - health check
+- `GET /api/v1/content/version`, `GET /api/v1/books` - public read-only Greek content (plan item C3, more endpoints to come)
 
 Details are in the [backend README](backend/README.md#api-endpoints).
 

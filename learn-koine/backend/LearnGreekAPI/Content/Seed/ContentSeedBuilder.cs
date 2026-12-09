@@ -54,7 +54,8 @@ public sealed class ContentSeedBuilder
         return (builder._data, report);
     }
 
-    private static readonly Dictionary<string, string> OsisCodes = new()
+    /// <summary>USFM code → OSIS code for the 27 books; public for the book-alias tests.</summary>
+    public static readonly IReadOnlyDictionary<string, string> OsisCodes = new Dictionary<string, string>
     {
         ["MAT"] = "Matt", ["MRK"] = "Mark", ["LUK"] = "Luke", ["JHN"] = "John", ["ACT"] = "Acts", ["ROM"] = "Rom",
         ["1CO"] = "1Cor", ["2CO"] = "2Cor", ["GAL"] = "Gal", ["EPH"] = "Eph", ["PHP"] = "Phil", ["COL"] = "Col",

@@ -1,5 +1,6 @@
 using System.Text;
 using System.Threading.RateLimiting;
+using LearnGreekAPI.Content.Api;
 using LearnGreekAPI.Content.Seed;
 using LearnGreekAPI.Models;
 using LearnGreekAPI.Services;
@@ -14,6 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container
 builder.Services.AddControllers();
+builder.Services.AddContentApi(); // public read-only content API under /api/v1 (content-api.md)
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -46,7 +48,7 @@ var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowFrontend", policy =>
+    options.AddPolicy(CorsPolicies.AllowFrontend, policy =>
     {
         policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
@@ -120,6 +122,7 @@ if (args.Contains("--migrate"))
 }
 
 app.UseForwardedHeaders();
+app.UseContentApi();
 
 // Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
@@ -128,11 +131,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors("AllowFrontend");
+app.UseCors(CorsPolicies.AllowFrontend);
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 app.MapControllers();
+app.MapContentApiFallback();
 
 // Liveness and database check for deploys and uptime monitors.
 app.MapGet("/api/health", async (AppDbContext db) =>
@@ -145,4 +149,14 @@ app.Run();
 public static class RateLimitPolicies
 {
     public const string Auth = "auth";
+    public const string Content = "content";
 }
+
+public static class CorsPolicies
+{
+    public const string AllowFrontend = "AllowFrontend";
+    public const string PublicContent = "PublicContent";
+}
+
+// Lets the integration tests start the API with WebApplicationFactory<Program>.
+public partial class Program;
