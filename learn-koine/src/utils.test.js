@@ -1,6 +1,9 @@
+import { wordUsages } from "./greek_text/greekLexiconObject";
+import { parseWord } from "./greek_text/parseLexicon";
 import {
   getOrSetHighScore,
   removeHighscore,
+  scoreDirectory,
   scoreVerse,
   scoringFunction,
   setNewHighScore,
@@ -23,6 +26,23 @@ describe("scoreVerse", () => {
       article + noun,
     );
   });
+
+  it("scores conjunctions their configured points", () => {
+    for (const word of ["καί", "γάρ", "ἀλλά", "ὅτι"]) {
+      expect(scoreVerse([{ word }])).toBe(scoreDirectory.Conjunction);
+    }
+    expect(scoreDirectory.Conjunction).toBeGreaterThan(0);
+  });
+
+  // Keys match parse descriptions by case-sensitive substring, so a misspelt
+  // key silently scores 0. Every key must match a real lexicon description.
+  const descriptions = Object.keys(wordUsages).map((w) => parseWord(w).parse);
+  it.each(Object.keys(scoreDirectory))(
+    "key %j matches at least one lexicon description",
+    (key) => {
+      expect(descriptions.some((d) => d.includes(key))).toBe(true);
+    },
+  );
 });
 
 describe("guest high scores", () => {
