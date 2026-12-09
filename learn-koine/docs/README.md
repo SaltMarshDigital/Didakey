@@ -18,6 +18,7 @@ This documentation helps people and AI agents understand the app, find the code 
 ## Designs
 
 - [Content schema and read API](design/content-schema.md) — how the Greek content moves into the database and is served by the API (plan item C1).
+- [Content read API](design/content-api.md) — the endpoint contracts, build slices, caching and testing for the content API (plan item C3).
 
 ## Future plans
 
