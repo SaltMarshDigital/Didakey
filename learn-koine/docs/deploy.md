@@ -55,6 +55,6 @@ set -a; . /var/www/didakey/shared/.env; set +a
 ./LearnGreekAPI --seed-content --source /var/www/didakey/shared/seed --report /var/www/didakey/shared/seed/report.txt
 ```
 
-The seed runs in one transaction and takes a few seconds; the running site keeps working while it does. It refuses to run a second time. To replace content later (new seed inputs or seed logic) add `--reseed`; if editors have changed content since, it is refused unless `--discard-edits` is given too, which loses those changes. Options are listed in the [backend README](../backend/README.md#seeding-greek-content).
+The seed runs in one transaction and takes a few seconds; the running site keeps working while it does. It ends with `ANALYZE` on the content tables, so no separate `ANALYZE` or `VACUUM` is needed afterwards. It refuses to run a second time. To replace content later (new seed inputs or seed logic) add `--reseed`; if editors have changed content since, it is refused unless `--discard-edits` is given too, which loses those changes. Options are listed in the [backend README](../backend/README.md#seeding-greek-content).
 
 The database role in `.env` must own the content tables (it does if it ran the migrations); it does not need superuser rights.

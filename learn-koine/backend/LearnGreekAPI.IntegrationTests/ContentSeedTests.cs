@@ -37,19 +37,22 @@ public class ContentSeedTests(SeededDatabaseFixture fixture)
         Assert.Equal(expected, await TestPostgres.ScalarAsync<long>(conn, $"SELECT count(*) FROM {TestPostgres.Quote(table)}"));
     }
 
+    // Each check aggregates once and joins, never a subquery per row: right after a bulk load the
+    // planner has no statistics and a correlated count can scan all tokens once per lemma.
     [Theory]
     [InlineData("every foreign key is validated", "SELECT count(*) FROM pg_constraint WHERE contype = 'f' AND NOT convalidated")]
-    [InlineData("verse token counts", "SELECT count(*) FROM \"Verses\" v WHERE v.\"TokenCount\" <> (SELECT count(*) FROM \"Tokens\" t WHERE t.\"VerseId\" = v.\"Id\")")]
+    [InlineData("verse token counts", "SELECT count(*) FROM \"Verses\" v LEFT JOIN (SELECT \"VerseId\", count(*) AS n FROM \"Tokens\" GROUP BY \"VerseId\") t ON t.\"VerseId\" = v.\"Id\" WHERE v.\"TokenCount\" <> COALESCE(t.n, 0)")]
     [InlineData("token positions 1..n", "SELECT count(*) FROM (SELECT \"VerseId\" FROM \"Tokens\" GROUP BY \"VerseId\" HAVING min(\"Position\") <> 1 OR max(\"Position\") <> count(*)) x")]
-    [InlineData("verse text rebuilt from tokens", "SELECT count(*) FROM \"Verses\" v WHERE v.\"Text\" <> (SELECT string_agg(t.\"Prefix\" || t.\"Text\" || t.\"Suffix\", ' ' ORDER BY t.\"Position\") FROM \"Tokens\" t WHERE t.\"VerseId\" = v.\"Id\")")]
+    [InlineData("verse text rebuilt from tokens", "SELECT count(*) FROM \"Verses\" v LEFT JOIN (SELECT \"VerseId\", string_agg(\"Prefix\" || \"Text\" || \"Suffix\", ' ' ORDER BY \"Position\") AS text FROM \"Tokens\" GROUP BY \"VerseId\") t ON t.\"VerseId\" = v.\"Id\" WHERE v.\"Text\" IS DISTINCT FROM t.text")]
     [InlineData("verse refs", "SELECT count(*) FROM \"Verses\" WHERE \"Ref\" <> \"BookId\" * 1000000 + \"Chapter\" * 1000 + \"VerseNumber\"")]
-    [InlineData("lemma frequencies", "SELECT count(*) FROM \"Lemmas\" l WHERE l.\"Frequency\" <> (SELECT count(*) FROM \"Tokens\" t JOIN \"WordForms\" f ON f.\"Id\" = t.\"WordFormId\" WHERE f.\"LemmaId\" = l.\"Id\")")]
-    [InlineData("word form frequencies", "SELECT count(*) FROM \"WordForms\" f WHERE f.\"Frequency\" <> (SELECT count(*) FROM \"Tokens\" t WHERE t.\"WordFormId\" = f.\"Id\")")]
-    [InlineData("book chapter counts", "SELECT count(*) FROM \"Books\" b WHERE b.\"ChapterCount\" <> (SELECT max(\"Chapter\") FROM \"Verses\" v WHERE v.\"BookId\" = b.\"Id\")")]
+    [InlineData("lemma frequencies", "SELECT count(*) FROM \"Lemmas\" l LEFT JOIN (SELECT f.\"LemmaId\", count(*) AS n FROM \"Tokens\" t JOIN \"WordForms\" f ON f.\"Id\" = t.\"WordFormId\" GROUP BY f.\"LemmaId\") c ON c.\"LemmaId\" = l.\"Id\" WHERE l.\"Frequency\" <> COALESCE(c.n, 0)")]
+    [InlineData("word form frequencies", "SELECT count(*) FROM \"WordForms\" f LEFT JOIN (SELECT \"WordFormId\", count(*) AS n FROM \"Tokens\" GROUP BY \"WordFormId\") c ON c.\"WordFormId\" = f.\"Id\" WHERE f.\"Frequency\" <> COALESCE(c.n, 0)")]
+    [InlineData("book chapter counts", "SELECT count(*) FROM \"Books\" b LEFT JOIN (SELECT \"BookId\", max(\"Chapter\") AS n FROM \"Verses\" GROUP BY \"BookId\") v ON v.\"BookId\" = b.\"Id\" WHERE b.\"ChapterCount\" IS DISTINCT FROM v.n")]
     [InlineData("areas at the release version", "SELECT count(*) FROM \"ContentAreas\" WHERE \"Version\" <> (SELECT max(\"Version\") FROM \"ContentReleases\")")]
     [InlineData("rows stamped with the release version", "SELECT (SELECT count(*) FROM \"Tokens\" WHERE \"UpdatedInVersion\" <> 1) + (SELECT count(*) FROM \"Lemmas\" WHERE \"UpdatedInVersion\" <> 1)")]
     [InlineData("word form gloss only when it differs", "SELECT count(*) FROM \"WordForms\" f JOIN \"Lemmas\" l ON l.\"Id\" = f.\"LemmaId\" WHERE f.\"Gloss\" = l.\"Gloss\"")]
     [InlineData("descriptions filled", "SELECT count(*) FROM \"Parsings\" WHERE \"Description\" = ''")]
+    [InlineData("content tables analysed by the seed", "SELECT count(*) FROM unnest(ARRAY['Tokens', 'WordForms', 'Lemmas', 'Verses']) AS t(name) WHERE NOT EXISTS (SELECT 1 FROM pg_stats s WHERE s.schemaname = 'public' AND s.tablename = t.name)")]
     [InlineData("Greek text is NFC", "SELECT (SELECT count(*) FROM \"Tokens\" WHERE \"Text\" IS NOT NFC NORMALIZED) + (SELECT count(*) FROM \"VocabularyEntries\" WHERE \"Headword\" IS NOT NFC NORMALIZED) + (SELECT count(*) FROM \"Lemmas\" WHERE \"Text\" IS NOT NFC NORMALIZED)")]
     public async Task Integrity(string what, string sqlCountingViolations)
     {

@@ -27,6 +27,9 @@ public sealed class ContentSeedReport
     public int? ContentVersion { get; set; }
     public TimeSpan BuildTime { get; set; }
     public TimeSpan WriteTime { get; set; }
+
+    /// <summary>Whether the content tables were analysed (planner statistics) before the commit.</summary>
+    public bool Analyzed { get; set; }
     public bool Written { get; set; }
 
     /// <summary>Rows per table, in seed order.</summary>
@@ -102,7 +105,7 @@ public sealed class ContentSeedReport
             w.WriteLine("Dry run: nothing written to a database.");
         }
 
-        w.WriteLine(string.Create(ci, $"Time: build {BuildTime.TotalSeconds:0.0} s, write {WriteTime.TotalSeconds:0.0} s"));
+        w.WriteLine(string.Create(ci, $"Time: build {BuildTime.TotalSeconds:0.0} s, write {WriteTime.TotalSeconds:0.0} s{(Analyzed ? " (includes ANALYZE of the content tables)" : "")}"));
         w.WriteLine();
         w.WriteLine("## Rows per table");
         w.WriteLine();

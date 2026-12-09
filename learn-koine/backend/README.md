@@ -128,7 +128,7 @@ How the staging site is deployed is described in [Deploying](../docs/deploy.md).
 
 ## Seeding Greek content
 
-The content tables (text, lemmas, parsings, vocabulary, word lists, paradigms; see [content schema](../docs/design/content-schema.md)) are filled once per database by the seed command. It reads `SR-usfm/` and `content-seed/` from the repository root and writes everything in one transaction, so a failure leaves the database as it was. Migrate first.
+The content tables (text, lemmas, parsings, vocabulary, word lists, paradigms; see [content schema](../docs/design/content-schema.md)) are filled once per database by the seed command. It reads `SR-usfm/` and `content-seed/` from the repository root and writes everything in one transaction, so a failure leaves the database as it was. Before committing it runs `ANALYZE` on the content tables, so queries straight after a seed get good plans (bulk-loaded tables otherwise have no planner statistics until autovacuum runs). Migrate first.
 
 ```bash
 cd backend/LearnGreekAPI
