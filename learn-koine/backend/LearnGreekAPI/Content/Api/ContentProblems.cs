@@ -21,6 +21,8 @@ public static class ContentProblemTypes
     public const string RateLimited = "rate-limited";
     public const string ContentUnavailable = "content-unavailable";
     public const string InternalError = "internal-error";
+    public const string WordListNotFound = "word-list-not-found";
+    public const string NoMatchingVerse = "no-matching-verse";
 }
 
 /// <summary>One content API error, written as <c>application/problem+json</c> by <see cref="ContentProblems.WriteAsync"/>.</summary>
@@ -119,6 +121,13 @@ public static class ContentProblems
         context.Response.Headers.ETag = default;
         await JsonSerializer.SerializeAsync(context.Response.Body, details, SerializerOptions, context.RequestAborted);
     }
+
+    public static ContentProblem WordListNotFound(string id)
+        => new(404, ContentProblemTypes.WordListNotFound, "Word list not found", $"There is no word list with id {id}.",
+            new Dictionary<string, object?> { ["id"] = id });
+
+    public static ContentProblem NoMatchingVerse(string detail)
+        => new(404, ContentProblemTypes.NoMatchingVerse, "No matching verse", detail);
 
     private static Dictionary<string, object?> ReferenceExtension(string? reference)
         => new() { ["reference"] = reference };

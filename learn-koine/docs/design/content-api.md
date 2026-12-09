@@ -130,6 +130,29 @@ Acceptance:
 | 10 | — | `ContentSeedBuilder.OsisCodes` is public, so the alias test uses the seed's OSIS codes without a database | |
 | 11 | Filter order unspecified | `[ContentCache]` runs before `[ApiController]`'s model-state filter, so 503 and 304 come before a 400 | |
 
+#### C3.2 as built: verses, and where it differs
+
+**Code.** `VersesController` (`verses/random` is a literal route, so it wins over `verses/{reference}`); `Content/Queries/`: `VerseQueries` (with `ProjectWords`, the one token projection, also used by the contract test), `WordMapper` and `WordRow`, `WordListLookup`, `RandomVerseSelection`; `Content/Dtos/`: `VerseDtos.cs`, `ParsingDto.cs` (`ParsingDto`, `LemmaRefDto`); `Content/Api/ContentQueryParameters.cs` (`include`, repeatable values, bounded integers); `LegacyParse.ForWord(parsing, article)` and `LenientArticle` in `Content/Legacy/LegacyParse.cs`. `LegacyParse.Describe` is unchanged, so `Parsings.Description` and the seed (`ContentSeeder.LogicVersion`) are unchanged. Tests: `VerseEndpointTests`, `LegacyParseContractTests` and `legacy-parse-golden.json` (40 hand-checked words) in the integration project; `CompatibilityChecks.cs` (the C# port of every check in 5.4) lives in `LearnGreekAPI.Tests/Content/` and is linked into the integration project.
+
+**Vocative + nominative.** The seed stores the legacy lexicon's `V` case letter as cases `vocative` + `nominative` (code `…-VN…`, 38 parsings). No token of the SR text uses them (in-context vocatives are vocative only); they reach students only through lexicon forms (C3.5). For them: `parsing.cases` is `["nominative", "vocative"]` (every `cases` and `genders` array in the API is in `ContentVocabulary` order, whatever order the row stores); the description and `legacyParse` say `Vocative or nominative` (5.2 order); the grids then accept nominative (A3) and do not show the vocative-only marker (A1), as today's `Vocative or nominative` descriptions did. A plain vocative (`N-VSM`) shows the marker and accepts no case cell (open question 13.1).
+
+**Contract test numbers (seeded database, C2 seed version 1).** 1,132 parsings and 137,361 tokens checked, every check of 5.4 holds, stored `Description` equals `LegacyParse.Describe` for every parsing. Tokens with no list item (threshold set at this count): article 4 (`ἥ`), preposition 19 (`χάριν` 9, `ἓν` 5, `ἐναντίον` 5), conjunction 2 (`ἱνα`, `ὡσει`). 87 article tokens are vocative in context (`T-VSM` 34, `T-VPM` 33, `T-VSF` 10, `T-VSN` 5, `T-VPN` 3, `T-VPF` 2) while their list item (`ὁ`, `οἱ` …) says nominative: they accept nominative, not vocative, exactly as today (reported, not a failure).
+
+**Measured** (local, PostgreSQL 16 in Docker, Release build): John 1:5 (13 words, typical; the mean is 17) 7.7 KB, 1.9 KB gzip, about 4 ms in the server; the largest verse, Revelation 20:4 (58 words, not about 80) 33.7 KB, 5.6 KB gzip, about 4 ms.
+
+| # | Design said | As built | Why |
+| --- | --- | --- | --- |
+| 1 | Verse by reference: exactly 3 SQL commands | 3 when the verse has an article, preposition or conjunction; 2 otherwise (Matthew 1:1). `include=text`: 1 | Section 8 already says the word-list query is skipped when there are no keys; the acceptance test uses John 1:5 (3) and checks Matthew 1:1 (2) and the largest verse (3) |
+| 2 | Article with no list item: both fields from the in-context parsing | `acceptedParsing` from the parsing; `legacyParse` is the ordinary `Code｜definite article, {case}, {number}, {gender}` (5.2), not the JSON form | The JSON form writes `"vocative"` in lower case, so a vocative article would not show the marker (A1). Today 4 tokens (`ἥ`, nominative) use the fallback; no frontend code parses the article string as JSON |
+| 3 | `acceptedParsing` arrays "in canonical order" | Also `parsing.cases`/`parsing.genders` | One rule for every array; matters only for vocative + nominative |
+| 4 | `verses/random` body: 4.4 plus `excludeIgnored` | Key order `contentVersion`, `excludeIgnored`, `verse` | The flag is read before the large `verse` object |
+| 5 | `verses/random` parameter errors: 400 | Unknown `book` alias → 400 `invalid-parameter` (`errors.book`); `chapter` 1–999 (a chapter the book lacks → 404 `no-matching-verse`); `include` repeated → 400. `exclude`: malformed → 400; well-formed but not a verse of this edition (`Matt.17.21`, `40099001`) → ignored; more than 100 values (after splitting commas) → 400. `v` is ignored | An unknown book is a client error, not an empty result; excluding a verse that cannot be drawn changes nothing |
+| 6 | `strong`: `G2424` | `G` + the number, no zero padding, `.{suffix}` when the suffix is not 0 | As the example |
+| 7 | `ContentQueryParameters`: enums, repeatables, `exclude` | `TryParseInclude`, `SplitRepeatable`, `TryParseInt` only | Enumerations arrive with C3.5, which can add them here |
+| 8 | Golden file "about 30 words" | 40, with a `check` note each, including an in-context vocative article (Matthew 11:26 `ὁ`) and a possessive with a plural possessor (Romans 15:4 `ἡμετέραν`) | |
+
+**For C4 (frontend).** Map words as 12 says (`toLegacyWord`). Only articles have `acceptedParsing`; only prepositions and conjunctions have `quizGloss` (never empty). `legacyParse` of an article is the JSON form for list spellings and the ordinary grammar for the 4 fallback tokens: treat it only as a string. Vocative articles accept nominative (list behaviour). `previousRef`/`nextRef` already skip omitted verses. `verses/random`: send `exclude` (at most 100) and clear the seen-list when `excludeIgnored` is true.
+
 ### C3.2 Verses
 
 - `VerseQueries`, `WordMapper`, `ParsingDto`, `LegacyParse` (section 5), `WordListLookup`.
@@ -149,8 +172,23 @@ Acceptance:
 
 - Acceptance:
   - [ ] `GET /api/v1/grammar/word-lists` lists the 6 lists with `itemCount`.
-  - [ ] `GET /api/v1/grammar/word-lists/prepositions` returns all 103 items in `SortOrder` with `gloss`; `pronouns` items carry a `parsing` object; `articles` items carry `data` as a JSON object (not a string).
+  - [ ] `GET /api/v1/grammar/word-lists/prepositions` returns all 80 items in `SortOrder` with `gloss` (103 before the seed merged duplicates by match key; lists: articles 25, pronouns 317, prepositions 80, conjunctions 74, adverbs 251, interjections 7, 754 items in all); `pronouns` items carry a `parsing` object; `articles` items carry `data` as a JSON object (not a string).
   - [ ] Unknown id → 404 `word-list-not-found`. `ETag` uses the `grammar` area.
+
+#### C3.3 as built
+
+`GrammarController` (`api/v1/grammar`, so C3.6 adds paradigms beside it), `WordListQueries` in `Content/Queries/`, `GrammarDtos.cs`, and `ParsingDto.cs` (the 4.3 `Parsing` shape; C3.2 reuses it). Tests: `ContentApiWordListTests`. Divergences and precisions:
+
+| # | Design said | As built | Why |
+| --- | --- | --- | --- |
+| 1 | 103 prepositions; largest list 371 items | 80 prepositions; `pronouns` is the largest list with 317 items; 754 items in 6 lists | The seed merged items whose match keys collide (capitalised duplicates). Numbers above corrected. |
+| 2 | `id` not matching `^[a-z-]{1,40}$` → 400 | 400 `invalid-parameter` with `errors.id` | Same slug as every other bad parameter. |
+| 3 | 404 `word-list-not-found` | Also carries an `id` extension member | Like `reference` on the verse errors. |
+| 4 | `word-lists/{id}`: 2 queries | 2 commands, 1 when the list does not exist; `itemCount` is the number of items returned (no count query) | |
+| 5 | `data` for articles | `data` is passed through for every item that has it: articles (`case`/`number`/`gender`), adverbs and interjections (`{"GN": "G55"}`, the source's Strong's number) | It is what the table holds; prepositions, conjunctions and pronouns have none. |
+| 6 | Items in `SortOrder` | `SortOrder`, then `Id` | `SortOrder` has gaps (positions in the source files before merging) but no ties; the tie-break keeps the order total anyway. |
+| 7 | Fixed list order | A list not named in 4.6 would follow the six, by id | None exists today. |
+| 8 | `Parsing.cases`/`genders` | Serialised from `string[]?` | Projected straight from the `text[]` columns. |
 
 ### C3.4 Vocabulary
 
@@ -362,7 +400,7 @@ No parameters. Areas: `grammar`.
 {
   "contentVersion": 12,
   "wordLists": [
-    { "id": "prepositions", "name": "Prepositions", "description": "…", "purpose": "quiz-gloss", "itemCount": 103 }
+    { "id": "prepositions", "name": "Prepositions", "description": "…", "purpose": "quiz-gloss", "itemCount": 80 }
   ]
 }
 ```
@@ -371,12 +409,12 @@ Order: `articles`, `pronouns`, `prepositions`, `conjunctions`, `adverbs`, `inter
 
 ### 4.7 `GET /api/v1/grammar/word-lists/{id}` (C3.3)
 
-`id`: `^[a-z-]{1,40}$`, else 400. Areas: `grammar`. No paging (largest list is 371 items, about 10 KB compressed).
+`id`: `^[a-z-]{1,40}$`, else 400. Areas: `grammar`. No paging (largest list is `pronouns`, 317 items, about 120 KB, 20 KB with Brotli).
 
 ```json
 {
   "contentVersion": 12,
-  "wordList": { "id": "prepositions", "name": "Prepositions", "description": "…", "purpose": "quiz-gloss", "itemCount": 103 },
+  "wordList": { "id": "prepositions", "name": "Prepositions", "description": "…", "purpose": "quiz-gloss", "itemCount": 80 },
   "items": [
     { "id": 501, "text": "διʼ", "matchKey": "διʼ", "gloss": "through/because of", "parsing": null, "data": null }
   ]
@@ -891,7 +929,7 @@ Rules: every query projects straight to rows or DTOs; no `Include` graphs (they 
 | `verses/{ref}` | 3 (1 with `include=text`) | verse row by `Ref`; tokens ⋈ word forms ⋈ lemmas ⋈ parsings where `VerseId` ordered by `Position`; word-list items where `WordListId IN ('articles','prepositions','conjunctions') AND MatchKey = ANY(@keys)` (skipped when the verse has none) | `IX_Verses_Ref` (unique); `IX_Tokens_VerseId_Position` (unique); PKs of `WordForms`, `Lemmas`, `Parsings`; `IX_WordListItems_WordListId_MatchKey` (unique) | about 1–3 ms; about 17 rows (max about 80) |
 | `verses/random` | pick in memory + as above | | | as above |
 | `grammar/word-lists` | 1 | lists with correlated `count(*)` of items | `IX_WordListItems_WordListId_MatchKey` (leading column) | < 1 ms |
-| `grammar/word-lists/{id}` | 2 | list row; items left-join parsings, `ORDER BY SortOrder` | same | ≤ 371 rows, about 2 ms |
+| `grammar/word-lists/{id}` | 2 | list row; items left-join parsings, `ORDER BY SortOrder` | same | ≤ 317 rows, about 2 ms |
 | `vocabulary/decks` | 1 | decks with correlated `count(*)` of entries, `ORDER BY SortOrder` | PK `(DeckId, EntryId)` prefix | 30 rows, < 1 ms |
 | `vocabulary/decks/{id}/entries` | 2 | deck row; deck entries ⋈ vocabulary entries where `DeckId`, `ORDER BY SortOrder` | PK `(DeckId, EntryId)` prefix | ≤ 249 rows, about 2 ms |
 | `forms/random` | 3 (2 without `exclude`) | `count(*)` of word forms ⋈ parsings with filters; `count(*)` again with `Id <> ALL(@exclude)`; sample `ORDER BY random() LIMIT @count` projecting form, lemma, parsing | `IX_WordForms_ParsingId`, `IX_WordForms_LemmaId` (EF's FK indexes); `Parsings` is about 1,100 rows (a filter on it is a scan of nothing) | 3–15 ms over ≤ 10,000 verb forms |
