@@ -1,0 +1,7420 @@
+{
+  "formatVersion": 1,
+  "lists": [
+    {
+      "id": "articles",
+      "source": "learn-koine/src/greek_text/greekArticles.js (export greekArticles)",
+      "valueType": "object",
+      "count": 47,
+      "items": [
+        {
+          "sortOrder": 1,
+          "form": "ὁ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 2,
+          "form": "Ὁ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 3,
+          "form": "οἱ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 4,
+          "form": "οἳ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 5,
+          "form": "Οἱ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 6,
+          "form": "ἡ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 7,
+          "form": "Ή",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 8,
+          "form": "Ἡ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 9,
+          "form": "τό",
+          "value": {
+            "case": [
+              "nominative",
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 10,
+          "form": "τὸ",
+          "value": {
+            "case": [
+              "nominative",
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 11,
+          "form": "Τὸ",
+          "value": {
+            "case": [
+              "nominative",
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 12,
+          "form": "Τό",
+          "value": {
+            "case": [
+              "nominative",
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 13,
+          "form": "τόν",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 14,
+          "form": "Τὸν",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 15,
+          "form": "Τόν",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 16,
+          "form": "τοῦ",
+          "value": {
+            "case": [
+              "genitive"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine",
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 17,
+          "form": "Τοῦ",
+          "value": {
+            "case": [
+              "genitive"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine",
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 18,
+          "form": "τῆς",
+          "value": {
+            "case": [
+              "genitive"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 19,
+          "form": "τῷ",
+          "value": {
+            "case": [
+              "dative"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine",
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 20,
+          "form": "Τῷ",
+          "value": {
+            "case": [
+              "dative"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine",
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 21,
+          "form": "τούς",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 22,
+          "form": "Τούς",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 23,
+          "form": "τῶν",
+          "value": {
+            "case": [
+              "genitive"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine",
+              "feminine",
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 24,
+          "form": "Τῶν",
+          "value": {
+            "case": [
+              "genitive"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine",
+              "feminine",
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 25,
+          "form": "τοῖς",
+          "value": {
+            "case": [
+              "dative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine",
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 26,
+          "form": "Τοῖς",
+          "value": {
+            "case": [
+              "dative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine",
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 27,
+          "form": "τοὺς",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 28,
+          "form": "Τοὺς",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 29,
+          "form": "τήν",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 30,
+          "form": "Τήν",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 31,
+          "form": "τῇ",
+          "value": {
+            "case": [
+              "dative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 32,
+          "form": "Τῇ",
+          "value": {
+            "case": [
+              "dative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 33,
+          "form": "τάς",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 34,
+          "form": "Τάς",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 35,
+          "form": "ταῖς",
+          "value": {
+            "case": [
+              "dative"
+            ],
+            "number": "plural",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 36,
+          "form": "Ταῖς",
+          "value": {
+            "case": [
+              "dative"
+            ],
+            "number": "plural",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 37,
+          "form": "τά",
+          "value": {
+            "case": [
+              "nominative",
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 38,
+          "form": "Τά",
+          "value": {
+            "case": [
+              "nominative",
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 39,
+          "form": "τὴν",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 40,
+          "form": "Τὴν",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 41,
+          "form": "τὸν",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "singular",
+            "gender": [
+              "masculine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 42,
+          "form": "τὰ",
+          "value": {
+            "case": [
+              "nominative",
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 43,
+          "form": "Τὰ",
+          "value": {
+            "case": [
+              "nominative",
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "neuter"
+            ]
+          }
+        },
+        {
+          "sortOrder": 44,
+          "form": "τὰς",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 45,
+          "form": "Τὰς",
+          "value": {
+            "case": [
+              "accusative"
+            ],
+            "number": "plural",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 46,
+          "form": "αἱ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "plural",
+            "gender": [
+              "feminine"
+            ]
+          }
+        },
+        {
+          "sortOrder": 47,
+          "form": "Αἱ",
+          "value": {
+            "case": [
+              "nominative"
+            ],
+            "number": "plural",
+            "gender": [
+              "feminine"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pronouns",
+      "source": "learn-koine/src/greek_text/greekPronouns.js (export greekPronouns)",
+      "valueType": "object",
+      "count": 371,
+      "items": [
+        {
+          "sortOrder": 1,
+          "form": "ἀλλήλοις",
+          "value": {
+            "parse": "C-DPN｜reCiprocal pronoun, dative, plural, neuter",
+            "gloss": "one another"
+          }
+        },
+        {
+          "sortOrder": 2,
+          "form": "ἀλλήλους",
+          "value": {
+            "parse": "C-APM｜reCiprocal pronoun, accusative, plural, masculine",
+            "gloss": "one another"
+          }
+        },
+        {
+          "sortOrder": 3,
+          "form": "ἀλλήλων",
+          "value": {
+            "parse": "C-GPM｜reCiprocal pronoun, genitive, plural, masculine",
+            "gloss": "one another"
+          }
+        },
+        {
+          "sortOrder": 4,
+          "form": "αὐτά",
+          "value": {
+            "parse": "P-APN｜Personal pronoun, accusative, plural, neuter",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 5,
+          "form": "αὐτὰ",
+          "value": {
+            "parse": "P-NPN｜Personal pronoun, nominative, plural, neuter",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 6,
+          "form": "αὐταῖς",
+          "value": {
+            "parse": "P-DPF｜Personal pronoun, dative, plural, feminine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 7,
+          "form": "αὐτάς",
+          "value": {
+            "parse": "P-APF｜Personal pronoun, accusative, plural, feminine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 8,
+          "form": "αὐτὰς",
+          "value": {
+            "parse": "P-APF｜Personal pronoun, accusative, plural, feminine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 9,
+          "form": "αὐτῇ",
+          "value": {
+            "parse": "P-DSF｜Personal pronoun, dative, singular, feminine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 10,
+          "form": "αὐτὴ",
+          "value": {
+            "parse": "P-NSF｜Personal pronoun, nominative, singular, feminine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 11,
+          "form": "αὐτήν",
+          "value": {
+            "parse": "P-ASF｜Personal pronoun, accusative, singular, feminine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 12,
+          "form": "αὐτὴν",
+          "value": {
+            "parse": "P-ASF｜Personal pronoun, accusative, singular, feminine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 13,
+          "form": "αὐτῆς",
+          "value": {
+            "parse": "P-GSF｜Personal pronoun, genitive, singular, feminine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 14,
+          "form": "αὐτό",
+          "value": {
+            "parse": "P-ASN｜Personal pronoun, accusative, singular, neuter",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 15,
+          "form": "αὐτὸ",
+          "value": {
+            "parse": "P-NSN｜Personal pronoun, nominative, singular, neuter",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 16,
+          "form": "αὐτοί",
+          "value": {
+            "parse": "P-NPM｜Personal pronoun, nominative, plural, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 17,
+          "form": "αὐτοὶ",
+          "value": {
+            "parse": "P-NPM｜Personal pronoun, nominative, plural, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 18,
+          "form": "Αὐτοὶ",
+          "value": {
+            "parse": "P-NPM｜Personal pronoun, nominative, plural, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 19,
+          "form": "αὐτοῖς",
+          "value": {
+            "parse": "P-DPN｜Personal pronoun, dative, plural, neuter",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 20,
+          "form": "αὐτόν",
+          "value": {
+            "parse": "P-ASM｜Personal pronoun, accusative, singular, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 21,
+          "form": "αὐτὸν",
+          "value": {
+            "parse": "P-ASM｜Personal pronoun, accusative, singular, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 22,
+          "form": "αὐτός",
+          "value": {
+            "parse": "P-NSM｜Personal pronoun, nominative, singular, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 23,
+          "form": "αὐτὸς",
+          "value": {
+            "parse": "P-NSM｜Personal pronoun, nominative, singular, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 24,
+          "form": "Αὐτὸς",
+          "value": {
+            "parse": "P-NSM｜Personal pronoun, nominative, singular, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 25,
+          "form": "αὐτούς",
+          "value": {
+            "parse": "P-APM｜Personal pronoun, accusative, plural, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 26,
+          "form": "αὐτοὺς",
+          "value": {
+            "parse": "P-APM｜Personal pronoun, accusative, plural, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 27,
+          "form": "αὐτῷ",
+          "value": {
+            "parse": "P-DSN｜Personal pronoun, dative, singular, neuter",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 28,
+          "form": "αὐτῶν",
+          "value": {
+            "parse": "P-GPN｜Personal pronoun, genitive, plural, neuter",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 29,
+          "form": "Αὐτῶν",
+          "value": {
+            "parse": "P-GPM｜Personal pronoun, genitive, plural, masculine",
+            "gloss": "it/she/he"
+          }
+        },
+        {
+          "sortOrder": 30,
+          "form": "αὑτὴν",
+          "value": {
+            "parse": "F-3ASF｜Reflexive pronoun, third, accusative, singular, feminine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 31,
+          "form": "αὑτοῦ",
+          "value": {
+            "parse": "F-3GSM｜Reflexive pronoun, third, genitive, singular, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 32,
+          "form": "αὐτοῦ",
+          "value": {
+            "parse": "P-GSM｜Personal pronoun, genitive, singular, masculine or neuter",
+            "gloss": "is/she/he"
+          }
+        },
+        {
+          "sortOrder": 33,
+          "form": "αὑτῷ",
+          "value": {
+            "parse": "F-3DSM｜Reflexive pronoun, third, dative, singular, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 34,
+          "form": "ἑαυτὰ",
+          "value": {
+            "parse": "F-2APN｜Reflexive pronoun, second, accusative, plural, neuter",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 35,
+          "form": "ἑαυταῖς",
+          "value": {
+            "parse": "F-2DPF｜Reflexive pronoun, second, dative, plural, feminine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 36,
+          "form": "ἑαυτὰς",
+          "value": {
+            "parse": "F-2APF｜Reflexive pronoun, second, accusative, plural, feminine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 37,
+          "form": "ἑαυτάς",
+          "value": {
+            "parse": "F-3APF｜Reflexive pronoun, third, accusative, plural, feminine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 38,
+          "form": "ἑαυτῇ",
+          "value": {
+            "parse": "F-3DSF｜Reflexive pronoun, third, dative, singular, feminine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 39,
+          "form": "ἑαυτήν",
+          "value": {
+            "parse": "F-3ASF｜Reflexive pronoun, third, accusative, singular, feminine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 40,
+          "form": "ἑαυτὴν",
+          "value": {
+            "parse": "F-3ASF｜Reflexive pronoun, third, accusative, singular, feminine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 41,
+          "form": "ἑαυτῆς",
+          "value": {
+            "parse": "F-3GSF｜Reflexive pronoun, third, genitive, singular, feminine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 42,
+          "form": "ἑαυτοῖς",
+          "value": {
+            "parse": "F-3DPM｜Reflexive pronoun, third, dative, plural, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 43,
+          "form": "ἑαυτόν",
+          "value": {
+            "parse": "F-3ASM｜Reflexive pronoun, third, accusative, singular, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 44,
+          "form": "ἑαυτὸν",
+          "value": {
+            "parse": "F-3ASM｜Reflexive pronoun, third, accusative, singular, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 45,
+          "form": "ἑαυτοῦ",
+          "value": {
+            "parse": "F-3GSN｜Reflexive pronoun, third, genitive, singular, neuter",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 46,
+          "form": "ἑαυτούς",
+          "value": {
+            "parse": "F-3APM｜Reflexive pronoun, third, accusative, plural, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 47,
+          "form": "ἑαυτοὺς",
+          "value": {
+            "parse": "F-3APM｜Reflexive pronoun, third, accusative, plural, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 48,
+          "form": "Ἑαυτοὺς",
+          "value": {
+            "parse": "F-2APM｜Reflexive pronoun, second, accusative, plural, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 49,
+          "form": "ἑαυτῷ",
+          "value": {
+            "parse": "F-3DSM｜Reflexive pronoun, third, dative, singular, masculine",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 50,
+          "form": "ἑαυτῶν",
+          "value": {
+            "parse": "F-3GPN｜Reflexive pronoun, third, genitive, plural, neuter",
+            "gloss": "themself"
+          }
+        },
+        {
+          "sortOrder": 51,
+          "form": "ἐγώ",
+          "value": {
+            "parse": "P-1NS｜Personal pronoun, first, nominative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 52,
+          "form": "Ἐγώ",
+          "value": {
+            "parse": "P-1NS｜Personal pronoun, first, nominative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 53,
+          "form": "ἐγὼ",
+          "value": {
+            "parse": "P-1NS｜Personal pronoun, first, nominative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 54,
+          "form": "Ἐγὼ",
+          "value": {
+            "parse": "P-1NS｜Personal pronoun, first, nominative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 55,
+          "form": "ἐμέ",
+          "value": {
+            "parse": "P-1AS｜Personal pronoun, first, accusative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 56,
+          "form": "ἐμὲ",
+          "value": {
+            "parse": "P-1AS｜Personal pronoun, first, accusative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 57,
+          "form": "ἐμοί",
+          "value": {
+            "parse": "P-1DS｜Personal pronoun, first, dative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 58,
+          "form": "ἐμοὶ",
+          "value": {
+            "parse": "S-1SNPM｜poSsessive pronoun, first, singular, nominative, plural, masculine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 59,
+          "form": "Ἐμοὶ",
+          "value": {
+            "parse": "P-1DS｜Personal pronoun, first, dative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 60,
+          "form": "ἐμοῦ",
+          "value": {
+            "parse": "S-1SGSN｜poSsessive pronoun, first, singular, genitive, singular, neuter",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 61,
+          "form": "ἡμᾶς",
+          "value": {
+            "parse": "P-1AP｜Personal pronoun, first, accusative, plural",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 62,
+          "form": "ἡμεῖς",
+          "value": {
+            "parse": "P-1NP｜Personal pronoun, first, nominative, plural",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 63,
+          "form": "Ἡμεῖς",
+          "value": {
+            "parse": "P-1NP｜Personal pronoun, first, nominative, plural",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 64,
+          "form": "ἡμῖν",
+          "value": {
+            "parse": "P-1DP｜Personal pronoun, first, dative, plural",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 65,
+          "form": "Ἡμῖν",
+          "value": {
+            "parse": "P-1DP｜Personal pronoun, first, dative, plural",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 66,
+          "form": "ἡμῶν",
+          "value": {
+            "parse": "P-1GP｜Personal pronoun, first, genitive, plural",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 67,
+          "form": "με",
+          "value": {
+            "parse": "P-1AS｜Personal pronoun, first, accusative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 68,
+          "form": "μέ",
+          "value": {
+            "parse": "P-1AS｜Personal pronoun, first, accusative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 69,
+          "form": "μοι",
+          "value": {
+            "parse": "P-1DS｜Personal pronoun, first, dative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 70,
+          "form": "μοί",
+          "value": {
+            "parse": "P-1DS｜Personal pronoun, first, dative, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 71,
+          "form": "μου",
+          "value": {
+            "parse": "P-1GS｜Personal pronoun, first, genitive, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 72,
+          "form": "μού",
+          "value": {
+            "parse": "P-1GS｜Personal pronoun, first, genitive, singular",
+            "gloss": "I/we"
+          }
+        },
+        {
+          "sortOrder": 73,
+          "form": "ἐκεῖνα",
+          "value": {
+            "parse": "D-APN｜Demonstrative pronoun, accusative, plural, neuter",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 74,
+          "form": "ἐκεῖναι",
+          "value": {
+            "parse": "D-NPF｜Demonstrative pronoun, nominative, plural, feminine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 75,
+          "form": "ἐκεῖναί",
+          "value": {
+            "parse": "D-NPF｜Demonstrative pronoun, nominative, plural, feminine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 76,
+          "form": "ἐκείναις",
+          "value": {
+            "parse": "D-DPF｜Demonstrative pronoun, dative, plural, feminine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 77,
+          "form": "ἐκείνας",
+          "value": {
+            "parse": "D-APF｜Demonstrative pronoun, accusative, plural, feminine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 78,
+          "form": "ἐκείνῃ",
+          "value": {
+            "parse": "D-DSF｜Demonstrative pronoun, dative, singular, feminine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 79,
+          "form": "ἐκείνη",
+          "value": {
+            "parse": "D-NSF｜Demonstrative pronoun, nominative, singular, feminine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 80,
+          "form": "ἐκείνην",
+          "value": {
+            "parse": "D-ASF｜Demonstrative pronoun, accusative, singular, feminine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 81,
+          "form": "ἐκείνης",
+          "value": {
+            "parse": "D-GSF｜Demonstrative pronoun, genitive, singular, feminine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 82,
+          "form": "ἐκεῖνο",
+          "value": {
+            "parse": "D-NSN｜Demonstrative pronoun, nominative, singular, neuter",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 83,
+          "form": "ἐκεῖνοι",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 84,
+          "form": "ἐκεῖνοί",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 85,
+          "form": "ἐκείνοις",
+          "value": {
+            "parse": "D-DPM｜Demonstrative pronoun, dative, plural, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 86,
+          "form": "ἐκεῖνον",
+          "value": {
+            "parse": "D-ASM｜Demonstrative pronoun, accusative, singular, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 87,
+          "form": "ἐκεῖνος",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 88,
+          "form": "ἐκεῖνός",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 89,
+          "form": "Ἐκεῖνός",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 90,
+          "form": "ἐκείνου",
+          "value": {
+            "parse": "D-GSN｜Demonstrative pronoun, genitive, singular, neuter",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 91,
+          "form": "ἐκείνους",
+          "value": {
+            "parse": "D-APM｜Demonstrative pronoun, accusative, plural, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 92,
+          "form": "ἐκείνῳ",
+          "value": {
+            "parse": "D-DSM｜Demonstrative pronoun, dative, singular, masculine",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 93,
+          "form": "ἐκείνων",
+          "value": {
+            "parse": "D-GPN｜Demonstrative pronoun, genitive, plural, neuter",
+            "gloss": "that"
+          }
+        },
+        {
+          "sortOrder": 94,
+          "form": "ἐμαυτόν",
+          "value": {
+            "parse": "F-1ASM｜Reflexive pronoun, first, accusative, singular, masculine",
+            "gloss": "myself"
+          }
+        },
+        {
+          "sortOrder": 95,
+          "form": "ἐμαυτὸν",
+          "value": {
+            "parse": "F-1ASM｜Reflexive pronoun, first, accusative, singular, masculine",
+            "gloss": "myself"
+          }
+        },
+        {
+          "sortOrder": 96,
+          "form": "ἐμαυτοῦ",
+          "value": {
+            "parse": "F-1GSM｜Reflexive pronoun, first, genitive, singular, masculine",
+            "gloss": "myself"
+          }
+        },
+        {
+          "sortOrder": 97,
+          "form": "ἐμαυτῷ",
+          "value": {
+            "parse": "F-1DSM｜Reflexive pronoun, first, dative, singular, masculine",
+            "gloss": "myself"
+          }
+        },
+        {
+          "sortOrder": 98,
+          "form": "ἐμὰ",
+          "value": {
+            "parse": "S-1SNPN｜poSsessive pronoun, first, singular, nominative, plural, neuter",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 99,
+          "form": "ἐμά",
+          "value": {
+            "parse": "S-1SNPN｜poSsessive pronoun, first, singular, nominative, plural, neuter",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 100,
+          "form": "ἐμὰς",
+          "value": {
+            "parse": "S-1SAPF｜poSsessive pronoun, first, singular, accusative, plural, feminine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 101,
+          "form": "ἐμῇ",
+          "value": {
+            "parse": "S-1SDSF｜poSsessive pronoun, first, singular, dative, singular, feminine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 102,
+          "form": "ἐμή",
+          "value": {
+            "parse": "S-1SNSF｜poSsessive pronoun, first, singular, nominative, singular, feminine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 103,
+          "form": "ἐμὴ",
+          "value": {
+            "parse": "S-1SNSF｜poSsessive pronoun, first, singular, nominative, singular, feminine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 104,
+          "form": "ἐμήν",
+          "value": {
+            "parse": "S-1SASF｜poSsessive pronoun, first, singular, accusative, singular, feminine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 105,
+          "form": "ἐμὴν",
+          "value": {
+            "parse": "S-1SASF｜poSsessive pronoun, first, singular, accusative, singular, feminine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 106,
+          "form": "ἐμῆς",
+          "value": {
+            "parse": "S-1SGSF｜poSsessive pronoun, first, singular, genitive, singular, feminine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 107,
+          "form": "ἐμοῖς",
+          "value": {
+            "parse": "S-1SDPN｜poSsessive pronoun, first, singular, dative, plural, neuter",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 108,
+          "form": "ἐμόν",
+          "value": {
+            "parse": "S-1SASM｜poSsessive pronoun, first, singular, accusative, singular, masculine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 109,
+          "form": "ἐμὸν",
+          "value": {
+            "parse": "S-1SNSN｜poSsessive pronoun, first, singular, nominative, singular, neuter",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 110,
+          "form": "Ἐμὸν",
+          "value": {
+            "parse": "S-1SNSN｜poSsessive pronoun, first, singular, nominative, singular, neuter",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 111,
+          "form": "ἐμὸς",
+          "value": {
+            "parse": "S-1SNSM｜poSsessive pronoun, first, singular, nominative, singular, masculine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 112,
+          "form": "ἐμοὺς",
+          "value": {
+            "parse": "S-1SAPM｜poSsessive pronoun, first, singular, accusative, plural, masculine",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 113,
+          "form": "ἐμῷ",
+          "value": {
+            "parse": "S-1SDSN｜poSsessive pronoun, first, singular, dative, singular, neuter",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 114,
+          "form": "ἐμῶν",
+          "value": {
+            "parse": "S-1SGPN｜poSsessive pronoun, first, singular, genitive, plural, neuter",
+            "gloss": "mine"
+          }
+        },
+        {
+          "sortOrder": 115,
+          "form": "ἡλίκην",
+          "value": {
+            "parse": "I-ASF｜Interrogative pronoun, accusative, singular, feminine",
+            "gloss": "how great"
+          }
+        },
+        {
+          "sortOrder": 116,
+          "form": "ἡλίκον",
+          "value": {
+            "parse": "I-NSN｜Interrogative pronoun, nominative, singular, neuter",
+            "gloss": "how great"
+          }
+        },
+        {
+          "sortOrder": 117,
+          "form": "ἡμετέρα",
+          "value": {
+            "parse": "S-1PNSF｜poSsessive pronoun, first, plural, nominative, singular, feminine",
+            "gloss": "our"
+          }
+        },
+        {
+          "sortOrder": 118,
+          "form": "ἡμετέραις",
+          "value": {
+            "parse": "S-1PDPF｜poSsessive pronoun, first, plural, dative, plural, feminine",
+            "gloss": "our"
+          }
+        },
+        {
+          "sortOrder": 119,
+          "form": "ἡμετέραν",
+          "value": {
+            "parse": "S-1PASF｜poSsessive pronoun, first, plural, accusative, singular, feminine",
+            "gloss": "our"
+          }
+        },
+        {
+          "sortOrder": 120,
+          "form": "ἡμετέρας",
+          "value": {
+            "parse": "S-1PGSF｜poSsessive pronoun, first, plural, genitive, singular, feminine",
+            "gloss": "our"
+          }
+        },
+        {
+          "sortOrder": 121,
+          "form": "ἡμέτεροι",
+          "value": {
+            "parse": "S-1PNPM｜poSsessive pronoun, first, plural, nominative, plural, masculine",
+            "gloss": "our"
+          }
+        },
+        {
+          "sortOrder": 122,
+          "form": "ἡμετέροις",
+          "value": {
+            "parse": "S-1PDPM｜poSsessive pronoun, first, plural, dative, plural, masculine",
+            "gloss": "our"
+          }
+        },
+        {
+          "sortOrder": 123,
+          "form": "ἡμετέρων",
+          "value": {
+            "parse": "S-1PGPF｜poSsessive pronoun, first, plural, genitive, plural, feminine",
+            "gloss": "our"
+          }
+        },
+        {
+          "sortOrder": 124,
+          "form": "κἀγώ",
+          "value": {
+            "parse": "P-1NS-K｜Personal pronoun, first, nominative, singular, Kai",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 125,
+          "form": "Κἀγώ",
+          "value": {
+            "parse": "P-1NS｜Personal pronoun, first, nominative, singular",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 126,
+          "form": "Κἀγὼ",
+          "value": {
+            "parse": "P-1NS｜Personal pronoun, first, nominative, singular",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 127,
+          "form": "κἀγὼ",
+          "value": {
+            "parse": "P-1NS-K｜Personal pronoun, first, nominative, singular, Kai",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 128,
+          "form": "καὶ ἐγώ",
+          "value": {
+            "parse": "P-1NS-K｜Personal pronoun, first, nominative, singular, Kai",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 129,
+          "form": "καὶ ἐγὼ",
+          "value": {
+            "parse": "P-1NS-K｜Personal pronoun, first, nominative, singular, Kai",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 130,
+          "form": "Κἀμὲ",
+          "value": {
+            "parse": "P-1AS｜Personal pronoun, first, accusative, singular",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 131,
+          "form": "κἀμὲ",
+          "value": {
+            "parse": "P-1AS-K｜Personal pronoun, first, accusative, singular, Kai",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 132,
+          "form": "κἀμοί",
+          "value": {
+            "parse": "P-1DS-K｜Personal pronoun, first, dative, singular, Kai",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 133,
+          "form": "κἀμοὶ",
+          "value": {
+            "parse": "P-1DS-K｜Personal pronoun, first, dative, singular, Kai",
+            "gloss": "and I"
+          }
+        },
+        {
+          "sortOrder": 134,
+          "form": "κἀκεῖνα",
+          "value": {
+            "parse": "D-NPN｜Demonstrative pronoun, nominative, plural, neuter",
+            "gloss": "and that one"
+          }
+        },
+        {
+          "sortOrder": 135,
+          "form": "κἀκεῖνοι",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "and that one"
+          }
+        },
+        {
+          "sortOrder": 136,
+          "form": "κἀκεῖνον",
+          "value": {
+            "parse": "D-ASM｜Demonstrative pronoun, accusative, singular, masculine",
+            "gloss": "and that one"
+          }
+        },
+        {
+          "sortOrder": 137,
+          "form": "κἀκεῖνος",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "and that one"
+          }
+        },
+        {
+          "sortOrder": 138,
+          "form": "κἀκεῖνός",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "and that one"
+          }
+        },
+        {
+          "sortOrder": 139,
+          "form": "κἀκείνους",
+          "value": {
+            "parse": "D-APM｜Demonstrative pronoun, accusative, plural, masculine",
+            "gloss": "and that one"
+          }
+        },
+        {
+          "sortOrder": 140,
+          "form": "αἱ",
+          "value": {
+            "parse": "R-NPF｜Relative pronoun, nominative, plural, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 141,
+          "form": "αἵ",
+          "value": {
+            "parse": "R-NPF｜Relative pronoun, nominative, plural, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 142,
+          "form": "ὅ",
+          "value": {
+            "parse": "R-NSN｜Relative pronoun, nominative, singular, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 143,
+          "form": "οἵ",
+          "value": {
+            "parse": "R-NPM｜Relative pronoun, nominative, plural, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 144,
+          "form": "Τάδε",
+          "value": {
+            "parse": "D-APN｜Demonstrative pronoun, accusative, plural, neuter",
+            "gloss": "this"
+          }
+        },
+        {
+          "sortOrder": 145,
+          "form": "τῇδε",
+          "value": {
+            "parse": "D-DSF｜Demonstrative pronoun, dative, singular, feminine",
+            "gloss": "this"
+          }
+        },
+        {
+          "sortOrder": 146,
+          "form": "τήνδε",
+          "value": {
+            "parse": "D-ASF｜Demonstrative pronoun, accusative, singular, feminine",
+            "gloss": "this"
+          }
+        },
+        {
+          "sortOrder": 147,
+          "form": "οἷα",
+          "value": {
+            "parse": "K-APN｜correlative pronoun, accusative, plural, neuter",
+            "gloss": "such as"
+          }
+        },
+        {
+          "sortOrder": 148,
+          "form": "οἷά",
+          "value": {
+            "parse": "K-NPN｜correlative pronoun, nominative, plural, neuter",
+            "gloss": "such as"
+          }
+        },
+        {
+          "sortOrder": 149,
+          "form": "οἵα",
+          "value": {
+            "parse": "K-NSF｜correlative pronoun, nominative, singular, feminine",
+            "gloss": "such as"
+          }
+        },
+        {
+          "sortOrder": 150,
+          "form": "οἷοι",
+          "value": {
+            "parse": "K-NPM｜correlative pronoun, nominative, plural, masculine",
+            "gloss": "such as"
+          }
+        },
+        {
+          "sortOrder": 151,
+          "form": "οἷοί",
+          "value": {
+            "parse": "K-NPM｜correlative pronoun, nominative, plural, masculine",
+            "gloss": "such as"
+          }
+        },
+        {
+          "sortOrder": 152,
+          "form": "οἷον",
+          "value": {
+            "parse": "K-NSN｜correlative pronoun, nominative, singular, neuter",
+            "gloss": "such as"
+          }
+        },
+        {
+          "sortOrder": 153,
+          "form": "οἷος",
+          "value": {
+            "parse": "K-NSM｜correlative pronoun, nominative, singular, masculine",
+            "gloss": "such as"
+          }
+        },
+        {
+          "sortOrder": 154,
+          "form": "οἵους",
+          "value": {
+            "parse": "K-APM｜correlative pronoun, accusative, plural, masculine",
+            "gloss": "such as"
+          }
+        },
+        {
+          "sortOrder": 155,
+          "form": "ὁποίαν",
+          "value": {
+            "parse": "I-ASF｜Interrogative pronoun, accusative, singular, feminine",
+            "gloss": "what sort"
+          }
+        },
+        {
+          "sortOrder": 156,
+          "form": "ὁποῖοί",
+          "value": {
+            "parse": "I-NPM｜Interrogative pronoun, nominative, plural, masculine",
+            "gloss": "what sort"
+          }
+        },
+        {
+          "sortOrder": 157,
+          "form": "ὁποῖόν",
+          "value": {
+            "parse": "I-NSN｜Interrogative pronoun, nominative, singular, neuter",
+            "gloss": "what sort"
+          }
+        },
+        {
+          "sortOrder": 158,
+          "form": "ὁποῖος",
+          "value": {
+            "parse": "I-NSM｜Interrogative pronoun, nominative, singular, masculine",
+            "gloss": "what sort"
+          }
+        },
+        {
+          "sortOrder": 159,
+          "form": "ἅ",
+          "value": {
+            "parse": "R-NPN｜Relative pronoun, nominative, plural, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 160,
+          "form": "ἃ",
+          "value": {
+            "parse": "R-NPN｜Relative pronoun, nominative, plural, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 161,
+          "form": "Ἃ",
+          "value": {
+            "parse": "R-APN｜Relative pronoun, accusative, plural, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 162,
+          "form": "αἳ",
+          "value": {
+            "parse": "R-NPF｜Relative pronoun, nominative, plural, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 163,
+          "form": "αἷς",
+          "value": {
+            "parse": "R-DPF｜Relative pronoun, dative, plural, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 164,
+          "form": "ἃς",
+          "value": {
+            "parse": "R-APF｜Relative pronoun, accusative, plural, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 165,
+          "form": "ᾗ",
+          "value": {
+            "parse": "R-DSF｜Relative pronoun, dative, singular, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 166,
+          "form": "ἣ",
+          "value": {
+            "parse": "R-NSF｜Relative pronoun, nominative, singular, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 167,
+          "form": "ἥν",
+          "value": {
+            "parse": "R-ASF｜Relative pronoun, accusative, singular, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 168,
+          "form": "ἣν",
+          "value": {
+            "parse": "R-ASF｜Relative pronoun, accusative, singular, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 169,
+          "form": "ἧς",
+          "value": {
+            "parse": "R-GSF｜Relative pronoun, genitive, singular, feminine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 170,
+          "form": "Ὅ",
+          "value": {
+            "parse": "R-ASN｜Relative pronoun, accusative, singular, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 171,
+          "form": "ὃ",
+          "value": {
+            "parse": "R-NSN｜Relative pronoun, nominative, singular, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 172,
+          "form": "Ὃ",
+          "value": {
+            "parse": "R-NSN｜Relative pronoun, nominative, singular, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 173,
+          "form": "οἳ",
+          "value": {
+            "parse": "R-NPM｜Relative pronoun, nominative, plural, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 174,
+          "form": "οἷς",
+          "value": {
+            "parse": "R-DPN｜Relative pronoun, dative, plural, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 175,
+          "form": "Οἷς",
+          "value": {
+            "parse": "R-DPM｜Relative pronoun, dative, plural, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 176,
+          "form": "ὃν",
+          "value": {
+            "parse": "R-ASM｜Relative pronoun, accusative, singular, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 177,
+          "form": "Ὃν",
+          "value": {
+            "parse": "R-ASM｜Relative pronoun, accusative, singular, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 178,
+          "form": "ὅς",
+          "value": {
+            "parse": "R-NSM｜Relative pronoun, nominative, singular, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 179,
+          "form": "ὃς",
+          "value": {
+            "parse": "R-NSM｜Relative pronoun, nominative, singular, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 180,
+          "form": "Ὃς",
+          "value": {
+            "parse": "R-NSM｜Relative pronoun, nominative, singular, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 181,
+          "form": "οὓς",
+          "value": {
+            "parse": "R-APM｜Relative pronoun, accusative, plural, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 182,
+          "form": "Οὓς",
+          "value": {
+            "parse": "R-APM｜Relative pronoun, accusative, plural, masculine",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 183,
+          "form": "ᾧ",
+          "value": {
+            "parse": "R-DSN｜Relative pronoun, dative, singular, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 184,
+          "form": "ὧν",
+          "value": {
+            "parse": "R-GPN｜Relative pronoun, genitive, plural, neuter",
+            "gloss": "which"
+          }
+        },
+        {
+          "sortOrder": 185,
+          "form": "ὅσα",
+          "value": {
+            "parse": "K-NPN｜correlative pronoun, nominative, plural, neuter",
+            "gloss": "just as/how much"
+          }
+        },
+        {
+          "sortOrder": 186,
+          "form": "ὅσαι",
+          "value": {
+            "parse": "K-NPF｜correlative pronoun, nominative, plural, feminine",
+            "gloss": "just as/how much"
+          }
+        },
+        {
+          "sortOrder": 187,
+          "form": "ὅσοι",
+          "value": {
+            "parse": "K-NPM｜correlative pronoun, nominative, plural, masculine",
+            "gloss": "just as/how much"
+          }
+        },
+        {
+          "sortOrder": 188,
+          "form": "Ὅσοι",
+          "value": {
+            "parse": "K-NPM｜correlative pronoun, nominative, plural, masculine",
+            "gloss": "just as/how much"
+          }
+        },
+        {
+          "sortOrder": 189,
+          "form": "ὅσον",
+          "value": {
+            "parse": "K-NSN｜correlative pronoun, nominative, singular, neuter",
+            "gloss": "just as/how much"
+          }
+        },
+        {
+          "sortOrder": 190,
+          "form": "ὅσους",
+          "value": {
+            "parse": "K-APM｜correlative pronoun, accusative, plural, masculine",
+            "gloss": "just as/how much"
+          }
+        },
+        {
+          "sortOrder": 191,
+          "form": "ὅσῳ",
+          "value": {
+            "parse": "K-DSN｜correlative pronoun, dative, singular, neuter",
+            "gloss": "just as/how much"
+          }
+        },
+        {
+          "sortOrder": 192,
+          "form": "ὅσων",
+          "value": {
+            "parse": "K-GPM｜correlative pronoun, genitive, plural, masculine",
+            "gloss": "just as/how much"
+          }
+        },
+        {
+          "sortOrder": 193,
+          "form": "αἵτινες",
+          "value": {
+            "parse": "R-NPF｜Relative pronoun, nominative, plural, feminine",
+            "gloss": "who/which"
+          }
+        },
+        {
+          "sortOrder": 194,
+          "form": "ἅτινα",
+          "value": {
+            "parse": "R-NPN｜Relative pronoun, nominative, plural, neuter",
+            "gloss": "who/which"
+          }
+        },
+        {
+          "sortOrder": 195,
+          "form": "ἅτινά",
+          "value": {
+            "parse": "R-NPN｜Relative pronoun, nominative, plural, neuter",
+            "gloss": "who/which"
+          }
+        },
+        {
+          "sortOrder": 196,
+          "form": "ἥτις",
+          "value": {
+            "parse": "R-NSF｜Relative pronoun, nominative, singular, feminine",
+            "gloss": "who/which"
+          }
+        },
+        {
+          "sortOrder": 197,
+          "form": "οἵτινες",
+          "value": {
+            "parse": "R-NPM｜Relative pronoun, nominative, plural, masculine",
+            "gloss": "who/which"
+          }
+        },
+        {
+          "sortOrder": 198,
+          "form": "οἵτινές",
+          "value": {
+            "parse": "R-NPM｜Relative pronoun, nominative, plural, masculine",
+            "gloss": "who/which"
+          }
+        },
+        {
+          "sortOrder": 199,
+          "form": "ὅστις",
+          "value": {
+            "parse": "R-NSM｜Relative pronoun, nominative, singular, masculine",
+            "gloss": "who/which"
+          }
+        },
+        {
+          "sortOrder": 200,
+          "form": "ὅτου",
+          "value": {
+            "parse": "R-GSN｜Relative pronoun, genitive, singular, neuter",
+            "gloss": "who/which"
+          }
+        },
+        {
+          "sortOrder": 201,
+          "form": "αὗται",
+          "value": {
+            "parse": "D-NPF｜Demonstrative pronoun, nominative, plural, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 202,
+          "form": "αὗταί",
+          "value": {
+            "parse": "D-NPF｜Demonstrative pronoun, nominative, plural, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 203,
+          "form": "αὕτη",
+          "value": {
+            "parse": "D-NSF｜Demonstrative pronoun, nominative, singular, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 204,
+          "form": "Αὕτη",
+          "value": {
+            "parse": "D-NSF｜Demonstrative pronoun, nominative, singular, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 205,
+          "form": "οὗτοι",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 206,
+          "form": "Οὗτοι",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 207,
+          "form": "οὗτοί",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 208,
+          "form": "Οὗτοί",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 209,
+          "form": "οὗτος",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 210,
+          "form": "Οὗτος",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 211,
+          "form": "οὗτός",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 212,
+          "form": "Οὗτός",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 213,
+          "form": "ταῦτα",
+          "value": {
+            "parse": "D-NPN｜Demonstrative pronoun, nominative, plural, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 214,
+          "form": "Ταῦτα",
+          "value": {
+            "parse": "D-NPN｜Demonstrative pronoun, nominative, plural, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 215,
+          "form": "Ταῦτά",
+          "value": {
+            "parse": "D-APN｜Demonstrative pronoun, accusative, plural, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 216,
+          "form": "ταῦτά",
+          "value": {
+            "parse": "D-NPN｜Demonstrative pronoun, nominative, plural, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 217,
+          "form": "ταύταις",
+          "value": {
+            "parse": "D-DPF｜Demonstrative pronoun, dative, plural, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 218,
+          "form": "ταύτας",
+          "value": {
+            "parse": "D-APF｜Demonstrative pronoun, accusative, plural, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 219,
+          "form": "ταύτῃ",
+          "value": {
+            "parse": "D-DSF｜Demonstrative pronoun, dative, singular, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 220,
+          "form": "ταύτην",
+          "value": {
+            "parse": "D-ASF｜Demonstrative pronoun, accusative, singular, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 221,
+          "form": "Ταύτην",
+          "value": {
+            "parse": "D-ASF｜Demonstrative pronoun, accusative, singular, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 222,
+          "form": "ταύτης",
+          "value": {
+            "parse": "D-GSF｜Demonstrative pronoun, genitive, singular, feminine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 223,
+          "form": "τοῦτʼ",
+          "value": {
+            "parse": "D-NSN｜Demonstrative pronoun, nominative, singular, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 224,
+          "form": "τοῦτο",
+          "value": {
+            "parse": "D-NSN｜Demonstrative pronoun, nominative, singular, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 225,
+          "form": "Τοῦτο",
+          "value": {
+            "parse": "D-NSN｜Demonstrative pronoun, nominative, singular, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 226,
+          "form": "τοῦτό",
+          "value": {
+            "parse": "D-NSN｜Demonstrative pronoun, nominative, singular, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 227,
+          "form": "Τοῦτό",
+          "value": {
+            "parse": "D-NSN｜Demonstrative pronoun, nominative, singular, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 228,
+          "form": "τούτοις",
+          "value": {
+            "parse": "D-DPN｜Demonstrative pronoun, dative, plural, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 229,
+          "form": "τοῦτον",
+          "value": {
+            "parse": "D-ASM｜Demonstrative pronoun, accusative, singular, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 230,
+          "form": "Τοῦτον",
+          "value": {
+            "parse": "D-ASM｜Demonstrative pronoun, accusative, singular, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 231,
+          "form": "τούτου",
+          "value": {
+            "parse": "D-GSN｜Demonstrative pronoun, genitive, singular, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 232,
+          "form": "Τούτου",
+          "value": {
+            "parse": "D-GSN｜Demonstrative pronoun, genitive, singular, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 233,
+          "form": "τούτους",
+          "value": {
+            "parse": "D-APM｜Demonstrative pronoun, accusative, plural, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 234,
+          "form": "Τούτους",
+          "value": {
+            "parse": "D-APM｜Demonstrative pronoun, accusative, plural, masculine",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 235,
+          "form": "τούτῳ",
+          "value": {
+            "parse": "D-DSN｜Demonstrative pronoun, dative, singular, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 236,
+          "form": "τούτων",
+          "value": {
+            "parse": "D-GPN｜Demonstrative pronoun, genitive, plural, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 237,
+          "form": "Τούτων",
+          "value": {
+            "parse": "D-GPN｜Demonstrative pronoun, genitive, plural, neuter",
+            "gloss": "this/he/she/it"
+          }
+        },
+        {
+          "sortOrder": 238,
+          "form": "πηλίκοις",
+          "value": {
+            "parse": "I-DPN｜Interrogative pronoun, dative, plural, neuter",
+            "gloss": "how great"
+          }
+        },
+        {
+          "sortOrder": 239,
+          "form": "πηλίκος",
+          "value": {
+            "parse": "I-NSM｜Interrogative pronoun, nominative, singular, masculine",
+            "gloss": "how great"
+          }
+        },
+        {
+          "sortOrder": 240,
+          "form": "Ποῖα",
+          "value": {
+            "parse": "I-APN｜Interrogative pronoun, accusative, plural, neuter",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 241,
+          "form": "ποίᾳ",
+          "value": {
+            "parse": "I-DSF｜Interrogative pronoun, dative, singular, feminine",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 242,
+          "form": "ποία",
+          "value": {
+            "parse": "I-NSF｜Interrogative pronoun, nominative, singular, feminine",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 243,
+          "form": "Ποία",
+          "value": {
+            "parse": "I-NSF｜Interrogative pronoun, nominative, singular, feminine",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 244,
+          "form": "ποίαν",
+          "value": {
+            "parse": "I-ASF｜Interrogative pronoun, accusative, singular, feminine",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 245,
+          "form": "Ποίας",
+          "value": {
+            "parse": "I-APF｜Interrogative pronoun, accusative, plural, feminine",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 246,
+          "form": "ποίας",
+          "value": {
+            "parse": "I-GSF｜Interrogative pronoun, genitive, singular, feminine",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 247,
+          "form": "ποῖον",
+          "value": {
+            "parse": "I-NSN｜Interrogative pronoun, nominative, singular, neuter",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 248,
+          "form": "ποίου",
+          "value": {
+            "parse": "I-GSM｜Interrogative pronoun, genitive, singular, masculine",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 249,
+          "form": "ποίῳ",
+          "value": {
+            "parse": "I-DSN｜Interrogative pronoun, dative, singular, neuter",
+            "gloss": "what?"
+          }
+        },
+        {
+          "sortOrder": 250,
+          "form": "πόσα",
+          "value": {
+            "parse": "Q-APN｜correlative or interrogative pronoun, accusative, plural, neuter",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 251,
+          "form": "πόσαι",
+          "value": {
+            "parse": "Q-NPF｜correlative or interrogative pronoun, nominative, plural, feminine",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 252,
+          "form": "πόσας",
+          "value": {
+            "parse": "Q-APF｜correlative or interrogative pronoun, accusative, plural, feminine",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 253,
+          "form": "πόσην",
+          "value": {
+            "parse": "Q-ASF｜correlative or interrogative pronoun, accusative, singular, feminine",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 254,
+          "form": "Πόσοι",
+          "value": {
+            "parse": "Q-NPM｜correlative or interrogative pronoun, nominative, plural, masculine",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 255,
+          "form": "πόσον",
+          "value": {
+            "parse": "Q-NSN｜correlative or interrogative pronoun, nominative, singular, neuter",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 256,
+          "form": "Πόσον",
+          "value": {
+            "parse": "Q-ASN｜correlative or interrogative pronoun, accusative, singular, neuter",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 257,
+          "form": "Πόσος",
+          "value": {
+            "parse": "Q-NSM｜correlative or interrogative pronoun, nominative, singular, masculine",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 258,
+          "form": "πόσους",
+          "value": {
+            "parse": "Q-APM｜correlative or interrogative pronoun, accusative, plural, masculine",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 259,
+          "form": "Πόσους",
+          "value": {
+            "parse": "Q-APM｜correlative or interrogative pronoun, accusative, plural, masculine",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 260,
+          "form": "πόσῳ",
+          "value": {
+            "parse": "Q-DSN｜correlative or interrogative pronoun, dative, singular, neuter",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 261,
+          "form": "πόσων",
+          "value": {
+            "parse": "Q-GPF｜correlative or interrogative pronoun, genitive, plural, feminine",
+            "gloss": "how much/many"
+          }
+        },
+        {
+          "sortOrder": 262,
+          "form": "ποταπαὶ",
+          "value": {
+            "parse": "I-NPF｜Interrogative pronoun, nominative, plural, feminine",
+            "gloss": "of what kind?"
+          }
+        },
+        {
+          "sortOrder": 263,
+          "form": "ποταπὴ",
+          "value": {
+            "parse": "I-NSF｜Interrogative pronoun, nominative, singular, feminine",
+            "gloss": "of what kind?"
+          }
+        },
+        {
+          "sortOrder": 264,
+          "form": "ποταπὴν",
+          "value": {
+            "parse": "I-ASF｜Interrogative pronoun, accusative, singular, feminine",
+            "gloss": "of what kind?"
+          }
+        },
+        {
+          "sortOrder": 265,
+          "form": "ποταποὶ",
+          "value": {
+            "parse": "I-NPM｜Interrogative pronoun, nominative, plural, masculine",
+            "gloss": "of what kind?"
+          }
+        },
+        {
+          "sortOrder": 266,
+          "form": "Ποταπός",
+          "value": {
+            "parse": "I-NSM｜Interrogative pronoun, nominative, singular, masculine",
+            "gloss": "of what kind?"
+          }
+        },
+        {
+          "sortOrder": 267,
+          "form": "ποταπὸς",
+          "value": {
+            "parse": "I-NSM｜Interrogative pronoun, nominative, singular, masculine",
+            "gloss": "of what kind?"
+          }
+        },
+        {
+          "sortOrder": 268,
+          "form": "ποταποὺς",
+          "value": {
+            "parse": "I-APM｜Interrogative pronoun, accusative, plural, masculine",
+            "gloss": "of what kind?"
+          }
+        },
+        {
+          "sortOrder": 269,
+          "form": "σεαυτόν",
+          "value": {
+            "parse": "F-2ASM｜Reflexive pronoun, second, accusative, singular, masculine",
+            "gloss": "yourself"
+          }
+        },
+        {
+          "sortOrder": 270,
+          "form": "σεαυτὸν",
+          "value": {
+            "parse": "F-2ASM｜Reflexive pronoun, second, accusative, singular, masculine",
+            "gloss": "yourself"
+          }
+        },
+        {
+          "sortOrder": 271,
+          "form": "σεαυτοῦ",
+          "value": {
+            "parse": "F-2GSM｜Reflexive pronoun, second, genitive, singular, masculine",
+            "gloss": "yourself"
+          }
+        },
+        {
+          "sortOrder": 272,
+          "form": "σεαυτῷ",
+          "value": {
+            "parse": "F-2DSM｜Reflexive pronoun, second, dative, singular, masculine",
+            "gloss": "yourself"
+          }
+        },
+        {
+          "sortOrder": 273,
+          "form": "σὰ",
+          "value": {
+            "parse": "S-2SNPN｜poSsessive pronoun, second, singular, nominative, plural, neuter",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 274,
+          "form": "σά",
+          "value": {
+            "parse": "S-2SNPN｜poSsessive pronoun, second, singular, nominative, plural, neuter",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 275,
+          "form": "σῇ",
+          "value": {
+            "parse": "S-2SDSF｜poSsessive pronoun, second, singular, dative, singular, feminine",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 276,
+          "form": "σὴν",
+          "value": {
+            "parse": "S-2SASF｜poSsessive pronoun, second, singular, accusative, singular, feminine",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 277,
+          "form": "σῆς",
+          "value": {
+            "parse": "S-2SGSF｜poSsessive pronoun, second, singular, genitive, singular, feminine",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 278,
+          "form": "σοὶ",
+          "value": {
+            "parse": "P-2DS｜Personal pronoun, second, dative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 279,
+          "form": "σόν",
+          "value": {
+            "parse": "S-2SASN｜poSsessive pronoun, second, singular, accusative, singular, neuter",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 280,
+          "form": "σὸν",
+          "value": {
+            "parse": "S-2SNSN｜poSsessive pronoun, second, singular, nominative, singular, neuter",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 281,
+          "form": "σὸς",
+          "value": {
+            "parse": "S-2SNSM｜poSsessive pronoun, second, singular, nominative, singular, masculine",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 282,
+          "form": "σούς",
+          "value": {
+            "parse": "S-2SAPM｜poSsessive pronoun, second, singular, accusative, plural, masculine",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 283,
+          "form": "σῷ",
+          "value": {
+            "parse": "S-2SDSN｜poSsessive pronoun, second, singular, dative, singular, neuter",
+            "gloss": "your"
+          }
+        },
+        {
+          "sortOrder": 284,
+          "form": "σε",
+          "value": {
+            "parse": "P-2AS｜Personal pronoun, second, accusative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 285,
+          "form": "σέ",
+          "value": {
+            "parse": "P-2AS｜Personal pronoun, second, accusative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 286,
+          "form": "σὲ",
+          "value": {
+            "parse": "P-2AS｜Personal pronoun, second, accusative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 287,
+          "form": "σοι",
+          "value": {
+            "parse": "P-2DS｜Personal pronoun, second, dative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 288,
+          "form": "σοί",
+          "value": {
+            "parse": "P-2DS｜Personal pronoun, second, dative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 289,
+          "form": "Σοὶ",
+          "value": {
+            "parse": "P-2DS｜Personal pronoun, second, dative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 290,
+          "form": "σου",
+          "value": {
+            "parse": "P-2GS｜Personal pronoun, second, genitive, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 291,
+          "form": "σού",
+          "value": {
+            "parse": "P-2GS｜Personal pronoun, second, genitive, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 292,
+          "form": "σοῦ",
+          "value": {
+            "parse": "P-2GS｜Personal pronoun, second, genitive, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 293,
+          "form": "σύ",
+          "value": {
+            "parse": "P-2NS｜Personal pronoun, second, nominative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 294,
+          "form": "σὺ",
+          "value": {
+            "parse": "P-2NS｜Personal pronoun, second, nominative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 295,
+          "form": "Σὺ",
+          "value": {
+            "parse": "P-2NS｜Personal pronoun, second, nominative, singular",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 296,
+          "form": "ὑμᾶς",
+          "value": {
+            "parse": "P-2AP｜Personal pronoun, second, accusative, plural",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 297,
+          "form": "ὑμεῖς",
+          "value": {
+            "parse": "P-2NP｜Personal pronoun, second, nominative, plural",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 298,
+          "form": "Ὑμεῖς",
+          "value": {
+            "parse": "P-2NP｜Personal pronoun, second, nominative, plural",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 299,
+          "form": "ὑμῖν",
+          "value": {
+            "parse": "P-2DP｜Personal pronoun, second, dative, plural",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 300,
+          "form": "Ὑμῖν",
+          "value": {
+            "parse": "P-2DP｜Personal pronoun, second, dative, plural",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 301,
+          "form": "ὑμῶν",
+          "value": {
+            "parse": "P-2GP｜Personal pronoun, second, genitive, plural",
+            "gloss": "you"
+          }
+        },
+        {
+          "sortOrder": 302,
+          "form": "τηλικαῦτα",
+          "value": {
+            "parse": "D-NPN｜Demonstrative pronoun, nominative, plural, neuter",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 303,
+          "form": "τηλικαύτης",
+          "value": {
+            "parse": "D-GSF｜Demonstrative pronoun, genitive, singular, feminine",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 304,
+          "form": "τηλικοῦτος",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 305,
+          "form": "τηλικούτου",
+          "value": {
+            "parse": "D-GSM｜Demonstrative pronoun, genitive, singular, masculine",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 306,
+          "form": "τι",
+          "value": {
+            "parse": "X-NSN｜indefinite pronoun, nominative, singular, neuter",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 307,
+          "form": "τί",
+          "value": {
+            "parse": "I-NSN｜Interrogative pronoun, nominative, singular, neuter",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 308,
+          "form": "τινα",
+          "value": {
+            "parse": "X-NPN｜indefinite pronoun, nominative, plural, neuter",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 309,
+          "form": "τινά",
+          "value": {
+            "parse": "X-ASF｜indefinite pronoun, accusative, singular, feminine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 310,
+          "form": "τινὰ",
+          "value": {
+            "parse": "X-ASM｜indefinite pronoun, accusative, singular, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 311,
+          "form": "τινας",
+          "value": {
+            "parse": "X-APM｜indefinite pronoun, accusative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 312,
+          "form": "τινάς",
+          "value": {
+            "parse": "X-APF｜indefinite pronoun, accusative, plural, feminine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 313,
+          "form": "τινὰς",
+          "value": {
+            "parse": "X-APM｜indefinite pronoun, accusative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 314,
+          "form": "τινες",
+          "value": {
+            "parse": "X-NPM｜indefinite pronoun, nominative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 315,
+          "form": "τινές",
+          "value": {
+            "parse": "X-NPM｜indefinite pronoun, nominative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 316,
+          "form": "τινὲς",
+          "value": {
+            "parse": "X-NPM｜indefinite pronoun, nominative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 317,
+          "form": "Τινὲς",
+          "value": {
+            "parse": "X-NPM｜indefinite pronoun, nominative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 318,
+          "form": "τινι",
+          "value": {
+            "parse": "X-DSN｜indefinite pronoun, dative, singular, neuter",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 319,
+          "form": "τινὶ",
+          "value": {
+            "parse": "X-DSM｜indefinite pronoun, dative, singular, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 320,
+          "form": "τινος",
+          "value": {
+            "parse": "X-GSN｜indefinite pronoun, genitive, singular, neuter",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 321,
+          "form": "τινός",
+          "value": {
+            "parse": "X-GSM｜indefinite pronoun, genitive, singular, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 322,
+          "form": "τινὸς",
+          "value": {
+            "parse": "X-GSM｜indefinite pronoun, genitive, singular, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 323,
+          "form": "τινῶν",
+          "value": {
+            "parse": "X-GPM｜indefinite pronoun, genitive, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 324,
+          "form": "τινων",
+          "value": {
+            "parse": "X-GPN｜indefinite pronoun, genitive, plural, neuter",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 325,
+          "form": "Τινῶν",
+          "value": {
+            "parse": "X-GPM｜indefinite pronoun, genitive, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 326,
+          "form": "τις",
+          "value": {
+            "parse": "X-NSM｜indefinite pronoun, nominative, singular, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 327,
+          "form": "τίς",
+          "value": {
+            "parse": "I-NSM｜Interrogative pronoun, nominative, singular, masculine",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 328,
+          "form": "τισιν",
+          "value": {
+            "parse": "X-DPM｜indefinite pronoun, dative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 329,
+          "form": "τισίν",
+          "value": {
+            "parse": "X-DPM｜indefinite pronoun, dative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 330,
+          "form": "τισὶν",
+          "value": {
+            "parse": "X-DPM｜indefinite pronoun, dative, plural, masculine",
+            "gloss": "one"
+          }
+        },
+        {
+          "sortOrder": 331,
+          "form": "Τί",
+          "value": {
+            "parse": "I-NSN｜Interrogative pronoun, nominative, singular, neuter",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 332,
+          "form": "τίνα",
+          "value": {
+            "parse": "I-NPN｜Interrogative pronoun, nominative, plural, neuter",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 333,
+          "form": "Τίνα",
+          "value": {
+            "parse": "I-ASM｜Interrogative pronoun, accusative, singular, masculine",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 334,
+          "form": "τίνας",
+          "value": {
+            "parse": "I-APM｜Interrogative pronoun, accusative, plural, masculine",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 335,
+          "form": "τίνες",
+          "value": {
+            "parse": "I-NPM｜Interrogative pronoun, nominative, plural, masculine",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 336,
+          "form": "Τίνες",
+          "value": {
+            "parse": "I-NPM｜Interrogative pronoun, nominative, plural, masculine",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 337,
+          "form": "τίνι",
+          "value": {
+            "parse": "I-DSN｜Interrogative pronoun, dative, singular, neuter",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 338,
+          "form": "Τίνι",
+          "value": {
+            "parse": "I-DSN｜Interrogative pronoun, dative, singular, neuter",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 339,
+          "form": "τίνος",
+          "value": {
+            "parse": "I-GSN｜Interrogative pronoun, genitive, singular, neuter",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 340,
+          "form": "Τίνος",
+          "value": {
+            "parse": "I-GSM｜Interrogative pronoun, genitive, singular, masculine",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 341,
+          "form": "τίνων",
+          "value": {
+            "parse": "I-GPN｜Interrogative pronoun, genitive, plural, neuter",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 342,
+          "form": "Τίς",
+          "value": {
+            "parse": "I-NSM｜Interrogative pronoun, nominative, singular, masculine",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 343,
+          "form": "τίσιν",
+          "value": {
+            "parse": "I-DPM｜Interrogative pronoun, dative, plural, masculine",
+            "gloss": "which?"
+          }
+        },
+        {
+          "sortOrder": 344,
+          "form": "τοιᾶσδε",
+          "value": {
+            "parse": "D-GSF｜Demonstrative pronoun, genitive, singular, feminine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 345,
+          "form": "τοιαῦτα",
+          "value": {
+            "parse": "D-APN｜Demonstrative pronoun, accusative, plural, neuter",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 346,
+          "form": "τοιαῦται",
+          "value": {
+            "parse": "D-NPF｜Demonstrative pronoun, nominative, plural, feminine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 347,
+          "form": "τοιαύταις",
+          "value": {
+            "parse": "D-DPF｜Demonstrative pronoun, dative, plural, feminine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 348,
+          "form": "τοιαύτας",
+          "value": {
+            "parse": "D-APF｜Demonstrative pronoun, accusative, plural, feminine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 349,
+          "form": "τοιαύτη",
+          "value": {
+            "parse": "D-NSF｜Demonstrative pronoun, nominative, singular, feminine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 350,
+          "form": "τοιαύτην",
+          "value": {
+            "parse": "D-ASF｜Demonstrative pronoun, accusative, singular, feminine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 351,
+          "form": "τοιοῦτο",
+          "value": {
+            "parse": "D-ASN｜Demonstrative pronoun, accusative, singular, neuter",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 352,
+          "form": "τοιοῦτοι",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 353,
+          "form": "τοιούτοις",
+          "value": {
+            "parse": "D-DPN｜Demonstrative pronoun, dative, plural, neuter",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 354,
+          "form": "τοιοῦτον",
+          "value": {
+            "parse": "D-ASM｜Demonstrative pronoun, accusative, singular, masculine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 355,
+          "form": "τοιοῦτος",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 356,
+          "form": "Τοιοῦτος",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 357,
+          "form": "τοιούτου",
+          "value": {
+            "parse": "D-GSM｜Demonstrative pronoun, genitive, singular, masculine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 358,
+          "form": "τοιούτους",
+          "value": {
+            "parse": "D-APM｜Demonstrative pronoun, accusative, plural, masculine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 359,
+          "form": "τοιούτῳ",
+          "value": {
+            "parse": "D-DSM｜Demonstrative pronoun, dative, singular, masculine",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 360,
+          "form": "τοιούτων",
+          "value": {
+            "parse": "D-GPN｜Demonstrative pronoun, genitive, plural, neuter",
+            "gloss": "such as this"
+          }
+        },
+        {
+          "sortOrder": 361,
+          "form": "τοσαῦτα",
+          "value": {
+            "parse": "D-NPN｜Demonstrative pronoun, nominative, plural, neuter",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 362,
+          "form": "τοσαύτην",
+          "value": {
+            "parse": "D-ASF｜Demonstrative pronoun, accusative, singular, feminine",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 363,
+          "form": "τοσοῦτο",
+          "value": {
+            "parse": "D-ASN｜Demonstrative pronoun, accusative, singular, neuter",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 364,
+          "form": "τοσοῦτοι",
+          "value": {
+            "parse": "D-NPM｜Demonstrative pronoun, nominative, plural, masculine",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 365,
+          "form": "τοσοῦτον",
+          "value": {
+            "parse": "D-ASN｜Demonstrative pronoun, accusative, singular, neuter",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 366,
+          "form": "τοσοῦτος",
+          "value": {
+            "parse": "D-NSM｜Demonstrative pronoun, nominative, singular, masculine",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 367,
+          "form": "τοσούτου",
+          "value": {
+            "parse": "D-GSN｜Demonstrative pronoun, genitive, singular, neuter",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 368,
+          "form": "τοσούτους",
+          "value": {
+            "parse": "D-APM｜Demonstrative pronoun, accusative, plural, masculine",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 369,
+          "form": "Τοσούτῳ",
+          "value": {
+            "parse": "D-DSM｜Demonstrative pronoun, dative, singular, masculine",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 370,
+          "form": "τοσούτῳ",
+          "value": {
+            "parse": "D-DSN｜Demonstrative pronoun, dative, singular, neuter",
+            "gloss": "so great"
+          }
+        },
+        {
+          "sortOrder": 371,
+          "form": "τοσούτων",
+          "value": {
+            "parse": "D-GPM｜Demonstrative pronoun, genitive, plural, masculine",
+            "gloss": "so great"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepositions",
+      "source": "learn-koine/src/greek_text/greekPrepositions.js (export greekPrepositions)",
+      "valueType": "string",
+      "count": 103,
+      "items": [
+        {
+          "sortOrder": 1,
+          "form": "Διὰ",
+          "value": "through/because of"
+        },
+        {
+          "sortOrder": 2,
+          "form": "Εἰς",
+          "value": "unto/toward"
+        },
+        {
+          "sortOrder": 3,
+          "form": "Κατʼ",
+          "value": "according to"
+        },
+        {
+          "sortOrder": 4,
+          "form": "Κατὰ",
+          "value": "according to"
+        },
+        {
+          "sortOrder": 5,
+          "form": "Μεθʼ",
+          "value": "with/after"
+        },
+        {
+          "sortOrder": 6,
+          "form": "Μετὰ",
+          "value": "with/after"
+        },
+        {
+          "sortOrder": 7,
+          "form": "Παρὰ",
+          "value": "from/with/beside"
+        },
+        {
+          "sortOrder": 8,
+          "form": "Περὶ",
+          "value": "about/concerning"
+        },
+        {
+          "sortOrder": 9,
+          "form": "Πρὸ",
+          "value": "before"
+        },
+        {
+          "sortOrder": 10,
+          "form": "Πρὸς",
+          "value": "to/with"
+        },
+        {
+          "sortOrder": 11,
+          "form": "απο",
+          "value": "away from"
+        },
+        {
+          "sortOrder": 12,
+          "form": "διʼ",
+          "value": "through/because of"
+        },
+        {
+          "sortOrder": 13,
+          "form": "διά",
+          "value": "through/because of"
+        },
+        {
+          "sortOrder": 14,
+          "form": "διὰ",
+          "value": "through/because of"
+        },
+        {
+          "sortOrder": 15,
+          "form": "εἰς",
+          "value": "unto/toward"
+        },
+        {
+          "sortOrder": 16,
+          "form": "εἴς",
+          "value": "unto/toward"
+        },
+        {
+          "sortOrder": 17,
+          "form": "εἵνεκεν",
+          "value": "because of"
+        },
+        {
+          "sortOrder": 18,
+          "form": "καθʼ",
+          "value": "according to"
+        },
+        {
+          "sortOrder": 19,
+          "form": "κατ",
+          "value": "according to"
+        },
+        {
+          "sortOrder": 20,
+          "form": "κατʼ",
+          "value": "according to"
+        },
+        {
+          "sortOrder": 21,
+          "form": "κατά",
+          "value": "according to"
+        },
+        {
+          "sortOrder": 22,
+          "form": "κατέναντι",
+          "value": "before"
+        },
+        {
+          "sortOrder": 23,
+          "form": "κατενώπιον",
+          "value": "before"
+        },
+        {
+          "sortOrder": 24,
+          "form": "κατὰ",
+          "value": "according to"
+        },
+        {
+          "sortOrder": 25,
+          "form": "μέχρι",
+          "value": "until"
+        },
+        {
+          "sortOrder": 26,
+          "form": "μέχρις",
+          "value": "until"
+        },
+        {
+          "sortOrder": 27,
+          "form": "μεθʼ",
+          "value": "with/after"
+        },
+        {
+          "sortOrder": 28,
+          "form": "μεθ᾿",
+          "value": "with/after"
+        },
+        {
+          "sortOrder": 29,
+          "form": "μετʼ",
+          "value": "with/after"
+        },
+        {
+          "sortOrder": 30,
+          "form": "μεταξὺ",
+          "value": "between/meanwhile"
+        },
+        {
+          "sortOrder": 31,
+          "form": "μετὰ",
+          "value": "with/after"
+        },
+        {
+          "sortOrder": 32,
+          "form": "πέραν",
+          "value": "other side"
+        },
+        {
+          "sortOrder": 33,
+          "form": "παρʼ",
+          "value": "from/with/beside"
+        },
+        {
+          "sortOrder": 34,
+          "form": "παρ",
+          "value": "from/with/beside"
+        },
+        {
+          "sortOrder": 35,
+          "form": "παρά",
+          "value": "from/with/beside"
+        },
+        {
+          "sortOrder": 36,
+          "form": "παρεκτὸς",
+          "value": "except"
+        },
+        {
+          "sortOrder": 37,
+          "form": "παρὰ",
+          "value": "from/with/beside"
+        },
+        {
+          "sortOrder": 38,
+          "form": "περί",
+          "value": "about/concerning"
+        },
+        {
+          "sortOrder": 39,
+          "form": "περὶ",
+          "value": "about/concerning"
+        },
+        {
+          "sortOrder": 40,
+          "form": "πλὴν",
+          "value": "but/however"
+        },
+        {
+          "sortOrder": 41,
+          "form": "πρός",
+          "value": "to/with"
+        },
+        {
+          "sortOrder": 42,
+          "form": "πρὸ",
+          "value": "before"
+        },
+        {
+          "sortOrder": 43,
+          "form": "πρὸς",
+          "value": "to/with"
+        },
+        {
+          "sortOrder": 44,
+          "form": "σύν",
+          "value": "with"
+        },
+        {
+          "sortOrder": 45,
+          "form": "σὺν",
+          "value": "with"
+        },
+        {
+          "sortOrder": 46,
+          "form": "χωρίς",
+          "value": "without"
+        },
+        {
+          "sortOrder": 47,
+          "form": "χωρὶς",
+          "value": "without"
+        },
+        {
+          "sortOrder": 48,
+          "form": "ἀνθʼ",
+          "value": "for"
+        },
+        {
+          "sortOrder": 49,
+          "form": "ἀντὶ",
+          "value": "for"
+        },
+        {
+          "sortOrder": 50,
+          "form": "ἀνὰ",
+          "value": "each"
+        },
+        {
+          "sortOrder": 51,
+          "form": "ἀπʼ",
+          "value": "away from"
+        },
+        {
+          "sortOrder": 52,
+          "form": "ἀπέναντι",
+          "value": "opposite"
+        },
+        {
+          "sortOrder": 53,
+          "form": "ἀπό",
+          "value": "away from"
+        },
+        {
+          "sortOrder": 54,
+          "form": "ἀπὸ",
+          "value": "away from"
+        },
+        {
+          "sortOrder": 55,
+          "form": "ἀφʼ",
+          "value": "away from"
+        },
+        {
+          "sortOrder": 56,
+          "form": "ἄνευ",
+          "value": "without"
+        },
+        {
+          "sortOrder": 57,
+          "form": "ἄτερ",
+          "value": "without"
+        },
+        {
+          "sortOrder": 58,
+          "form": "ἄχρι",
+          "value": "until"
+        },
+        {
+          "sortOrder": 59,
+          "form": "ἄχρις",
+          "value": "until"
+        },
+        {
+          "sortOrder": 60,
+          "form": "Ἀπὸ",
+          "value": "away from"
+        },
+        {
+          "sortOrder": 61,
+          "form": "Ἄχρι",
+          "value": "until"
+        },
+        {
+          "sortOrder": 62,
+          "form": "ἐγγύς",
+          "value": "near"
+        },
+        {
+          "sortOrder": 63,
+          "form": "ἐγγὺς",
+          "value": "near"
+        },
+        {
+          "sortOrder": 64,
+          "form": "ἐκ",
+          "value": "out from"
+        },
+        {
+          "sortOrder": 65,
+          "form": "ἐκτὸς",
+          "value": "outside/except"
+        },
+        {
+          "sortOrder": 66,
+          "form": "ἐν",
+          "value": "in/on/among"
+        },
+        {
+          "sortOrder": 67,
+          "form": "ἐνώπιον",
+          "value": "before"
+        },
+        {
+          "sortOrder": 68,
+          "form": "ἐνώπιόν",
+          "value": "before"
+        },
+        {
+          "sortOrder": 69,
+          "form": "ἐξ",
+          "value": "out from"
+        },
+        {
+          "sortOrder": 70,
+          "form": "ἐπʼ",
+          "value": "upon/to/against"
+        },
+        {
+          "sortOrder": 71,
+          "form": "ἐπάνω",
+          "value": "above"
+        },
+        {
+          "sortOrder": 72,
+          "form": "ἐπέκεινα",
+          "value": "beyond"
+        },
+        {
+          "sortOrder": 73,
+          "form": "ἐπί",
+          "value": "upon/to/against"
+        },
+        {
+          "sortOrder": 74,
+          "form": "ἐπὶ",
+          "value": "upon/to/against"
+        },
+        {
+          "sortOrder": 75,
+          "form": "ἐφʼ",
+          "value": "upon/to/against"
+        },
+        {
+          "sortOrder": 76,
+          "form": "ἔμπροσθέν",
+          "value": "before"
+        },
+        {
+          "sortOrder": 77,
+          "form": "ἔμπροσθεν",
+          "value": "before"
+        },
+        {
+          "sortOrder": 78,
+          "form": "ἔν",
+          "value": "in/on/among"
+        },
+        {
+          "sortOrder": 79,
+          "form": "ἔναντι",
+          "value": "before"
+        },
+        {
+          "sortOrder": 80,
+          "form": "ἔξω",
+          "value": "out/outside(r)"
+        },
+        {
+          "sortOrder": 81,
+          "form": "ἕνεκα",
+          "value": "because of"
+        },
+        {
+          "sortOrder": 82,
+          "form": "ἕνεκεν",
+          "value": "because of"
+        },
+        {
+          "sortOrder": 83,
+          "form": "ἕως",
+          "value": "until"
+        },
+        {
+          "sortOrder": 84,
+          "form": "Ἐγγύς",
+          "value": "near"
+        },
+        {
+          "sortOrder": 85,
+          "form": "Ἐκ",
+          "value": "out from"
+        },
+        {
+          "sortOrder": 86,
+          "form": "Ἐν",
+          "value": "in/on/among"
+        },
+        {
+          "sortOrder": 87,
+          "form": "Ἐξ",
+          "value": "out from"
+        },
+        {
+          "sortOrder": 88,
+          "form": "Ἐπʼ",
+          "value": "upon/to/against"
+        },
+        {
+          "sortOrder": 89,
+          "form": "Ἐπὶ",
+          "value": "upon/to/against"
+        },
+        {
+          "sortOrder": 90,
+          "form": "Ἐφʼ",
+          "value": "upon/to/against"
+        },
+        {
+          "sortOrder": 91,
+          "form": "Ἕνεκα",
+          "value": "because of"
+        },
+        {
+          "sortOrder": 92,
+          "form": "Ἕνεκεν",
+          "value": "because of"
+        },
+        {
+          "sortOrder": 93,
+          "form": "Ἕως",
+          "value": "until"
+        },
+        {
+          "sortOrder": 94,
+          "form": "ὀπίσω",
+          "value": "after"
+        },
+        {
+          "sortOrder": 95,
+          "form": "Ὀπίσω",
+          "value": "after"
+        },
+        {
+          "sortOrder": 96,
+          "form": "ὑπʼ",
+          "value": "under/awayby"
+        },
+        {
+          "sortOrder": 97,
+          "form": "ὑπεράνω",
+          "value": "above"
+        },
+        {
+          "sortOrder": 98,
+          "form": "ὑπερέκεινα",
+          "value": "beyond"
+        },
+        {
+          "sortOrder": 99,
+          "form": "ὑποκάτω",
+          "value": "under"
+        },
+        {
+          "sortOrder": 100,
+          "form": "ὑπό",
+          "value": "under/by"
+        },
+        {
+          "sortOrder": 101,
+          "form": "ὑπὲρ",
+          "value": "above/for"
+        },
+        {
+          "sortOrder": 102,
+          "form": "ὑπὸ",
+          "value": "under/by"
+        },
+        {
+          "sortOrder": 103,
+          "form": "ὑφʼ",
+          "value": "under"
+        }
+      ]
+    },
+    {
+      "id": "conjunctions",
+      "source": "learn-koine/src/greek_text/greekConjunctions.js (export greekConjunctions)",
+      "valueType": "string",
+      "count": 104,
+      "items": [
+        {
+          "sortOrder": 1,
+          "form": "Διό",
+          "value": "therefore"
+        },
+        {
+          "sortOrder": 2,
+          "form": "Διόπερ",
+          "value": "for"
+        },
+        {
+          "sortOrder": 3,
+          "form": "Διότι",
+          "value": "because"
+        },
+        {
+          "sortOrder": 4,
+          "form": "Διὸ",
+          "value": "therefore"
+        },
+        {
+          "sortOrder": 5,
+          "form": "Εἴτε",
+          "value": "whether"
+        },
+        {
+          "sortOrder": 6,
+          "form": "Καί",
+          "value": "and/also"
+        },
+        {
+          "sortOrder": 7,
+          "form": "Καθάπερ",
+          "value": "just as"
+        },
+        {
+          "sortOrder": 8,
+          "form": "Καθὼς",
+          "value": "as/just as"
+        },
+        {
+          "sortOrder": 9,
+          "form": "Καὶ",
+          "value": "and/also"
+        },
+        {
+          "sortOrder": 10,
+          "form": "Μήποτε",
+          "value": "lest"
+        },
+        {
+          "sortOrder": 11,
+          "form": "Οὐδὲ",
+          "value": "and not"
+        },
+        {
+          "sortOrder": 12,
+          "form": "Οὐκοῦν",
+          "value": "so"
+        },
+        {
+          "sortOrder": 13,
+          "form": "Οὔτε",
+          "value": "neither"
+        },
+        {
+          "sortOrder": 14,
+          "form": "Τοίνυν",
+          "value": "then"
+        },
+        {
+          "sortOrder": 15,
+          "form": "Τοιγαροῦν",
+          "value": "therefore"
+        },
+        {
+          "sortOrder": 16,
+          "form": "γάρ",
+          "value": "for"
+        },
+        {
+          "sortOrder": 17,
+          "form": "γὰρ",
+          "value": "for"
+        },
+        {
+          "sortOrder": 18,
+          "form": "δʼ",
+          "value": "but/and/then"
+        },
+        {
+          "sortOrder": 19,
+          "form": "δέ",
+          "value": "but/and/then"
+        },
+        {
+          "sortOrder": 20,
+          "form": "διό",
+          "value": "therefore"
+        },
+        {
+          "sortOrder": 21,
+          "form": "διόπερ",
+          "value": "for"
+        },
+        {
+          "sortOrder": 22,
+          "form": "διότι",
+          "value": "because"
+        },
+        {
+          "sortOrder": 23,
+          "form": "διὸ",
+          "value": "therefore"
+        },
+        {
+          "sortOrder": 24,
+          "form": "δὲ",
+          "value": "but/and/then"
+        },
+        {
+          "sortOrder": 25,
+          "form": "εἴπερ",
+          "value": "if so/since"
+        },
+        {
+          "sortOrder": 26,
+          "form": "εἴτε",
+          "value": "whether...or"
+        },
+        {
+          "sortOrder": 27,
+          "form": "καί",
+          "value": "and"
+        },
+        {
+          "sortOrder": 28,
+          "form": "καίπερ",
+          "value": "although"
+        },
+        {
+          "sortOrder": 29,
+          "form": "καίτοι",
+          "value": "and yet/although"
+        },
+        {
+          "sortOrder": 30,
+          "form": "καίτοιγε",
+          "value": "and yet/although"
+        },
+        {
+          "sortOrder": 31,
+          "form": "καθάπερ",
+          "value": "just as"
+        },
+        {
+          "sortOrder": 32,
+          "form": "καθότι",
+          "value": "as/just as"
+        },
+        {
+          "sortOrder": 33,
+          "form": "καθώς",
+          "value": "as/just as"
+        },
+        {
+          "sortOrder": 34,
+          "form": "καθώσπερ",
+          "value": "as"
+        },
+        {
+          "sortOrder": 35,
+          "form": "καθὰ",
+          "value": "as/just as"
+        },
+        {
+          "sortOrder": 36,
+          "form": "καθὸ",
+          "value": "insofar as"
+        },
+        {
+          "sortOrder": 37,
+          "form": "καθὼς",
+          "value": "as/just as"
+        },
+        {
+          "sortOrder": 38,
+          "form": "καὶ",
+          "value": "and"
+        },
+        {
+          "sortOrder": 39,
+          "form": "κἂν",
+          "value": "and/even if"
+        },
+        {
+          "sortOrder": 40,
+          "form": "μέντοι",
+          "value": "yet"
+        },
+        {
+          "sortOrder": 41,
+          "form": "μή πως",
+          "value": "so that"
+        },
+        {
+          "sortOrder": 42,
+          "form": "μήποτέ",
+          "value": "lest"
+        },
+        {
+          "sortOrder": 43,
+          "form": "μήτε",
+          "value": "neither"
+        },
+        {
+          "sortOrder": 44,
+          "form": "μηδʼ",
+          "value": "nor"
+        },
+        {
+          "sortOrder": 45,
+          "form": "μηδὲ",
+          "value": "nor"
+        },
+        {
+          "sortOrder": 46,
+          "form": "οὐδʼ",
+          "value": "and not"
+        },
+        {
+          "sortOrder": 47,
+          "form": "οὐδέ",
+          "value": "and not"
+        },
+        {
+          "sortOrder": 48,
+          "form": "οὐδὲ",
+          "value": "and not"
+        },
+        {
+          "sortOrder": 49,
+          "form": "οὔτε",
+          "value": "neither"
+        },
+        {
+          "sortOrder": 50,
+          "form": "οὖν",
+          "value": "therefore/then"
+        },
+        {
+          "sortOrder": 51,
+          "form": "πρὶν",
+          "value": "before"
+        },
+        {
+          "sortOrder": 52,
+          "form": "τε",
+          "value": "and/both"
+        },
+        {
+          "sortOrder": 53,
+          "form": "τοίνυν",
+          "value": "then"
+        },
+        {
+          "sortOrder": 54,
+          "form": "τοιγαροῦν",
+          "value": "therefore"
+        },
+        {
+          "sortOrder": 55,
+          "form": "ἀλλʼ",
+          "value": "but"
+        },
+        {
+          "sortOrder": 56,
+          "form": "ἀλλά",
+          "value": "but"
+        },
+        {
+          "sortOrder": 57,
+          "form": "ἀλλὰ",
+          "value": "but"
+        },
+        {
+          "sortOrder": 58,
+          "form": "ἀλλ᾿",
+          "value": "but"
+        },
+        {
+          "sortOrder": 59,
+          "form": "ἄρα",
+          "value": "therefore"
+        },
+        {
+          "sortOrder": 60,
+          "form": "ἆρα",
+          "value": "no?"
+        },
+        {
+          "sortOrder": 61,
+          "form": "Ἀλλʼ",
+          "value": "but"
+        },
+        {
+          "sortOrder": 62,
+          "form": "Ἀλλὰ",
+          "value": "but"
+        },
+        {
+          "sortOrder": 63,
+          "form": "Ἀλλ᾿",
+          "value": "but"
+        },
+        {
+          "sortOrder": 64,
+          "form": "Ἄρα",
+          "value": "therefore"
+        },
+        {
+          "sortOrder": 65,
+          "form": "Ἆρά",
+          "value": "no?"
+        },
+        {
+          "sortOrder": 66,
+          "form": "ἐάνπερ",
+          "value": "if indeed"
+        },
+        {
+          "sortOrder": 67,
+          "form": "ἐπειδὴ",
+          "value": "since"
+        },
+        {
+          "sortOrder": 68,
+          "form": "ἐπεὶ",
+          "value": "since"
+        },
+        {
+          "sortOrder": 69,
+          "form": "ἐπὰν",
+          "value": "when/as soon as"
+        },
+        {
+          "sortOrder": 70,
+          "form": "Ἐάν",
+          "value": "if"
+        },
+        {
+          "sortOrder": 71,
+          "form": "Ἐπειδήπερ",
+          "value": "since"
+        },
+        {
+          "sortOrder": 72,
+          "form": "Ἐπειδὴ",
+          "value": "since"
+        },
+        {
+          "sortOrder": 73,
+          "form": "Ἐπεὶ",
+          "value": "since"
+        },
+        {
+          "sortOrder": 74,
+          "form": "Ἐὰν",
+          "value": "if"
+        },
+        {
+          "sortOrder": 75,
+          "form": "ἡνίκα",
+          "value": "when"
+        },
+        {
+          "sortOrder": 76,
+          "form": "ἢ",
+          "value": "or"
+        },
+        {
+          "sortOrder": 77,
+          "form": "ἤ",
+          "value": "or"
+        },
+        {
+          "sortOrder": 78,
+          "form": "ἤπερ",
+          "value": "than"
+        },
+        {
+          "sortOrder": 79,
+          "form": "ἤτοι",
+          "value": "whether"
+        },
+        {
+          "sortOrder": 80,
+          "form": "Ἢ",
+          "value": "or"
+        },
+        {
+          "sortOrder": 81,
+          "form": "ἵνα",
+          "value": "in order that/to"
+        },
+        {
+          "sortOrder": 82,
+          "form": "Ἵνα",
+          "value": "in order that/to"
+        },
+        {
+          "sortOrder": 83,
+          "form": "ὁσάκις",
+          "value": "whenever"
+        },
+        {
+          "sortOrder": 84,
+          "form": "ὅθεν",
+          "value": "whence"
+        },
+        {
+          "sortOrder": 85,
+          "form": "ὅπου",
+          "value": "where(-ever)"
+        },
+        {
+          "sortOrder": 86,
+          "form": "ὅπως",
+          "value": "that"
+        },
+        {
+          "sortOrder": 87,
+          "form": "ὅταν",
+          "value": "when(-ever)"
+        },
+        {
+          "sortOrder": 88,
+          "form": "ὅτε",
+          "value": "when"
+        },
+        {
+          "sortOrder": 89,
+          "form": "ὅτι",
+          "value": "that/becaus/since"
+        },
+        {
+          "sortOrder": 90,
+          "form": "Ὅθεν",
+          "value": "whence"
+        },
+        {
+          "sortOrder": 91,
+          "form": "Ὅπου",
+          "value": "where(-ever)"
+        },
+        {
+          "sortOrder": 92,
+          "form": "Ὅπως",
+          "value": "that"
+        },
+        {
+          "sortOrder": 93,
+          "form": "Ὅταν",
+          "value": "when(-ever)"
+        },
+        {
+          "sortOrder": 94,
+          "form": "Ὅτε",
+          "value": "when"
+        },
+        {
+          "sortOrder": 95,
+          "form": "Ὅτι",
+          "value": "that/because/since"
+        },
+        {
+          "sortOrder": 96,
+          "form": "ὡς",
+          "value": "as/when"
+        },
+        {
+          "sortOrder": 97,
+          "form": "ὡσεὶ",
+          "value": "like/as/about"
+        },
+        {
+          "sortOrder": 98,
+          "form": "ὡσπερεὶ",
+          "value": "just as if"
+        },
+        {
+          "sortOrder": 99,
+          "form": "ὥς",
+          "value": "as/when"
+        },
+        {
+          "sortOrder": 100,
+          "form": "ὥσπερ",
+          "value": "just as"
+        },
+        {
+          "sortOrder": 101,
+          "form": "ὥστε",
+          "value": "so"
+        },
+        {
+          "sortOrder": 102,
+          "form": "Ὡς",
+          "value": "as/when"
+        },
+        {
+          "sortOrder": 103,
+          "form": "Ὥσπερ",
+          "value": "just as"
+        },
+        {
+          "sortOrder": 104,
+          "form": "Ὥστε",
+          "value": "so"
+        }
+      ]
+    },
+    {
+      "id": "adverbs",
+      "source": "learn-koine/src/greek_text/greekAdverbs.js (export greekAdverbs)",
+      "valueType": "object",
+      "count": 292,
+      "items": [
+        {
+          "sortOrder": 1,
+          "form": "ἁγνῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "purely",
+            "GN": "G55"
+          }
+        },
+        {
+          "sortOrder": 2,
+          "form": "ἀδήλως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "uncertainly",
+            "GN": "G84"
+          }
+        },
+        {
+          "sortOrder": 3,
+          "form": "ἀδιαλείπτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "unceasingly",
+            "GN": "G89"
+          }
+        },
+        {
+          "sortOrder": 4,
+          "form": "ἀδίκως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "unjustly",
+            "GN": "G95"
+          }
+        },
+        {
+          "sortOrder": 5,
+          "form": "ἀεὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "always",
+            "GN": "G104"
+          }
+        },
+        {
+          "sortOrder": 6,
+          "form": "Ἀεὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "always",
+            "GN": "G104"
+          }
+        },
+        {
+          "sortOrder": 7,
+          "form": "αἰσχροκερδῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "greedily",
+            "GN": "G147"
+          }
+        },
+        {
+          "sortOrder": 8,
+          "form": "ἀκαίρως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "unseasonably",
+            "GN": "G171"
+          }
+        },
+        {
+          "sortOrder": 9,
+          "form": "Ἀκμὴν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "still",
+            "GN": "G188"
+          }
+        },
+        {
+          "sortOrder": 10,
+          "form": "ἀκριβέστερον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "GN": "G0197"
+          }
+        },
+        {
+          "sortOrder": 11,
+          "form": "ἀκριβῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "exactly",
+            "GN": "G199"
+          }
+        },
+        {
+          "sortOrder": 12,
+          "form": "ἀκωλύτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "freely",
+            "GN": "G209"
+          }
+        },
+        {
+          "sortOrder": 13,
+          "form": "ἀληθῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "truly",
+            "GN": "G230"
+          }
+        },
+        {
+          "sortOrder": 14,
+          "form": "Ἀληθῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "truly",
+            "GN": "G230"
+          }
+        },
+        {
+          "sortOrder": 15,
+          "form": "ἀλλαχόθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from elsewhere",
+            "GN": "G237"
+          }
+        },
+        {
+          "sortOrder": 16,
+          "form": "ἀλλαχοῦ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from elsewhere",
+            "GN": "G237"
+          }
+        },
+        {
+          "sortOrder": 17,
+          "form": "ἄλλως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "otherwise",
+            "GN": "G247"
+          }
+        },
+        {
+          "sortOrder": 18,
+          "form": "ἅμα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "together",
+            "GN": "G260"
+          }
+        },
+        {
+          "sortOrder": 19,
+          "form": "ἀμέμπτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "blamelessly",
+            "GN": "G274"
+          }
+        },
+        {
+          "sortOrder": 20,
+          "form": "ἀναγκαστῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "necessarily",
+            "GN": "G317"
+          }
+        },
+        {
+          "sortOrder": 21,
+          "form": "ἀναντιρρήτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "without objection",
+            "GN": "G369"
+          }
+        },
+        {
+          "sortOrder": 22,
+          "form": "ἀναξίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "unworthily",
+            "GN": "G371"
+          }
+        },
+        {
+          "sortOrder": 23,
+          "form": "ἀνόμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "without law",
+            "GN": "G460"
+          }
+        },
+        {
+          "sortOrder": 24,
+          "form": "ἄντικρυς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "opposite",
+            "GN": "G481"
+          }
+        },
+        {
+          "sortOrder": 25,
+          "form": "ἀντιπέρα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "opposite",
+            "GN": "G495"
+          }
+        },
+        {
+          "sortOrder": 26,
+          "form": "ἄνω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "above",
+            "GN": "G507"
+          }
+        },
+        {
+          "sortOrder": 27,
+          "form": "ἄνωθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from above/again",
+            "GN": "G509"
+          }
+        },
+        {
+          "sortOrder": 28,
+          "form": "ἄνωθέν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from above/again",
+            "GN": "G509"
+          }
+        },
+        {
+          "sortOrder": 29,
+          "form": "ἀξίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "appropriately",
+            "GN": "G516"
+          }
+        },
+        {
+          "sortOrder": 30,
+          "form": "ἅπαξ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "once",
+            "GN": "G530"
+          }
+        },
+        {
+          "sortOrder": 31,
+          "form": "ἀπερισπάστως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "undistracted",
+            "GN": "G563"
+          }
+        },
+        {
+          "sortOrder": 32,
+          "form": "ἁπλῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "without reserve",
+            "GN": "G574"
+          }
+        },
+        {
+          "sortOrder": 33,
+          "form": "ἀποτόμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "severely",
+            "GN": "G664"
+          }
+        },
+        {
+          "sortOrder": 34,
+          "form": "ἀπροσωπολήμπτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "impartially",
+            "GN": "G678"
+          }
+        },
+        {
+          "sortOrder": 35,
+          "form": "ἄρτι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "now",
+            "GN": "G737"
+          }
+        },
+        {
+          "sortOrder": 36,
+          "form": "Ἄρτι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "now",
+            "GN": "G737"
+          }
+        },
+        {
+          "sortOrder": 37,
+          "form": "ἀσμένως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "gladly",
+            "GN": "G780"
+          }
+        },
+        {
+          "sortOrder": 38,
+          "form": "ἆσσον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "nearer",
+            "GN": "G788"
+          }
+        },
+        {
+          "sortOrder": 39,
+          "form": "ἀσφαλῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "securely",
+            "GN": "G806"
+          }
+        },
+        {
+          "sortOrder": 40,
+          "form": "ἀσώτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in debauchery",
+            "GN": "G811"
+          }
+        },
+        {
+          "sortOrder": 41,
+          "form": "ἀτάκτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "idly",
+            "GN": "G814"
+          }
+        },
+        {
+          "sortOrder": 42,
+          "form": "αὔριον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "tomorrow",
+            "GN": "G839"
+          }
+        },
+        {
+          "sortOrder": 43,
+          "form": "Αὔριον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "tomorrow",
+            "GN": "G839"
+          }
+        },
+        {
+          "sortOrder": 44,
+          "form": "ἄφνω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "suddenly",
+            "GN": "G869"
+          }
+        },
+        {
+          "sortOrder": 45,
+          "form": "ἀφόβως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "fearlessly",
+            "GN": "G870"
+          }
+        },
+        {
+          "sortOrder": 46,
+          "form": "βαρέως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "difficultly",
+            "GN": "G917"
+          }
+        },
+        {
+          "sortOrder": 47,
+          "form": "γνησίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "genuinely",
+            "GN": "G1104"
+          }
+        },
+        {
+          "sortOrder": 48,
+          "form": "δεινῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "terribly",
+            "GN": "G1171"
+          }
+        },
+        {
+          "sortOrder": 49,
+          "form": "δεῦρο",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "come",
+            "GN": "G1204"
+          }
+        },
+        {
+          "sortOrder": 50,
+          "form": "Δεῦρο",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "come",
+            "GN": "G1204"
+          }
+        },
+        {
+          "sortOrder": 51,
+          "form": "δεῦτε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "come",
+            "GN": "G1205"
+          }
+        },
+        {
+          "sortOrder": 52,
+          "form": "Δεῦτε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "come",
+            "GN": "G1205"
+          }
+        },
+        {
+          "sortOrder": 53,
+          "form": "δικαίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "rightly",
+            "GN": "G1346"
+          }
+        },
+        {
+          "sortOrder": 54,
+          "form": "δίς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "twice",
+            "GN": "G1364"
+          }
+        },
+        {
+          "sortOrder": 55,
+          "form": "δὶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "twice",
+            "GN": "G1364"
+          }
+        },
+        {
+          "sortOrder": 56,
+          "form": "δυσκόλως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "difficultly",
+            "GN": "G1423"
+          }
+        },
+        {
+          "sortOrder": 57,
+          "form": "δωρεὰν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "freely",
+            "GN": "G1432"
+          }
+        },
+        {
+          "sortOrder": 58,
+          "form": "δωρεάν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "freely",
+            "GN": "G1432"
+          }
+        },
+        {
+          "sortOrder": 59,
+          "form": "ἑβδομηκοντάκις",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "seventy times",
+            "GN": "G1441"
+          }
+        },
+        {
+          "sortOrder": 60,
+          "form": "Ἑβραϊστί",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "Hebrew",
+            "GN": "G1447"
+          }
+        },
+        {
+          "sortOrder": 61,
+          "form": "Ἑβραϊστὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "Hebrew",
+            "GN": "G1447"
+          }
+        },
+        {
+          "sortOrder": 62,
+          "form": "ἐγγύτερον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "nearer",
+            "GN": "G1452"
+          }
+        },
+        {
+          "sortOrder": 63,
+          "form": "ἐθνικῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "Gentile-way",
+            "GN": "G1483"
+          }
+        },
+        {
+          "sortOrder": 64,
+          "form": "εἰκῇ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in vain",
+            "GN": "G1500"
+          }
+        },
+        {
+          "sortOrder": 65,
+          "form": "εἶτα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "then",
+            "GN": "G1534"
+          }
+        },
+        {
+          "sortOrder": 66,
+          "form": "ἑκάστοτε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "always",
+            "GN": "G1539"
+          }
+        },
+        {
+          "sortOrder": 67,
+          "form": "ἐκεῖ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "there",
+            "GN": "G1563"
+          }
+        },
+        {
+          "sortOrder": 68,
+          "form": "Ἐκεῖ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "there",
+            "GN": "G1563"
+          }
+        },
+        {
+          "sortOrder": 69,
+          "form": "ἐκεῖθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from there",
+            "GN": "G1564"
+          }
+        },
+        {
+          "sortOrder": 70,
+          "form": "Ἐκεῖθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from there",
+            "GN": "G1564"
+          }
+        },
+        {
+          "sortOrder": 71,
+          "form": "ἐκεῖθέν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from there",
+            "GN": "G1564"
+          }
+        },
+        {
+          "sortOrder": 72,
+          "form": "ἐκεῖσε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "there",
+            "GN": "G1566"
+          }
+        },
+        {
+          "sortOrder": 73,
+          "form": "ἑκουσίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "voluntarily",
+            "GN": "G1596"
+          }
+        },
+        {
+          "sortOrder": 74,
+          "form": "Ἑκουσίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "voluntarily",
+            "GN": "G1596"
+          }
+        },
+        {
+          "sortOrder": 75,
+          "form": "ἔκπαλαι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "of old",
+            "GN": "G1597"
+          }
+        },
+        {
+          "sortOrder": 76,
+          "form": "ἐκτενῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "fervently",
+            "GN": "G1619"
+          }
+        },
+        {
+          "sortOrder": 77,
+          "form": "Ἑλληνιστί",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "Greek",
+            "GN": "G1676"
+          }
+        },
+        {
+          "sortOrder": 78,
+          "form": "Ἑλληνιστὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "Greek",
+            "GN": "G1676"
+          }
+        },
+        {
+          "sortOrder": 79,
+          "form": "ἐνθάδε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in/to this place",
+            "GN": "G1759"
+          }
+        },
+        {
+          "sortOrder": 80,
+          "form": "ἔννυχα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "at night",
+            "GN": "G1773"
+          }
+        },
+        {
+          "sortOrder": 81,
+          "form": "ἐντεῦθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from here",
+            "GN": "G1782"
+          }
+        },
+        {
+          "sortOrder": 82,
+          "form": "ἐντὸς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "inside",
+            "GN": "G1787"
+          }
+        },
+        {
+          "sortOrder": 83,
+          "form": "ἐξαίφνης",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "suddenly",
+            "GN": "G1810"
+          }
+        },
+        {
+          "sortOrder": 84,
+          "form": "ἐξάπινα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "suddenly",
+            "GN": "G1819"
+          }
+        },
+        {
+          "sortOrder": 85,
+          "form": "ἐξαυτῆς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "immediately",
+            "GN": "G1824"
+          }
+        },
+        {
+          "sortOrder": 86,
+          "form": "ἑξῆς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "next/afterward",
+            "GN": "G1836"
+          }
+        },
+        {
+          "sortOrder": 87,
+          "form": "ἔξωθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "outside",
+            "GN": "G1855"
+          }
+        },
+        {
+          "sortOrder": 88,
+          "form": "ἐπάναγκες",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "necessarily",
+            "GN": "G1876"
+          }
+        },
+        {
+          "sortOrder": 89,
+          "form": "ἐπαύριον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "the next day",
+            "GN": "G1887"
+          }
+        },
+        {
+          "sortOrder": 90,
+          "form": "ἔπειτα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "then",
+            "GN": "G1899"
+          }
+        },
+        {
+          "sortOrder": 91,
+          "form": "Ἔπειτα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "then",
+            "GN": "G1899"
+          }
+        },
+        {
+          "sortOrder": 92,
+          "form": "ἐπιμελῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "carefully",
+            "GN": "G1960"
+          }
+        },
+        {
+          "sortOrder": 93,
+          "form": "ἑπτάκις",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "seven times",
+            "GN": "G2034"
+          }
+        },
+        {
+          "sortOrder": 94,
+          "form": "ἐσχάτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "extremely",
+            "GN": "G2079"
+          }
+        },
+        {
+          "sortOrder": 95,
+          "form": "ἔσω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in/inner/inwardly",
+            "GN": "G2080"
+          }
+        },
+        {
+          "sortOrder": 96,
+          "form": "ἔσωθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "inwardly",
+            "GN": "G2081"
+          }
+        },
+        {
+          "sortOrder": 97,
+          "form": "ἑτέρως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "differently",
+            "GN": "G2088"
+          }
+        },
+        {
+          "sortOrder": 98,
+          "form": "ἔτι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "still",
+            "GN": "G2089"
+          }
+        },
+        {
+          "sortOrder": 99,
+          "form": "Ἔτι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "still",
+            "GN": "G2089"
+          }
+        },
+        {
+          "sortOrder": 100,
+          "form": "ἑτοίμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "readily",
+            "GN": "G2093"
+          }
+        },
+        {
+          "sortOrder": 101,
+          "form": "εὖ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "well/well done!",
+            "GN": "G2095"
+          }
+        },
+        {
+          "sortOrder": 102,
+          "form": "Εὖ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "well/well done!",
+            "GN": "G2095"
+          }
+        },
+        {
+          "sortOrder": 103,
+          "form": "εὐαρέστως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "acceptably",
+            "GN": "G2102"
+          }
+        },
+        {
+          "sortOrder": 104,
+          "form": "εὐθέως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "immediately",
+            "GN": "G2112"
+          }
+        },
+        {
+          "sortOrder": 105,
+          "form": "Εὐθέως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "immediately",
+            "GN": "G2112"
+          }
+        },
+        {
+          "sortOrder": 106,
+          "form": "εὐθύς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "immediately",
+            "GN": "G2112"
+          }
+        },
+        {
+          "sortOrder": 107,
+          "form": "εὐθὺς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "immediately",
+            "GN": "G2112"
+          }
+        },
+        {
+          "sortOrder": 108,
+          "form": "εὐθύμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "cheerful",
+            "GN": "G2115"
+          }
+        },
+        {
+          "sortOrder": 109,
+          "form": "εὐκαίρως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "well timed",
+            "GN": "G2122"
+          }
+        },
+        {
+          "sortOrder": 110,
+          "form": "εὐσεβῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "piously",
+            "GN": "G2153"
+          }
+        },
+        {
+          "sortOrder": 111,
+          "form": "εὐσχημόνως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "properly",
+            "GN": "G2156"
+          }
+        },
+        {
+          "sortOrder": 112,
+          "form": "εὐτόνως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "vehemently",
+            "GN": "G2159"
+          }
+        },
+        {
+          "sortOrder": 113,
+          "form": "ἐφάπαξ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "once/at once",
+            "GN": "G2178"
+          }
+        },
+        {
+          "sortOrder": 114,
+          "form": "ἡδέως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "gladly",
+            "GN": "G2234"
+          }
+        },
+        {
+          "sortOrder": 115,
+          "form": "ἤδη",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "already",
+            "GN": "G2235"
+          }
+        },
+        {
+          "sortOrder": 116,
+          "form": "Ἤδη",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "already",
+            "GN": "G2235"
+          }
+        },
+        {
+          "sortOrder": 117,
+          "form": "ἱνατί",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "why?",
+            "GN": "G2444"
+          }
+        },
+        {
+          "sortOrder": 118,
+          "form": "Ἱνατί",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "why?",
+            "GN": "G2444"
+          }
+        },
+        {
+          "sortOrder": 119,
+          "form": "Ἰουδαϊκῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "Jew",
+            "GN": "G2452"
+          }
+        },
+        {
+          "sortOrder": 120,
+          "form": "ἴσως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "perhaps",
+            "GN": "G2481"
+          }
+        },
+        {
+          "sortOrder": 121,
+          "form": "καθεξῆς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in order",
+            "GN": "G2517"
+          }
+        },
+        {
+          "sortOrder": 122,
+          "form": "καθόλου",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "at all",
+            "GN": "G2527"
+          }
+        },
+        {
+          "sortOrder": 123,
+          "form": "κἀκεῖ",
+          "value": {
+            "parse": "ADV-K｜Adverb, Kai",
+            "gloss": "and there",
+            "GN": "G2546"
+          }
+        },
+        {
+          "sortOrder": 124,
+          "form": "κἀκεῖθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "and from there",
+            "GN": "G2547"
+          }
+        },
+        {
+          "sortOrder": 125,
+          "form": "Κἀκεῖθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "and from there",
+            "GN": "G2547"
+          }
+        },
+        {
+          "sortOrder": 126,
+          "form": "κακῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "badly",
+            "GN": "G2560"
+          }
+        },
+        {
+          "sortOrder": 127,
+          "form": "κάλλιον",
+          "value": {
+            "parse": "ADV-C｜Adverb, Contracted form",
+            "gloss": "good",
+            "GN": "G2566"
+          }
+        },
+        {
+          "sortOrder": 128,
+          "form": "καλῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "well",
+            "GN": "G2573"
+          }
+        },
+        {
+          "sortOrder": 129,
+          "form": "Καλῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "well",
+            "GN": "G2573"
+          }
+        },
+        {
+          "sortOrder": 130,
+          "form": "Κἂν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "and/even if",
+            "GN": "G2579"
+          }
+        },
+        {
+          "sortOrder": 131,
+          "form": "κάτω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "under",
+            "GN": "G2736"
+          }
+        },
+        {
+          "sortOrder": 132,
+          "form": "κενῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "vainly",
+            "GN": "G2761"
+          }
+        },
+        {
+          "sortOrder": 133,
+          "form": "κρυφῇ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in secret",
+            "GN": "G2931"
+          }
+        },
+        {
+          "sortOrder": 134,
+          "form": "κυκλόθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "around",
+            "GN": "G2943"
+          }
+        },
+        {
+          "sortOrder": 135,
+          "form": "κύκλῳ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "surrounding",
+            "GN": "G2945"
+          }
+        },
+        {
+          "sortOrder": 136,
+          "form": "λάθρᾳ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "quietly",
+            "GN": "G2977"
+          }
+        },
+        {
+          "sortOrder": 137,
+          "form": "λαμπρῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "magnificently",
+            "GN": "G2988"
+          }
+        },
+        {
+          "sortOrder": 138,
+          "form": "λίαν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "greatly",
+            "GN": "G3029"
+          }
+        },
+        {
+          "sortOrder": 139,
+          "form": "Λυκαονιστὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "Lycaonian",
+            "GN": "G3072"
+          }
+        },
+        {
+          "sortOrder": 140,
+          "form": "μακρόθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from afar",
+            "GN": "G3113"
+          }
+        },
+        {
+          "sortOrder": 141,
+          "form": "μακροθύμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "patiently",
+            "GN": "G3116"
+          }
+        },
+        {
+          "sortOrder": 142,
+          "form": "μάλιστα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "especially",
+            "GN": "G3122"
+          }
+        },
+        {
+          "sortOrder": 143,
+          "form": "μᾶλλον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "rather",
+            "GN": "G3123"
+          }
+        },
+        {
+          "sortOrder": 144,
+          "form": "μάτην",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in vain",
+            "GN": "G3155"
+          }
+        },
+        {
+          "sortOrder": 145,
+          "form": "μεγάλως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "greatly",
+            "GN": "G3171"
+          }
+        },
+        {
+          "sortOrder": 146,
+          "form": "μετέπειτα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "afterward",
+            "GN": "G3347"
+          }
+        },
+        {
+          "sortOrder": 147,
+          "form": "μετρίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "moderately",
+            "GN": "G3357"
+          }
+        },
+        {
+          "sortOrder": 148,
+          "form": "Μηδαμῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "surely not",
+            "GN": "G3365"
+          }
+        },
+        {
+          "sortOrder": 149,
+          "form": "Μηδὲ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "nor",
+            "GN": "G3366"
+          }
+        },
+        {
+          "sortOrder": 150,
+          "form": "μηδέποτε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "never",
+            "GN": "G3368"
+          }
+        },
+        {
+          "sortOrder": 151,
+          "form": "μηδέπω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "not yet",
+            "GN": "G3369"
+          }
+        },
+        {
+          "sortOrder": 152,
+          "form": "μηκέτι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "never again",
+            "GN": "G3371"
+          }
+        },
+        {
+          "sortOrder": 153,
+          "form": "Μηκέτι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "never again",
+            "GN": "G3371"
+          }
+        },
+        {
+          "sortOrder": 154,
+          "form": "μήπω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "not yet",
+            "GN": "G3380"
+          }
+        },
+        {
+          "sortOrder": 155,
+          "form": "μήτι γε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "how much more",
+            "GN": "G3386"
+          }
+        },
+        {
+          "sortOrder": 156,
+          "form": "μόγις",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "hardly",
+            "GN": "G3425"
+          }
+        },
+        {
+          "sortOrder": 157,
+          "form": "μόλις",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "hardly",
+            "GN": "G3433"
+          }
+        },
+        {
+          "sortOrder": 158,
+          "form": "νομίμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "lawfully",
+            "GN": "G3545"
+          }
+        },
+        {
+          "sortOrder": 159,
+          "form": "νουνεχῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "wisely",
+            "GN": "G3562"
+          }
+        },
+        {
+          "sortOrder": 160,
+          "form": "νῦν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "now",
+            "GN": "G3568"
+          }
+        },
+        {
+          "sortOrder": 161,
+          "form": "Νῦν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "now",
+            "GN": "G3568"
+          }
+        },
+        {
+          "sortOrder": 162,
+          "form": "νυνὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "now",
+            "GN": "G3570"
+          }
+        },
+        {
+          "sortOrder": 163,
+          "form": "Νυνὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "now",
+            "GN": "G3570"
+          }
+        },
+        {
+          "sortOrder": 164,
+          "form": "ὅλως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "at all",
+            "GN": "G3654"
+          }
+        },
+        {
+          "sortOrder": 165,
+          "form": "Ὅλως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "at all",
+            "GN": "G3654"
+          }
+        },
+        {
+          "sortOrder": 166,
+          "form": "ὁμοθυμαδὸν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "united",
+            "GN": "G3661"
+          }
+        },
+        {
+          "sortOrder": 167,
+          "form": "ὁμοίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "similarly",
+            "GN": "G3668"
+          }
+        },
+        {
+          "sortOrder": 168,
+          "form": "Ὁμοίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "similarly",
+            "GN": "G3668"
+          }
+        },
+        {
+          "sortOrder": 169,
+          "form": "ὁμολογουμένως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "undeniably",
+            "GN": "G3672"
+          }
+        },
+        {
+          "sortOrder": 170,
+          "form": "ὁμοῦ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "together",
+            "GN": "G3674"
+          }
+        },
+        {
+          "sortOrder": 171,
+          "form": "ὅμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "just as",
+            "GN": "G3676"
+          }
+        },
+        {
+          "sortOrder": 172,
+          "form": "ὄντως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "really",
+            "GN": "G3689"
+          }
+        },
+        {
+          "sortOrder": 173,
+          "form": "Ὄντως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "really",
+            "GN": "G3689"
+          }
+        },
+        {
+          "sortOrder": 174,
+          "form": "ὄπισθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "after",
+            "GN": "G3693"
+          }
+        },
+        {
+          "sortOrder": 175,
+          "form": "ὀρθῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "correctly",
+            "GN": "G3723"
+          }
+        },
+        {
+          "sortOrder": 176,
+          "form": "Ὀρθῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "correctly",
+            "GN": "G3723"
+          }
+        },
+        {
+          "sortOrder": 177,
+          "form": "οὗ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "whither",
+            "GN": "G3757"
+          }
+        },
+        {
+          "sortOrder": 178,
+          "form": "ὁσίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "devoutly",
+            "GN": "G3743"
+          }
+        },
+        {
+          "sortOrder": 179,
+          "form": "Οὐ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "whither",
+            "GN": "G3757"
+          }
+        },
+        {
+          "sortOrder": 180,
+          "form": "οὐδαμῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "by no means",
+            "GN": "G3760"
+          }
+        },
+        {
+          "sortOrder": 181,
+          "form": "οὐδέποτε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "never",
+            "GN": "G3763"
+          }
+        },
+        {
+          "sortOrder": 182,
+          "form": "Οὐδέποτε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "never",
+            "GN": "G3763"
+          }
+        },
+        {
+          "sortOrder": 183,
+          "form": "οὐδέπω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "not yet",
+            "GN": "G3764"
+          }
+        },
+        {
+          "sortOrder": 184,
+          "form": "οὐκέτι",
+          "value": {
+            "parse": "ADV-N｜Adverb, Negative",
+            "gloss": "not any more",
+            "GN": "G3765"
+          }
+        },
+        {
+          "sortOrder": 185,
+          "form": "Οὐκέτι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "not any more",
+            "GN": "G3765"
+          }
+        },
+        {
+          "sortOrder": 186,
+          "form": "οὔπω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "not yet",
+            "GN": "G3768"
+          }
+        },
+        {
+          "sortOrder": 187,
+          "form": "Οὔπω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "not yet",
+            "GN": "G3768"
+          }
+        },
+        {
+          "sortOrder": 188,
+          "form": "οὐρανόθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from heaven",
+            "GN": "G3771"
+          }
+        },
+        {
+          "sortOrder": 189,
+          "form": "οὕτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "thus(-ly)",
+            "GN": "G3779"
+          }
+        },
+        {
+          "sortOrder": 190,
+          "form": "Οὕτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "thus(-ly)",
+            "GN": "G3779"
+          }
+        },
+        {
+          "sortOrder": 191,
+          "form": "ὀψὲ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "late",
+            "GN": "G3796"
+          }
+        },
+        {
+          "sortOrder": 192,
+          "form": "Ὀψὲ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "late",
+            "GN": "G3796"
+          }
+        },
+        {
+          "sortOrder": 193,
+          "form": "παιδιόθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from childhood",
+            "GN": "G3812"
+          }
+        },
+        {
+          "sortOrder": 194,
+          "form": "πάλαι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "of old",
+            "GN": "G3819"
+          }
+        },
+        {
+          "sortOrder": 195,
+          "form": "Πάλαι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "of old",
+            "GN": "G3819"
+          }
+        },
+        {
+          "sortOrder": 196,
+          "form": "πάλιν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "again",
+            "GN": "G3825"
+          }
+        },
+        {
+          "sortOrder": 197,
+          "form": "Πάλιν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "again",
+            "GN": "G3825"
+          }
+        },
+        {
+          "sortOrder": 198,
+          "form": "παμπληθεὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "together",
+            "GN": "G3826"
+          }
+        },
+        {
+          "sortOrder": 199,
+          "form": "πανοικεὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "with all the house",
+            "GN": "G3832"
+          }
+        },
+        {
+          "sortOrder": 200,
+          "form": "πανταχοῦ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "everywhere",
+            "GN": "G3837"
+          }
+        },
+        {
+          "sortOrder": 201,
+          "form": "πάντῃ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "always",
+            "GN": "G3839"
+          }
+        },
+        {
+          "sortOrder": 202,
+          "form": "πάντοθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "from all sides",
+            "GN": "G3840"
+          }
+        },
+        {
+          "sortOrder": 203,
+          "form": "πάντοτε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "always",
+            "GN": "G3842"
+          }
+        },
+        {
+          "sortOrder": 204,
+          "form": "πάντοτέ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "always",
+            "GN": "G3842"
+          }
+        },
+        {
+          "sortOrder": 205,
+          "form": "πάντως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "surely",
+            "GN": "G3843"
+          }
+        },
+        {
+          "sortOrder": 206,
+          "form": "Πάντως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "surely",
+            "GN": "G3843"
+          }
+        },
+        {
+          "sortOrder": 207,
+          "form": "παραπλησίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "similarly",
+            "GN": "G3898"
+          }
+        },
+        {
+          "sortOrder": 208,
+          "form": "παραυτίκα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "momentary",
+            "GN": "G3910"
+          }
+        },
+        {
+          "sortOrder": 209,
+          "form": "παραχρῆμα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "instantly",
+            "GN": "G3916"
+          }
+        },
+        {
+          "sortOrder": 210,
+          "form": "πεζῇ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "on foot",
+            "GN": "G3979"
+          }
+        },
+        {
+          "sortOrder": 211,
+          "form": "πεντάκις",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "five times",
+            "GN": "G3999"
+          }
+        },
+        {
+          "sortOrder": 212,
+          "form": "πέριξ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "around",
+            "GN": "G4038"
+          }
+        },
+        {
+          "sortOrder": 213,
+          "form": "περισσοτέρως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "superabundantly",
+            "GN": "G4056"
+          }
+        },
+        {
+          "sortOrder": 214,
+          "form": "περισσῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "superabundantly",
+            "GN": "G4057"
+          }
+        },
+        {
+          "sortOrder": 215,
+          "form": "πέρυσι",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "last year",
+            "GN": "G4070"
+          }
+        },
+        {
+          "sortOrder": 216,
+          "form": "πικρῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "bitterly",
+            "GN": "G4090"
+          }
+        },
+        {
+          "sortOrder": 217,
+          "form": "πλησίον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "near/neighbor",
+            "GN": "G4139"
+          }
+        },
+        {
+          "sortOrder": 218,
+          "form": "πλουσίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "richly",
+            "GN": "G4146"
+          }
+        },
+        {
+          "sortOrder": 219,
+          "form": "πνευματικῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "spiritually",
+            "GN": "G4153"
+          }
+        },
+        {
+          "sortOrder": 220,
+          "form": "πόθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "whence",
+            "GN": "G4159"
+          }
+        },
+        {
+          "sortOrder": 221,
+          "form": "Πόθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "whence",
+            "GN": "G4159"
+          }
+        },
+        {
+          "sortOrder": 222,
+          "form": "πολλάκις",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "often",
+            "GN": "G4178"
+          }
+        },
+        {
+          "sortOrder": 223,
+          "form": "Πολυμερῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "little by little",
+            "GN": "G4181"
+          }
+        },
+        {
+          "sortOrder": 224,
+          "form": "πολυτρόπως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in many ways",
+            "GN": "G4187"
+          }
+        },
+        {
+          "sortOrder": 225,
+          "form": "πόρρω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "far (away)",
+            "GN": "G4206"
+          }
+        },
+        {
+          "sortOrder": 226,
+          "form": "πορρώτερον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "far (away)",
+            "GN": "G4206"
+          }
+        },
+        {
+          "sortOrder": 227,
+          "form": "πόρρωθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "afar off",
+            "GN": "G4207"
+          }
+        },
+        {
+          "sortOrder": 228,
+          "form": "ποσάκις",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "how often!",
+            "GN": "G4212"
+          }
+        },
+        {
+          "sortOrder": 229,
+          "form": "πότερον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "whether",
+            "GN": "G4220"
+          }
+        },
+        {
+          "sortOrder": 230,
+          "form": "που",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "somewhere",
+            "GN": "G4225"
+          }
+        },
+        {
+          "sortOrder": 231,
+          "form": "πού",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "somewhere",
+            "GN": "G4225"
+          }
+        },
+        {
+          "sortOrder": 232,
+          "form": "ποῦ",
+          "value": {
+            "parse": "ADV-I｜Adverb, Interrogative",
+            "gloss": "where?",
+            "GN": "G4226"
+          }
+        },
+        {
+          "sortOrder": 233,
+          "form": "Ποῦ",
+          "value": {
+            "parse": "ADV-I｜Adverb, Interrogative",
+            "gloss": "where?",
+            "GN": "G4226"
+          }
+        },
+        {
+          "sortOrder": 234,
+          "form": "Πρὶν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "before",
+            "GN": "G4250"
+          }
+        },
+        {
+          "sortOrder": 235,
+          "form": "προθύμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "eagerly",
+            "GN": "G4290"
+          }
+        },
+        {
+          "sortOrder": 236,
+          "form": "προσφάτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "recently",
+            "GN": "G4373"
+          }
+        },
+        {
+          "sortOrder": 237,
+          "form": "πρωΐ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "early",
+            "GN": "G4404"
+          }
+        },
+        {
+          "sortOrder": 238,
+          "form": "πρωῒ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "early",
+            "GN": "G4404"
+          }
+        },
+        {
+          "sortOrder": 239,
+          "form": "Πρωῒ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "early",
+            "GN": "G4404"
+          }
+        },
+        {
+          "sortOrder": 240,
+          "form": "πώποτε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "ever",
+            "GN": "G4455"
+          }
+        },
+        {
+          "sortOrder": 241,
+          "form": "πως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "how?!",
+            "GN": "G4459"
+          }
+        },
+        {
+          "sortOrder": 242,
+          "form": "πῶς",
+          "value": {
+            "parse": "ADV-I｜Adverb, Interrogative",
+            "gloss": "how?!",
+            "GN": "G4459"
+          }
+        },
+        {
+          "sortOrder": 243,
+          "form": "Πῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "how?!",
+            "GN": "G4459"
+          }
+        },
+        {
+          "sortOrder": 244,
+          "form": "ῥητῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "expressly",
+            "GN": "G4490"
+          }
+        },
+        {
+          "sortOrder": 245,
+          "form": "ῥοιζηδὸν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "with a roar",
+            "GN": "G4500"
+          }
+        },
+        {
+          "sortOrder": 246,
+          "form": "Ῥωμαϊστί",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in Latin",
+            "GN": "G4515"
+          }
+        },
+        {
+          "sortOrder": 247,
+          "form": "σήμερον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "today",
+            "GN": "G4594"
+          }
+        },
+        {
+          "sortOrder": 248,
+          "form": "Σήμερον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "today",
+            "GN": "G4594"
+          }
+        },
+        {
+          "sortOrder": 249,
+          "form": "σπουδαιοτέρως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "more eagerly",
+            "GN": "G4708"
+          }
+        },
+        {
+          "sortOrder": 250,
+          "form": "σπουδαίως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "diligently",
+            "GN": "G4709"
+          }
+        },
+        {
+          "sortOrder": 251,
+          "form": "συντόμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "concisely",
+            "GN": "G4935"
+          }
+        },
+        {
+          "sortOrder": 252,
+          "form": "σφόδρα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "very",
+            "GN": "G4970"
+          }
+        },
+        {
+          "sortOrder": 253,
+          "form": "σφοδρῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "violently",
+            "GN": "G4971"
+          }
+        },
+        {
+          "sortOrder": 254,
+          "form": "σχεδὸν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "nearly",
+            "GN": "G4975"
+          }
+        },
+        {
+          "sortOrder": 255,
+          "form": "σωματικῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "bodily",
+            "GN": "G4985"
+          }
+        },
+        {
+          "sortOrder": 256,
+          "form": "σωφρόνως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "in self-control",
+            "GN": "G4996"
+          }
+        },
+        {
+          "sortOrder": 257,
+          "form": "τάχα",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "perhaps",
+            "GN": "G5029"
+          }
+        },
+        {
+          "sortOrder": 258,
+          "form": "ταχέως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "quickly",
+            "GN": "G5030"
+          }
+        },
+        {
+          "sortOrder": 259,
+          "form": "τελείως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "completely",
+            "GN": "G5049"
+          }
+        },
+        {
+          "sortOrder": 260,
+          "form": "τηλαυγῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "clearly",
+            "GN": "G5081"
+          }
+        },
+        {
+          "sortOrder": 261,
+          "form": "τολμηρότερον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "more boldly",
+            "GN": "G5112"
+          }
+        },
+        {
+          "sortOrder": 262,
+          "form": "τότε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "then",
+            "GN": "G5119"
+          }
+        },
+        {
+          "sortOrder": 263,
+          "form": "Τότε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "then",
+            "GN": "G5119"
+          }
+        },
+        {
+          "sortOrder": 264,
+          "form": "τοὐναντίον",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "instead",
+            "GN": "G5121"
+          }
+        },
+        {
+          "sortOrder": 265,
+          "form": "τρίς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "three times",
+            "GN": "G5151"
+          }
+        },
+        {
+          "sortOrder": 266,
+          "form": "τρὶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "three times",
+            "GN": "G5151"
+          }
+        },
+        {
+          "sortOrder": 267,
+          "form": "ὑπερβαλλόντως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "severely",
+            "GN": "G5234"
+          }
+        },
+        {
+          "sortOrder": 268,
+          "form": "ὑπερπερισσῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "exceedingly",
+            "GN": "G5249"
+          }
+        },
+        {
+          "sortOrder": 269,
+          "form": "φανερῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "plainly",
+            "GN": "G5320"
+          }
+        },
+        {
+          "sortOrder": 270,
+          "form": "φειδομένως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "sparingly",
+            "GN": "G5340"
+          }
+        },
+        {
+          "sortOrder": 271,
+          "form": "φιλανθρώπως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "benevolently",
+            "GN": "G5364"
+          }
+        },
+        {
+          "sortOrder": 272,
+          "form": "φιλοφρόνως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "hospitably",
+            "GN": "G5390"
+          }
+        },
+        {
+          "sortOrder": 273,
+          "form": "φρονίμως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "shrewdly",
+            "GN": "G5430"
+          }
+        },
+        {
+          "sortOrder": 274,
+          "form": "φυσικῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "physically",
+            "GN": "G5447"
+          }
+        },
+        {
+          "sortOrder": 275,
+          "form": "χαμαί",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "on the ground",
+            "GN": "G5476"
+          }
+        },
+        {
+          "sortOrder": 276,
+          "form": "χαμαὶ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "on the ground",
+            "GN": "G5476"
+          }
+        },
+        {
+          "sortOrder": 277,
+          "form": "ἐχθὲς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "yesterday",
+            "GN": "G5504"
+          }
+        },
+        {
+          "sortOrder": 278,
+          "form": "Ἐχθὲς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "yesterday",
+            "GN": "G5504"
+          }
+        },
+        {
+          "sortOrder": 279,
+          "form": "ὧδε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "here",
+            "GN": "G5602"
+          }
+        },
+        {
+          "sortOrder": 280,
+          "form": "Ὧδε",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "here",
+            "GN": "G5602"
+          }
+        },
+        {
+          "sortOrder": 281,
+          "form": "ὧδέ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "here",
+            "GN": "G5602"
+          }
+        },
+        {
+          "sortOrder": 282,
+          "form": "ὡσαύτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "likewise",
+            "GN": "G5615"
+          }
+        },
+        {
+          "sortOrder": 283,
+          "form": "Ὡσαύτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "likewise",
+            "GN": "G5615"
+          }
+        },
+        {
+          "sortOrder": 284,
+          "form": "ἐκπερισσῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "exceedingly",
+            "GN": "G6029"
+          }
+        },
+        {
+          "sortOrder": 285,
+          "form": "ἔνθεν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "hence",
+            "GN": "G6033"
+          }
+        },
+        {
+          "sortOrder": 286,
+          "form": "κατωτέρω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "lower",
+            "GN": "G6053"
+          }
+        },
+        {
+          "sortOrder": 287,
+          "form": "πανταχῇ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "everywhere",
+            "GN": "G6069"
+          }
+        },
+        {
+          "sortOrder": 288,
+          "form": "περαιτέρω",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "further",
+            "GN": "G6071"
+          }
+        },
+        {
+          "sortOrder": 289,
+          "form": "πρώτως",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "originally",
+            "GN": "G6078"
+          }
+        },
+        {
+          "sortOrder": 290,
+          "form": "ὑπερεκπερισσοῦ",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "superabundantly",
+            "GN": "G6087"
+          }
+        },
+        {
+          "sortOrder": 291,
+          "form": "ὑπερλίαν",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "greatly",
+            "GN": "G6088"
+          }
+        },
+        {
+          "sortOrder": 292,
+          "form": "τυπικῶς",
+          "value": {
+            "parse": "ADV｜Adverb or Adverb and particle combined",
+            "gloss": "figuratively",
+            "GN": "G9992"
+          }
+        }
+      ]
+    },
+    {
+      "id": "interjections",
+      "source": "learn-koine/src/greek_text/greekInterjections.js (export greekInterjections)",
+      "valueType": "object",
+      "count": 12,
+      "items": [
+        {
+          "sortOrder": 1,
+          "form": "Ἔα",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "ha!/aha!",
+            "GN": "G1436"
+          }
+        },
+        {
+          "sortOrder": 2,
+          "form": "ἴδε",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "look!",
+            "GN": "G2396"
+          }
+        },
+        {
+          "sortOrder": 3,
+          "form": "ὦ",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "oh!",
+            "GN": "G5599"
+          }
+        },
+        {
+          "sortOrder": 4,
+          "form": "Ἴδε",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "look!",
+            "GN": "G2396"
+          }
+        },
+        {
+          "sortOrder": 5,
+          "form": "ἰδού",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "look!",
+            "GN": "G2400"
+          }
+        },
+        {
+          "sortOrder": 6,
+          "form": "ἰδοὺ",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "look!",
+            "GN": "G2400"
+          }
+        },
+        {
+          "sortOrder": 7,
+          "form": "Ἰδοὺ",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "look!",
+            "GN": "G2400"
+          }
+        },
+        {
+          "sortOrder": 8,
+          "form": "οὐαί",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "woe!",
+            "GN": "G3759"
+          }
+        },
+        {
+          "sortOrder": 9,
+          "form": "Οὐαί",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "woe!",
+            "GN": "G3759"
+          }
+        },
+        {
+          "sortOrder": 10,
+          "form": "οὐαὶ",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "woe!",
+            "GN": "G3759"
+          }
+        },
+        {
+          "sortOrder": 11,
+          "form": "Οὐαὶ",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "woe!",
+            "GN": "G3759"
+          }
+        },
+        {
+          "sortOrder": 12,
+          "form": "Ὦ",
+          "value": {
+            "parse": "INJ｜Interjection",
+            "gloss": "oh!",
+            "GN": "G5599"
+          }
+        }
+      ]
+    }
+  ]
+}

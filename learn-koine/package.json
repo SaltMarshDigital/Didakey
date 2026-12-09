@@ -17,6 +17,7 @@
   "scripts": {
     "dev": "vite",
     "generate:book-rare-words": "node scripts/generateBookRareWords.mjs",
+    "export:content-seed": "node scripts/exportContentSeed.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
