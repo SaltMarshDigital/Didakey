@@ -1,5 +1,6 @@
 using System.Text;
 using System.Threading.RateLimiting;
+using LearnGreekAPI.Content.Seed;
 using LearnGreekAPI.Models;
 using LearnGreekAPI.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -16,6 +17,15 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// `dotnet LearnGreekAPI.dll --seed-content --source <dir>` seeds the content tables and exits
+// (content-schema.md section 6; see backend/README.md). It needs only the connection string.
+if (SeedContentCommand.IsRequested(args))
+{
+    Environment.ExitCode = await SeedContentCommand.RunAsync(args, connectionString, Console.Out, Console.Error);
+    return;
+}
+
 if (string.IsNullOrWhiteSpace(connectionString))
 {
     throw new InvalidOperationException(

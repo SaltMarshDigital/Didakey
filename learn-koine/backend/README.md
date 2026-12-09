@@ -126,6 +126,31 @@ The repository ignores `appsettings.json` for local overrides. Do not commit rea
 
 How the staging site is deployed is described in [Deploying](../docs/deploy.md).
 
+## Seeding Greek content
+
+The content tables (text, lemmas, parsings, vocabulary, word lists, paradigms; see [content schema](../docs/design/content-schema.md)) are filled once per database by the seed command. It reads `SR-usfm/` and `content-seed/` from the repository root and writes everything in one transaction, so a failure leaves the database as it was. Migrate first.
+
+```bash
+cd backend/LearnGreekAPI
+dotnet run -- --migrate
+dotnet run -- --seed-content --source ../../..
+```
+
+| Option | Effect |
+| --- | --- |
+| `--source <dir>` | Folder holding `SR-usfm/` and `content-seed/` (the repository root, or a copy of both folders). Required. |
+| `--report <file>` | Also write the full seed report, with every word that needed a fallback, to a file. The summary always goes to stdout. |
+| `--dry-run` | Build and check everything and print the report; no database needed. |
+| `--reseed` | Replace seeded content when the database already has a content release. Without it a second seed is refused (exit code 3). |
+| `--discard-edits` | With `--reseed`: allowed even though editors' changes are recorded in `ContentEdits`; those changes are lost. |
+
+Only the connection string is needed (`ConnectionStrings:DefaultConnection`, from user-secrets or `ConnectionStrings__DefaultConnection`); the JWT key is not. A full seed takes about 5 seconds. Exit codes: 0 done, 2 usage or input error, 3 refused.
+
+## Tests
+
+- `dotnet test LearnGreekAPI.Tests`: unit tests, no database.
+- `dotnet test LearnGreekAPI.IntegrationTests`: seeds a real PostgreSQL 16 database. Set `DIDAKEY_TEST_POSTGRES` to a connection string for a role that may create databases (default `Host=localhost;Port=5432;Username=postgres;Password=postgres`), or start one with `docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16`. The seeded database `didakey_test_<hash>` is kept and reused while migrations, seed inputs and seed logic are unchanged; drop old ones by hand (`dropdb didakey_test_...`). Temporary `didakey_test_tmp_*` databases are dropped after each test.
+
 ## Notes
 
 - User and verse-score data are stored in PostgreSQL

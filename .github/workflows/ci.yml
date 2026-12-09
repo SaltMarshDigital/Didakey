@@ -33,6 +33,18 @@ jobs:
   backend:
     name: Backend (build, test)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: learn-koine
@@ -44,3 +56,6 @@ jobs:
       - run: dotnet restore learn-koine.sln
       - run: dotnet build learn-koine.sln --no-restore --configuration Release
       - run: dotnet test learn-koine.sln --no-build --configuration Release
+        env:
+          # LearnGreekAPI.IntegrationTests seed a real database (C2).
+          DIDAKEY_TEST_POSTGRES: Host=localhost;Port=5432;Username=postgres;Password=postgres
