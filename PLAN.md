@@ -49,6 +49,8 @@ Getting the project ready for ongoing development.
 | F10 | Bring older docs in line with the code | ✅ | PR #8 |
 | F11 | Choose a license for the repository | 📋 | None today, and the repository is public |
 | F12 | Verified TLS certificate for the database connection | 📋 | Staging trusts a self-signed certificate |
+| F13 | Bug: conjunctions score 0 points in Parsing Practice | 📋 | `scoreVerse` looks for the misspelling "Conjuction". Found during C1 |
+| F14 | Bug: `verseSlice.getRandomVerse` can pick a book or chapter that does not exist | 📋 | Goes away when C4 replaces it with the API. Found during C1 |
 
 ### C. Greek content in the database
 
@@ -56,7 +58,7 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
-| C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | 📋 | Decisions below are settled |
+| C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | 🚧 | [Design document](learn-koine/docs/design/content-schema.md) written (PR #9). Three owner decisions pending, listed below |
 | C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | 📋 | Needs C1 |
 | C3 | Read API for verses, word parsing, lexicon and vocabulary | 📋 | Needs C1 |
 | C4 | Parsing Practice reads from the API | 📋 | Needs C3 |
@@ -77,6 +79,10 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 **Open decisions**
 
 - Who may correct content, and whether a correction is reviewed before learners see it (C8).
+- From the design ([section 8](learn-koine/docs/design/content-schema.md#8-risks-and-open-questions)), needed before C2 starts:
+  - Switch to the newer text edition in `SR-usfm/`? It changes 213 words in 201 verses compared with what the site shows today.
+  - Grade answers against each word's parsing in its verse? Today one spelling has one parsing, which is wrong in context for about 8.7% of words; grading in context is more correct and stricter.
+  - Confirm the source and license of the glosses before the content API is public.
 
 ### N. Native iOS and Android apps
 
