@@ -198,7 +198,7 @@ public class ContentApiFoundationTests(ContentApiFixture fixture)
     [InlineData("/api/v1/nope")]
     [InlineData("/api/v1")]
     [InlineData("/api/v1/books/extra/segments")]
-    [InlineData("/api/v1/verses/40001001")] // not built yet (C3.2)
+    [InlineData("/api/v1/verses")] // only verses/{ref} and verses/random exist (C3.2)
     public async Task UnknownPathsUnderV1AreProblemNotFound(string path)
     {
         var json = await HttpAssert.ProblemAsync(await _api.CreateClient().GetAsync(path), HttpStatusCode.NotFound, "not-found");

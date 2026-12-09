@@ -68,7 +68,7 @@ public sealed class WordListQueries(AppDbContext db)
             .ToListAsync(ct);
 
         var items = rows
-            .Select(r => new WordListItemDto(r.Id, r.Text, r.MatchKey, r.Gloss, r.Parsing, ParseData(r.Data)))
+            .Select(r => new WordListItemDto(r.Id, r.Text, r.MatchKey, r.Gloss, Canonical(r.Parsing), ParseData(r.Data)))
             .ToList();
 
         return new WordListResponse(
@@ -94,4 +94,12 @@ public sealed class WordListQueries(AppDbContext db)
         using var document = JsonDocument.Parse(data);
         return document.RootElement.Clone();
     }
+
+    /// <summary>Cases and genders in canonical order, as every parsing in the API (content-api.md, C3.2 as built, point 3).</summary>
+    private static ParsingDto? Canonical(ParsingDto? p)
+        => p is null ? null : p with
+        {
+            Cases = ParsingDto.Canonical(p.Cases, ContentVocabulary.Cases),
+            Genders = ParsingDto.Canonical(p.Genders, ContentVocabulary.Genders),
+        };
 }

@@ -66,8 +66,9 @@ public static class ContentApiServiceCollectionExtensions
         services.Configure<BrotliCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
         services.Configure<GzipCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
 
-        // Query services (7.1), one per area.
+        // Query services (content-api.md 7.1), one per area, scoped like AppDbContext.
         services.AddScoped<WordListQueries>();
+        services.AddScoped<Queries.VerseQueries>();
 
         return services;
     }

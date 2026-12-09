@@ -22,6 +22,16 @@ public static class LegacyParse
     public static string ForWord(Parsing parsing) => parsing.Code + Separator + Describe(parsing);
 
     /// <summary>
+    /// <c>legacyParse</c> of a word in a verse (content-api.md 5.1 and 5.5): for an article, the lenient string of
+    /// its <c>articles</c> list item; for every other word, and for an article with no list item,
+    /// <see cref="ForWord(Parsing)"/>.
+    /// </summary>
+    public static string ForWord(Parsing parsing, LenientArticle? article)
+        => parsing.PartOfSpeech == "article"
+            ? (article ?? LenientArticle.FromParsing(parsing)).LegacyParse
+            : ForWord(parsing);
+
+    /// <summary>
     /// The description of a parsing, segments joined by <c>", "</c>, in the grammar of
     /// content-api.md section 5.2. Null columns are left out.
     /// </summary>
@@ -249,4 +259,57 @@ public static class LegacyParse
         "infinitive" => "Infinitive",
         _ => mood,
     };
+}
+
+/// <summary>
+/// What an article accepts in the lenient article grid (content-api.md 5.5): every case, number and gender the
+/// spelling can have, from its <c>articles</c> list item, and the matching <c>legacyParse</c> string.
+/// </summary>
+/// <param name="Cases">Canonical order (<see cref="ContentVocabulary.Cases"/>).</param>
+/// <param name="Numbers">Canonical order.</param>
+/// <param name="Genders">Canonical order.</param>
+/// <param name="LegacyParse"><c>JSON.stringify(greekArticles[word]) + " definite article"</c>.</param>
+/// <param name="FromList">False for the fallback built from the in-context parsing.</param>
+public sealed record LenientArticle(
+    IReadOnlyList<string> Cases,
+    IReadOnlyList<string> Numbers,
+    IReadOnlyList<string> Genders,
+    string LegacyParse,
+    bool FromList)
+{
+    /// <summary>From an <c>articles</c> list item's <c>Data</c> (any key order or spacing; <c>number</c> a string or an array).</summary>
+    public static LenientArticle FromListData(string dataJson)
+    {
+        using var doc = JsonDocument.Parse(dataJson);
+        var root = doc.RootElement;
+        return new LenientArticle(
+            Canonical(Strings(root.GetProperty("case")), ContentVocabulary.Cases),
+            Canonical(Strings(root.GetProperty("number")), ContentVocabulary.Numbers),
+            Canonical(Strings(root.GetProperty("gender")), ContentVocabulary.Genders),
+            Legacy.LegacyParse.ForArticle(dataJson),
+            FromList: true);
+    }
+
+    /// <summary>
+    /// The fallback for an article spelling with no list item: its own in-context parsing, so it is graded strictly.
+    /// <c>legacyParse</c> is then the ordinary <c>Code｜definite article, {case}, {number}, {gender}</c> (5.2), not the
+    /// list's JSON form: it passes every grid check, including the vocative marker, which a lower-case
+    /// <c>"vocative"</c> in the JSON form would not.
+    /// </summary>
+    public static LenientArticle FromParsing(Parsing parsing) => new(
+        Canonical(parsing.Cases ?? [], ContentVocabulary.Cases),
+        parsing.Number is null ? [] : [parsing.Number],
+        Canonical(parsing.Genders ?? [], ContentVocabulary.Genders),
+        Legacy.LegacyParse.ForWord(parsing),
+        FromList: false);
+
+    private static IEnumerable<string> Strings(JsonElement element) => element.ValueKind switch
+    {
+        JsonValueKind.Array => element.EnumerateArray().Select(e => e.GetString()!).ToArray(),
+        JsonValueKind.String => [element.GetString()!],
+        _ => [],
+    };
+
+    private static string[] Canonical(IEnumerable<string> values, string[] order)
+        => values.Distinct().OrderBy(v => Array.IndexOf(order, v) is var i and >= 0 ? i : int.MaxValue).ToArray();
 }
