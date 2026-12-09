@@ -1,0 +1,98 @@
+name: Deploy
+
+# Builds a release on the runner and streams it to the hub droplet, which
+# migrates the database, switches to the new release and rolls back if the
+# health check fails. See learn-koine/docs/deploy.md.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://didakey.droplet.smdhub.ws
+  DEPLOY_HOST: 167.71.100.78
+
+jobs:
+  deploy:
+    name: Test, build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: learn-koine
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: learn-koine/.nvmrc
+          cache: npm
+          cache-dependency-path: learn-koine/package-lock.json
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Frontend checks
+        run: |
+          npm ci
+          npm run lint
+          npm test
+
+      - name: Backend tests
+        run: dotnet test learn-koine.sln --configuration Release
+
+      - name: Build frontend
+        # The API is served from the same origin under /api, the default for
+        # production builds. No ads on this site: VITE_ADSENSE_CLIENT is unset.
+        env:
+          VITE_AUTH_ENABLED: "true"
+        run: npm run build
+
+      - name: Publish API
+        # Self-contained: the droplet has no .NET 10 runtime.
+        run: >
+          dotnet publish backend/LearnGreekAPI/LearnGreekAPI.csproj
+          --configuration Release
+          --runtime linux-x64
+          --self-contained true
+          --output "$RUNNER_TEMP/release/api"
+
+      - name: Assemble release
+        run: |
+          cp -R dist "$RUNNER_TEMP/release/web"
+          test -f "$RUNNER_TEMP/release/web/index.html"
+          test -x "$RUNNER_TEMP/release/api/LearnGreekAPI"
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Pinned hub host key
+          echo "$DEPLOY_HOST ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEPb1ci3V4xjgMupa6CLYAKAqYDFqyMfpN8bDYExs0iq" > ~/.ssh/known_hosts
+
+      - name: Deploy to hub
+        # The key is restricted on the server to /usr/local/bin/deploy-didakey-ci,
+        # which reads the release tarball from stdin.
+        run: >
+          tar -C "$RUNNER_TEMP/release" -czf - web api |
+          ssh -T -i ~/.ssh/deploy_key
+          -o IdentitiesOnly=yes
+          -o ServerAliveInterval=15
+          -o ServerAliveCountMax=20
+          root@"$DEPLOY_HOST" deploy
+
+      - name: Smoke test
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 --retry-all-errors "$SITE_URL/api/health"
+          curl --fail --silent --show-error "$SITE_URL/" | grep -q '<div id="root">'
