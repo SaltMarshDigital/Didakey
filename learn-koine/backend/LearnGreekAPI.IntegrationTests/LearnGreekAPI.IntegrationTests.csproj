@@ -24,4 +24,10 @@
     <ProjectReference Include="..\LearnGreekAPI\LearnGreekAPI.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- content-api.md 11.3: the frontend predicates, shared with the unit tests. -->
+    <Compile Include="..\LearnGreekAPI.Tests\Content\CompatibilityChecks.cs" Link="Shared\CompatibilityChecks.cs" />
+    <None Update="legacy-parse-golden.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

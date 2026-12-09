@@ -3,7 +3,7 @@ using LearnGreekAPI.Models.Data.Content;
 
 namespace LearnGreekAPI.Tests.Content;
 
-/// <summary>Plan item C2: the description grammar of content-api.md section 5.2, one case per row.</summary>
+/// <summary>Plan items C2 and C3.2: the description grammar of content-api.md 5.2, one case per row, and the article strings of 5.5.</summary>
 public class LegacyParseTests
 {
     private static Parsing P(string pos, string? subtype = null, string? tense = null, bool second = false, string? voice = null,
@@ -77,5 +77,89 @@ public class LegacyParseTests
         const string jsonb = "{\"case\": [\"nominative\", \"accusative\"], \"gender\": [\"neuter\"], \"number\": \"singular\"}";
         Assert.Equal("{\"case\":[\"nominative\",\"accusative\"],\"number\":\"singular\",\"gender\":[\"neuter\"]} definite article",
             LegacyParse.ForArticle(jsonb));
+    }
+
+    [Theory]
+    [MemberData(nameof(Rows))]
+    public void EveryRowSatisfiesTheFrontendChecks(Parsing parsing, string expected)
+    {
+        parsing.Code = "X";
+        var article = parsing.PartOfSpeech == "article" ? LenientArticle.FromParsing(parsing) : null;
+        var parse = LegacyParse.ForWord(parsing, article);
+        Assert.Empty(CompatibilityChecks.Check(parse, parsing, article, expected));
+    }
+
+    [Fact]
+    public void ScoresMatchTheTableOf54()
+    {
+        Assert.Equal(10, CompatibilityChecks.Score("V-PAP-NSM｜Verb, present, active, Participle, nominative, singular, masculine"));
+        Assert.Equal(7, CompatibilityChecks.Score("V-PAN｜Verb, present, active, Infinitive"));
+        Assert.Equal(0, CompatibilityChecks.Score("S-1SNSF｜Possessive pronoun, first, nominative, singular, feminine"));
+        Assert.Equal(3, CompatibilityChecks.Score("{\"case\":[\"genitive\"],\"number\":\"singular\",\"gender\":[\"feminine\"]} definite article"));
+    }
+
+    [Fact]
+    public void ArticleNumberMayBeAnArrayAndOrderIsKept()
+    {
+        const string jsonb = "{\"case\": [\"genitive\"], \"gender\": [\"masculine\", \"feminine\", \"neuter\"], \"number\": [\"plural\"]}";
+        Assert.Equal("{\"case\":[\"genitive\"],\"number\":[\"plural\"],\"gender\":[\"masculine\",\"feminine\",\"neuter\"]} definite article",
+            LegacyParse.ForArticle(jsonb));
+    }
+
+    [Fact]
+    public void LenientArticleFromListDataIsCanonicalAndKeepsTheFrontendString()
+    {
+        const string jsonb = "{\"case\": [\"accusative\", \"nominative\"], \"gender\": [\"neuter\"], \"number\": \"singular\"}";
+        var article = LenientArticle.FromListData(jsonb);
+        Assert.Equal(["nominative", "accusative"], article.Cases);
+        Assert.Equal(["singular"], article.Numbers);
+        Assert.Equal(["neuter"], article.Genders);
+        Assert.True(article.FromList);
+        Assert.Equal("{\"case\":[\"accusative\",\"nominative\"],\"number\":\"singular\",\"gender\":[\"neuter\"]} definite article", article.LegacyParse);
+    }
+
+    [Fact]
+    public void ArticleWithNoListItemIsGradedOnItsOwnParsing()
+    {
+        var p = P("article", cases: ["nominative"], number: "singular", genders: ["feminine"]);
+        p.Code = "T-NSF";
+        var article = LenientArticle.FromParsing(p);
+        Assert.False(article.FromList);
+        Assert.Equal("T-NSF｜definite article, nominative, singular, feminine", article.LegacyParse);
+        Assert.Equal(article.LegacyParse, LegacyParse.ForWord(p, null));
+
+        var vocative = P("article", cases: ["vocative"], number: "singular", genders: ["masculine"]);
+        vocative.Code = "T-VSM";
+        var fallback = LenientArticle.FromParsing(vocative);
+        Assert.Equal("T-VSM｜definite article, Vocative, singular, masculine", fallback.LegacyParse);
+        Assert.Empty(CompatibilityChecks.Check(fallback.LegacyParse, vocative, fallback, LegacyParse.Describe(vocative)));
+        Assert.Equal(["singular"], article.Numbers);
+    }
+
+    [Fact]
+    public void ForWordUsesTheListItemForArticlesOnly()
+    {
+        var article = LenientArticle.FromListData("{\"case\": [\"nominative\", \"accusative\"], \"gender\": [\"neuter\"], \"number\": \"singular\"}");
+        var t = P("article", cases: ["nominative"], number: "singular", genders: ["neuter"]);
+        t.Code = "T-NSN";
+        Assert.Equal("{\"case\":[\"nominative\",\"accusative\"],\"number\":\"singular\",\"gender\":[\"neuter\"]} definite article", LegacyParse.ForWord(t, article));
+
+        var n = P("noun", cases: ["genitive"], number: "singular", genders: ["masculine"], subtype: "person");
+        n.Code = "N-GSM-P";
+        Assert.Equal("N-GSM-P｜Noun, genitive, singular, masculine, Person", LegacyParse.ForWord(n, article));
+    }
+
+    [Fact]
+    public void VocativeOrNominativeIsLenientOnNominativeAndShowsNoVocativeMarker()
+    {
+        // Legacy lexicon "V" case letters are seeded as vocative + nominative (N-VNSM). The grids then accept
+        // nominative (A3) and do not show the vocative-only marker (A1); see content-api.md "C3.2 as built".
+        var p = P("noun", cases: ["vocative", "nominative"], number: "singular", genders: ["masculine"]);
+        p.Code = "N-VNSM";
+        var parse = LegacyParse.ForWord(p, null);
+        Assert.Equal("N-VNSM｜Noun, Vocative or nominative, singular, masculine", parse);
+        Assert.Empty(CompatibilityChecks.Check(parse, p, null, LegacyParse.Describe(p)));
+        Assert.Contains("nominative", parse);
+        Assert.False(parse.Contains("Vocative") && !parse.Contains("nominative"));
     }
 }
