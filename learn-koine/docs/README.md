@@ -25,7 +25,7 @@ This documentation helps people and AI agents understand the app, find the code 
 ## Existing project references
 
 - [Project README](../README.md) — current overview, technology stack, setup, and data attribution.
-- [Setup guide](../SETUP_GUIDE.md) — existing setup and authentication notes. Verify details against the current code before relying on them.
+- [Setup guide](../SETUP_GUIDE.md) — how sign-in works and how to run it locally.
 - [Verse score migration notes](../VERSE_SCORE_MIGRATION.md) — historical implementation and migration details for verse scores.
 - [Backend README](../backend/README.md) — backend-specific information.
 - [Deploying](deploy.md) — how pushes to `master` reach the staging site, and where things live on the server.
