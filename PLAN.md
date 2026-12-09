@@ -49,7 +49,7 @@ Getting the project ready for ongoing development.
 | F10 | Bring older docs in line with the code | ✅ | PR #8 |
 | F11 | Choose a license for the repository | 📋 | None today, and the repository is public |
 | F12 | Verified TLS certificate for the database connection | 📋 | Staging trusts a self-signed certificate |
-| F13 | Bug: conjunctions score 0 points in Parsing Practice | 📋 | `scoreVerse` looks for the misspelling "Conjuction". Found during C1 |
+| F13 | Bug: conjunctions score 0 points in `scoreVerse` | ✅ | PR #11. Misspelled key fixed and tested. No learner-visible change: nothing in the app calls `scoreVerse` (see I3) |
 | F14 | Bug: `verseSlice.getRandomVerse` can pick a book or chapter that does not exist | 📋 | Goes away when C4 replaces it with the API. Found during C1 |
 
 ### C. Greek content in the database
@@ -162,6 +162,7 @@ Not agreed. Details in [Ideas and open questions](learn-koine/docs/future/ideas.
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
 | I1 | Official alphabet learning | 💡 | A hidden Phaser game exists at `/alphabet` |
+| I3 | Show a maximum score per verse in Parsing Practice | 💡 | `scoreVerse` computes one but nothing uses it, and its points differ from what the grids award. Decide: wire it up consistently, or delete it. Open sub-questions: participles and infinitives count twice; several pronoun kinds and interjections score nothing |
 | I2 | Tools for learners' own AI agents | ✅ agreed | Promoted to workstream M on 2026-12-09 |
 
 ## Adding to the plan
