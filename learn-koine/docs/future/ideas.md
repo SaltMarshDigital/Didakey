@@ -14,7 +14,7 @@ Relevant code: [`src/games/Starfinder/`](../../src/games/Starfinder/) and the hi
 
 ## Tools for learners' personal AI agents
 
-**Status:** Exploratory proposal.
+**Status:** Agreed on 2026-12-09 and promoted to product direction. See [MCP access for learners' AI agents](directions.md#mcp-access-for-learners-ai-agents) and workstream M in the [master plan](../../../PLAN.md). The original proposal is kept below for its open questions.
 
 Explore exposing DidaKey's learning tools through an interface that learners can connect to their own AI agents. A learner could then ask their agent for help studying through requests to the DidaKey platform.
 

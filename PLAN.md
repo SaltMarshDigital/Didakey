@@ -26,7 +26,8 @@ The single place that tracks where DidaKey is going and what is and isn't done.
 - **Staging:** <https://didakey.droplet.smdhub.ws>, full stack with sign-in on. Every merge to `master` deploys there ([how](learn-koine/docs/deploy.md)).
 - **Production:** <https://www.didakey.net> on Netlify, frontend only, guest mode.
 - **Now:** project foundation is finished. No feature workstream has started.
-- **Next up:** [C. Greek content in the database](#c-greek-content-in-the-database), which the native apps depend on.
+- **Next up:** [C. Greek content in the database](#c-greek-content-in-the-database), which the native apps and MCP access both depend on.
+- **Big future goal:** [M. MCP access](#m-mcp-access-for-learners-ai-agents), so students can study through their own AI agents.
 
 ## Workstreams
 
@@ -93,16 +94,42 @@ DidaKey as installable apps on the App Store and Google Play.
 
 ### A. Accounts and learner progress
 
-Progress that follows the learner across devices. Background: [Product direction](learn-koine/docs/future/directions.md#account-based-learning-progress).
+Progress that follows the learner everywhere. **Requirement:** an account holds the same state no matter which frontend is used to reach it: the website, the iOS and Android apps (N), or a learner's AI agent through MCP (M). Progress and settings that matter to the learner live in the account, behind the API, never only in one client. Background: [Product direction](learn-koine/docs/future/directions.md#account-based-learning-progress).
 
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
 | A1 | Sign-in, registration and saved verse scores | ✅ | Live on staging. Not on production |
-| A2 | Sync vocabulary progress, resume location and verb settings to the account | 📋 | Stored only in the browser today |
+| A2 | Sync all learner progress to the account: vocabulary progress, resume location and verb settings | 📋 | Stored only in the browser today. Blocks N3 and M4 |
 | A3 | Password reset | 📋 | Needs an email address on the account and a way to send mail |
 | A4 | Longer-lived sessions | 📋 | Sign-in expires after 24 hours |
 | A5 | Learner profile | 💡 | Fields not decided |
 | A6 | Which settings belong to the account, the device, or the whole app | 💡 | [Open question](learn-koine/docs/future/directions.md#settings-as-data) |
+| A7 | Passkey sign-in | 📋 | Works on the web and in the native apps |
+
+**Open decisions**
+
+- Passkeys alongside passwords, or replacing them for new accounts.
+- Account recovery when a learner loses their passkey device (ties to A3).
+- What happens to progress made as a guest when the learner signs in on that device.
+
+### M. MCP access for learners' AI agents
+
+**The big future goal.** Offer DidaKey through the Model Context Protocol so students can connect their own AI harness and work with the system from there: quizzes, tests, study work and their own progress. Background: [Product direction](learn-koine/docs/future/directions.md#mcp-access-for-learners-ai-agents).
+
+| ID | Item | Status | Notes |
+| --- | --- | --- | --- |
+| M1 | Define the tools an agent gets (quizzes, tests, study work, looking up content, reading and recording progress) | 📋 | |
+| M2 | Learner authorizes an agent to act on their account, and can revoke it | 📋 | Needs a standard authorization flow on the API |
+| M3 | MCP server exposing content and study tools | 📋 | Needs C3 and M1 |
+| M4 | Agent activity counts toward the learner's progress | 📋 | Needs A2 and M2 |
+| M5 | Setup guide for students, and listings in agent directories | 📋 | Needs M3 |
+
+**Open decisions**
+
+- Read-only at first (content and quizzes), or recording progress from day one.
+- How answers are checked: by DidaKey, so an agent cannot simply mark its own work correct.
+- Limits on use, and whether MCP access is free or part of a paid tier.
+- Which agent platforms to test against first.
 
 ### R. Production release
 
@@ -122,7 +149,7 @@ Not agreed. Details in [Ideas and open questions](learn-koine/docs/future/ideas.
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
 | I1 | Official alphabet learning | 💡 | A hidden Phaser game exists at `/alphabet` |
-| I2 | Tools for learners' own AI agents | 💡 | Exploratory |
+| I2 | Tools for learners' own AI agents | ✅ agreed | Promoted to workstream M on 2026-12-09 |
 
 ## Adding to the plan
 
