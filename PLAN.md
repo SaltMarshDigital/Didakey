@@ -59,7 +59,7 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
 | C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | ✅ | [Design document](learn-koine/docs/design/content-schema.md), PR #9. Decisions recorded below |
-| C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | 🚧 | Three parts: content tables and migration; seed inputs exported from the bundled files; the seed command itself |
+| C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | 🚧 | Three parts: content tables and migration ✅ PR #12; seed inputs exported from the bundled files; the seed command itself |
 | C3 | Read API for verses, word parsing, lexicon and vocabulary | 📋 | Needs C1 |
 | C4 | Parsing Practice reads from the API | 📋 | Needs C3 |
 | C5 | Vocabulary reads from the API | 📋 | Needs C3 |
