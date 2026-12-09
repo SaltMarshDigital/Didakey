@@ -1,0 +1,2909 @@
+{
+  "formatVersion": 1,
+  "source": "learn-koine/src/HelpTool.jsx (paradigm objects rendered by HelpTabs)",
+  "count": 23,
+  "cellCount": 138,
+  "paradigms": [
+    {
+      "id": "present-active-indicative",
+      "sourceIdentifier": "presentActiveIndicative",
+      "name": "Present Active Indicative",
+      "kind": "verb",
+      "tense": "present",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 1,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λύω",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ω"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λυεις",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "εις"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λυει",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ει"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λυομεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ομεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λυετε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ετε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λυουσι(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ουσι(ν)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "present-middle-passive-indicative",
+      "sourceIdentifier": "presentMiddlePassiveIndicative",
+      "name": "Present Middle/Passive Indicative",
+      "kind": "verb",
+      "tense": "present",
+      "isSecondForm": false,
+      "voice": "middle-passive",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 2,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λυομαι",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ομαι"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λυῃ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ῃ"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λυεται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "εται"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λυομεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ομεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λυεσθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "εσθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λυονται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ονται"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future-active-indicative",
+      "sourceIdentifier": "futureActiveIndicative",
+      "name": "Future Active Indicative",
+      "kind": "verb",
+      "tense": "future",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 3,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λυσω",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σω"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λυσεις",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σεις"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λυσει",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σει"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λυσομεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σομεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λυσετε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σετε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λυσουσι(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σουσι(ν)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future-middle-indicative",
+      "sourceIdentifier": "futureMiddleIndicative",
+      "name": "Future Middle Indicative",
+      "kind": "verb",
+      "tense": "future",
+      "isSecondForm": false,
+      "voice": "middle",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 4,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λυσομαι",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σομαι"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λύσῃ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σῃ"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λύσεται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σεται"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λυσόμεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σόμεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λύσεσθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σεσθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λύσονται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σονται"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future-passive-indicative",
+      "sourceIdentifier": "futurePassiveIndicative",
+      "name": "Future Passive Indicative",
+      "kind": "verb",
+      "tense": "future",
+      "isSecondForm": false,
+      "voice": "passive",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 5,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λυθήσομαι",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θήσομαι"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λυθήσῃ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θήσῃ"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λυθήσεται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θήσεται"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λυθησόμεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θησόμεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λυθήσεσθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θήσεσθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λυθήσονται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θήσονται"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aorist-active-indicative",
+      "sourceIdentifier": "aoristActiveIndicative",
+      "name": "Aorist Active Indicative",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 6,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "ἔλυσα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "ἔλυσας",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σας"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "ἔλυσε(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σε(ν)"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "ἔλυσαμεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σαμεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "ἔλυσατε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σατε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "ἔλυσαν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σαν"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aorist-middle-indicative",
+      "sourceIdentifier": "aoristMiddleIndicative",
+      "name": "Aorist Middle Indicative",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": false,
+      "voice": "middle",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 7,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "ἐλυσάμην",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σάμην"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "ἐλυσω",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σω"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "ἐλυσατο",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σατο"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "ἐλυσάμεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σάμεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "ἐλυσασθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σασθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "ἐλυσαντο",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σαντο"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aorist-passive-indicative",
+      "sourceIdentifier": "aoristPassiveIndicative",
+      "name": "Aorist Passive Indicative",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": false,
+      "voice": "passive",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 8,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "ἐλυθην",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θην"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "ἐλυθης",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θης"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "ἐλυθη",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θη"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "ἐλυθημεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θημεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "ἐλυθητε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θητε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "ἐλυθησαν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θησαν"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-aorist-active-indicative",
+      "sourceIdentifier": "secondAoristActiveIndicative",
+      "name": "Second Aorist Active Indicative",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": true,
+      "voice": "active",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 9,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "ἔλαβον",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λαβ"
+            },
+            {
+              "type": "ending",
+              "text": "ον"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "ἔλαβες",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λαβ"
+            },
+            {
+              "type": "ending",
+              "text": "ες"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "ἔλαβε(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λαβ"
+            },
+            {
+              "type": "ending",
+              "text": "ε(ν)"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "ἐλάβομεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λάβ"
+            },
+            {
+              "type": "ending",
+              "text": "ομεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "ἐλάβετε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λάβ"
+            },
+            {
+              "type": "ending",
+              "text": "ετε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "ἔλαβον",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λαβ"
+            },
+            {
+              "type": "ending",
+              "text": "ον"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-aorist-middle-indicative",
+      "sourceIdentifier": "secondAoristMiddleIndicative",
+      "name": "Second Aorist Middle Indicative",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": true,
+      "voice": "middle",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 10,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "ἐλαβόμην",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λαβ"
+            },
+            {
+              "type": "ending",
+              "text": "όμην"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "ἐλάβου",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λάβ"
+            },
+            {
+              "type": "ending",
+              "text": "ου"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "ἐλάβετο",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λάβ"
+            },
+            {
+              "type": "ending",
+              "text": "ετο"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "ἐλαβόμεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λαβ"
+            },
+            {
+              "type": "ending",
+              "text": "όμεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "ἐλάβεσθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λάβ"
+            },
+            {
+              "type": "ending",
+              "text": "εσθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "ἐλάβοντο",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λάβ"
+            },
+            {
+              "type": "ending",
+              "text": "οντο"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperfect-active-indicative",
+      "sourceIdentifier": "imperfectActiveIndicative",
+      "name": "Imperfect Active Indicative",
+      "kind": "verb",
+      "tense": "imperfect",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 11,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "ἔλυον",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ον"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "ἔλυες",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ες"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "ἔλυε(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ε(ν)"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "ἔλυομεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ομεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "ἔλυετε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ετε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "ἔλυον",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἔ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ον"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperfect-middle-passive-indicative",
+      "sourceIdentifier": "imperfectMiddlePassiveIndicative",
+      "name": "Imperfect Middle/Passive Indicative",
+      "kind": "verb",
+      "tense": "imperfect",
+      "isSecondForm": false,
+      "voice": "middle-passive",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 12,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "ἐλυόμην",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "όμην"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "ἐλύου",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ου"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "ἐλύετο",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ετο"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "ἐλυόμεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "όμεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "ἐλύεσθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "εσθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "ἐλύοντο",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "οντο"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perfect-active-indicative",
+      "sourceIdentifier": "perfectActiveIndicative",
+      "name": "Perfect Active Indicative",
+      "kind": "verb",
+      "tense": "perfect",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 13,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λέλυκα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "κα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λέλυκας",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "κας"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λέλυκε(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "κε(ν)"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λελύκαμεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λε"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "καμεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λελύκατε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λε"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "κατε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λελύκασι(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λε"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "κασι(ν)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perfect-middle-passive-indicative",
+      "sourceIdentifier": "perfectMiddlePassiveIndicative",
+      "name": "Perfect Middle/Passive Indicative",
+      "kind": "verb",
+      "tense": "perfect",
+      "isSecondForm": false,
+      "voice": "middle-passive",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 14,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λέλυμαι",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "μαι"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λέλυσαι",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σαι"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λέλυται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ται"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λελύμεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λε"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "μεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λέλυσθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λέλυνται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "νται"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluperfect-active-indicative",
+      "sourceIdentifier": "pluperfectActiveIndicative",
+      "name": "Pluperfect Active Indicative",
+      "kind": "verb",
+      "tense": "pluperfect",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "indicative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 15,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "ἐλέλυκειν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "κειν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "ἐλέλυκεις",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "κεις"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "ἐλέλυκει",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "reduplication",
+              "text": "λέ"
+            },
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "κει"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "ἐλελύκειμεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "reduplication",
+              "text": "λε"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "κειμεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "ἐλελύκειτε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "reduplication",
+              "text": "λε"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "κειτε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "ἐλελύκεισαν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "augment",
+              "text": "ἐ"
+            },
+            {
+              "type": "reduplication",
+              "text": "λε"
+            },
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "κεισαν"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "present-active-subjunctive",
+      "sourceIdentifier": "presentActiveSubjunctive",
+      "name": "Present Active Subjunctive",
+      "kind": "verb",
+      "tense": "present",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "subjunctive",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 16,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λύω",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ω"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λύῃς",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ῃς"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λύῃ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ῃ"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λύωμεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ωμεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λύητε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ητε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λύωσι(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ωσι(ν)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "present-middle-passive-subjunctive",
+      "sourceIdentifier": "presentMiddlePassiveSubjunctive",
+      "name": "Present Middle/Passive Subjunctive",
+      "kind": "verb",
+      "tense": "present",
+      "isSecondForm": false,
+      "voice": "middle-passive",
+      "mood": "subjunctive",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 17,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λύωμαι",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ωμαι"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λύῃ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ῃ"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λύηται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ηται"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λυώμεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "ώμεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λύησθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ησθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λύωνται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ωνται"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aorist-active-subjunctive",
+      "sourceIdentifier": "aoristActiveSubjunctive",
+      "name": "Aorist Active Subjunctive",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "subjunctive",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 18,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λύσω",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σω"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λύσῃς",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σῃς"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λύσῃ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σῃ"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λύσωμεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σωμεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λύσητε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σητε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λύσωσι(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σωσι(ν)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aorist-middle-subjunctive",
+      "sourceIdentifier": "aoristMiddleSubjunctive",
+      "name": "Aorist Middle Subjunctive",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": false,
+      "voice": "middle",
+      "mood": "subjunctive",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 19,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λύσωμαι",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σωμαι"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λύσῃ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σῃ"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λύσηται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σηται"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λυσώμεθα",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "σώμεθα"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λύσησθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σησθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λύσωνται",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σωνται"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aorist-passive-subjunctive",
+      "sourceIdentifier": "aoristPassiveSubjunctive",
+      "name": "Aorist Passive Subjunctive",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": false,
+      "voice": "passive",
+      "mood": "subjunctive",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 20,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "λυθῶ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θῶ"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λυθῃς",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θῃς"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λυθῃ",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θῃ"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "λυθωμεν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θωμεν"
+            }
+          ]
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λυθητε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θητε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λυθωσι(ν)",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "θωσι(ν)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "present-active-imperative",
+      "sourceIdentifier": "presentActiveImperative",
+      "name": "Present Active Imperative",
+      "kind": "verb",
+      "tense": "present",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "imperative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 21,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "—",
+          "isBlank": true,
+          "segments": []
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λῦε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λῦ"
+            },
+            {
+              "type": "ending",
+              "text": "ε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λυέτω",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "έτω"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "—",
+          "isBlank": true,
+          "segments": []
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λύετε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ετε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λυέτωσαν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "έτωσαν"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "present-middle-passive-imperative",
+      "sourceIdentifier": "presentMiddlePassiveImperative",
+      "name": "Present Middle/Passive Imperative",
+      "kind": "verb",
+      "tense": "present",
+      "isSecondForm": false,
+      "voice": "middle-passive",
+      "mood": "imperative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 22,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "—",
+          "isBlank": true,
+          "segments": []
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λύου",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "ου"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λυέσθω",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "έσθω"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "—",
+          "isBlank": true,
+          "segments": []
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λύεσθε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "εσθε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λυέσθωσαν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυ"
+            },
+            {
+              "type": "ending",
+              "text": "έσθωσαν"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aorist-active-imperative",
+      "sourceIdentifier": "aoristActiveImperative",
+      "name": "Aorist Active Imperative",
+      "kind": "verb",
+      "tense": "aorist",
+      "isSecondForm": false,
+      "voice": "active",
+      "mood": "imperative",
+      "rowAxis": "person",
+      "columnAxis": "number",
+      "sortOrder": 23,
+      "cells": [
+        {
+          "rowKey": "first",
+          "columnKey": "singular",
+          "sourceKey": "firstSingular",
+          "form": "—",
+          "isBlank": true,
+          "segments": []
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "singular",
+          "sourceKey": "secondSingular",
+          "form": "λῦσον",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λῦ"
+            },
+            {
+              "type": "ending",
+              "text": "σον"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "singular",
+          "sourceKey": "thirdSingular",
+          "form": "λυσάτω",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυσ"
+            },
+            {
+              "type": "ending",
+              "text": "άτω"
+            }
+          ]
+        },
+        {
+          "rowKey": "first",
+          "columnKey": "plural",
+          "sourceKey": "firstPlural",
+          "form": "—",
+          "isBlank": true,
+          "segments": []
+        },
+        {
+          "rowKey": "second",
+          "columnKey": "plural",
+          "sourceKey": "secondPlural",
+          "form": "λύσατε",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λύ"
+            },
+            {
+              "type": "ending",
+              "text": "σατε"
+            }
+          ]
+        },
+        {
+          "rowKey": "third",
+          "columnKey": "plural",
+          "sourceKey": "thirdPlural",
+          "form": "λυσάτωσαν",
+          "isBlank": false,
+          "segments": [
+            {
+              "type": "stem",
+              "text": "λυσ"
+            },
+            {
+              "type": "ending",
+              "text": "άτωσαν"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

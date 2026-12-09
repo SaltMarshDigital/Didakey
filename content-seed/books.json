@@ -1,0 +1,537 @@
+{
+  "formatVersion": 1,
+  "source": "learn-koine/src/ParsingPractice/PickVerse.jsx (newTestament), learn-koine/src/ParsingPractice/PassageNumber.jsx (books), SR-usfm/*.usfm (\\id)",
+  "count": 27,
+  "books": [
+    {
+      "id": 40,
+      "usfmCode": "MAT",
+      "usfmFile": "41-MAT.usfm",
+      "name": "Matthew",
+      "greekShortTitle": "Μαθθαῖον",
+      "sortOrder": 1,
+      "chapterVerseCounts": [
+        25,
+        23,
+        17,
+        25,
+        48,
+        34,
+        29,
+        34,
+        38,
+        42,
+        30,
+        50,
+        58,
+        36,
+        39,
+        28,
+        27,
+        35,
+        30,
+        34,
+        46,
+        46,
+        39,
+        51,
+        46,
+        75,
+        66,
+        20
+      ]
+    },
+    {
+      "id": 41,
+      "usfmCode": "MRK",
+      "usfmFile": "42-MRK.usfm",
+      "name": "Mark",
+      "greekShortTitle": "Μᾶρκον",
+      "sortOrder": 2,
+      "chapterVerseCounts": [
+        45,
+        28,
+        35,
+        41,
+        43,
+        56,
+        37,
+        38,
+        50,
+        52,
+        33,
+        44,
+        37,
+        72,
+        47,
+        8
+      ]
+    },
+    {
+      "id": 42,
+      "usfmCode": "LUK",
+      "usfmFile": "43-LUK.usfm",
+      "name": "Luke",
+      "greekShortTitle": "Λουκᾶν",
+      "sortOrder": 3,
+      "chapterVerseCounts": [
+        80,
+        52,
+        38,
+        44,
+        39,
+        49,
+        50,
+        56,
+        62,
+        42,
+        54,
+        59,
+        35,
+        35,
+        32,
+        31,
+        37,
+        43,
+        48,
+        47,
+        38,
+        71,
+        56,
+        53
+      ]
+    },
+    {
+      "id": 43,
+      "usfmCode": "JHN",
+      "usfmFile": "44-JHN.usfm",
+      "name": "John",
+      "greekShortTitle": "Ἰωάννην",
+      "sortOrder": 4,
+      "chapterVerseCounts": [
+        51,
+        25,
+        36,
+        54,
+        47,
+        71,
+        53,
+        59,
+        41,
+        42,
+        57,
+        50,
+        38,
+        31,
+        27,
+        33,
+        26,
+        40,
+        42,
+        31,
+        25
+      ]
+    },
+    {
+      "id": 44,
+      "usfmCode": "ACT",
+      "usfmFile": "45-ACT.usfm",
+      "name": "Acts",
+      "greekShortTitle": "Πράξεις Ἀποστόλων",
+      "sortOrder": 5,
+      "chapterVerseCounts": [
+        26,
+        47,
+        26,
+        37,
+        42,
+        15,
+        60,
+        40,
+        43,
+        48,
+        30,
+        25,
+        52,
+        28,
+        41,
+        40,
+        34,
+        28,
+        41,
+        38,
+        40,
+        30,
+        35,
+        27,
+        27,
+        32,
+        44,
+        31
+      ]
+    },
+    {
+      "id": 45,
+      "usfmCode": "ROM",
+      "usfmFile": "46-ROM.usfm",
+      "name": "Romans",
+      "greekShortTitle": "Ῥωμαίους",
+      "sortOrder": 6,
+      "chapterVerseCounts": [
+        32,
+        29,
+        31,
+        25,
+        21,
+        23,
+        25,
+        39,
+        33,
+        21,
+        36,
+        21,
+        14,
+        23,
+        33,
+        27
+      ]
+    },
+    {
+      "id": 46,
+      "usfmCode": "1CO",
+      "usfmFile": "47-1CO.usfm",
+      "name": "1 Corinthians",
+      "greekShortTitle": "Κορινθίους ά",
+      "sortOrder": 7,
+      "chapterVerseCounts": [
+        31,
+        16,
+        23,
+        21,
+        13,
+        20,
+        40,
+        13,
+        27,
+        33,
+        34,
+        31,
+        13,
+        40,
+        58,
+        24
+      ]
+    },
+    {
+      "id": 47,
+      "usfmCode": "2CO",
+      "usfmFile": "48-2CO.usfm",
+      "name": "2 Corinthians",
+      "greekShortTitle": "Κορινθίους β´",
+      "sortOrder": 8,
+      "chapterVerseCounts": [
+        24,
+        17,
+        18,
+        18,
+        21,
+        18,
+        16,
+        24,
+        15,
+        18,
+        33,
+        21,
+        14
+      ]
+    },
+    {
+      "id": 48,
+      "usfmCode": "GAL",
+      "usfmFile": "49-GAL.usfm",
+      "name": "Galatians",
+      "greekShortTitle": "Γαλάτας",
+      "sortOrder": 9,
+      "chapterVerseCounts": [
+        24,
+        21,
+        29,
+        31,
+        26,
+        18
+      ]
+    },
+    {
+      "id": 49,
+      "usfmCode": "EPH",
+      "usfmFile": "50-EPH.usfm",
+      "name": "Ephesians",
+      "greekShortTitle": "Ἐφεσίους",
+      "sortOrder": 10,
+      "chapterVerseCounts": [
+        23,
+        22,
+        21,
+        32,
+        33,
+        24
+      ]
+    },
+    {
+      "id": 50,
+      "usfmCode": "PHP",
+      "usfmFile": "51-PHP.usfm",
+      "name": "Philippians",
+      "greekShortTitle": "Φιλιππησίους",
+      "sortOrder": 11,
+      "chapterVerseCounts": [
+        30,
+        30,
+        21,
+        23
+      ]
+    },
+    {
+      "id": 51,
+      "usfmCode": "COL",
+      "usfmFile": "52-COL.usfm",
+      "name": "Colossians",
+      "greekShortTitle": "Κολοσσαεῖς",
+      "sortOrder": 12,
+      "chapterVerseCounts": [
+        29,
+        23,
+        25,
+        18
+      ]
+    },
+    {
+      "id": 52,
+      "usfmCode": "1TH",
+      "usfmFile": "53-1TH.usfm",
+      "name": "1 Thessalonians",
+      "greekShortTitle": "Θεσσαλονικεῖς ά",
+      "sortOrder": 13,
+      "chapterVerseCounts": [
+        10,
+        20,
+        13,
+        18,
+        28
+      ]
+    },
+    {
+      "id": 53,
+      "usfmCode": "2TH",
+      "usfmFile": "54-2TH.usfm",
+      "name": "2 Thessalonians",
+      "greekShortTitle": "Θεσσαλονικεῖς β´",
+      "sortOrder": 14,
+      "chapterVerseCounts": [
+        12,
+        17,
+        18
+      ]
+    },
+    {
+      "id": 54,
+      "usfmCode": "1TI",
+      "usfmFile": "55-1TI.usfm",
+      "name": "1 Timothy",
+      "greekShortTitle": "Τιμόθεον ά",
+      "sortOrder": 15,
+      "chapterVerseCounts": [
+        20,
+        15,
+        16,
+        16,
+        25,
+        21
+      ]
+    },
+    {
+      "id": 55,
+      "usfmCode": "2TI",
+      "usfmFile": "56-2TI.usfm",
+      "name": "2 Timothy",
+      "greekShortTitle": "Τιμόθεον β´",
+      "sortOrder": 16,
+      "chapterVerseCounts": [
+        18,
+        26,
+        17,
+        22
+      ]
+    },
+    {
+      "id": 56,
+      "usfmCode": "TIT",
+      "usfmFile": "57-TIT.usfm",
+      "name": "Titus",
+      "greekShortTitle": "Τίτον",
+      "sortOrder": 17,
+      "chapterVerseCounts": [
+        16,
+        15,
+        15
+      ]
+    },
+    {
+      "id": 57,
+      "usfmCode": "PHM",
+      "usfmFile": "58-PHM.usfm",
+      "name": "Philemon",
+      "greekShortTitle": "Φιλήμονα",
+      "sortOrder": 18,
+      "chapterVerseCounts": [
+        25
+      ]
+    },
+    {
+      "id": 58,
+      "usfmCode": "HEB",
+      "usfmFile": "59-HEB.usfm",
+      "name": "Hebrews",
+      "greekShortTitle": "Ἑβραίους",
+      "sortOrder": 19,
+      "chapterVerseCounts": [
+        14,
+        18,
+        19,
+        16,
+        14,
+        20,
+        28,
+        13,
+        28,
+        39,
+        40,
+        29,
+        25
+      ]
+    },
+    {
+      "id": 59,
+      "usfmCode": "JAS",
+      "usfmFile": "60-JAS.usfm",
+      "name": "James",
+      "greekShortTitle": "Ἰακώβου",
+      "sortOrder": 20,
+      "chapterVerseCounts": [
+        27,
+        26,
+        18,
+        17,
+        20
+      ]
+    },
+    {
+      "id": 60,
+      "usfmCode": "1PE",
+      "usfmFile": "61-1PE.usfm",
+      "name": "1 Peter",
+      "greekShortTitle": "Πέτρου ά",
+      "sortOrder": 21,
+      "chapterVerseCounts": [
+        25,
+        25,
+        22,
+        19,
+        14
+      ]
+    },
+    {
+      "id": 61,
+      "usfmCode": "2PE",
+      "usfmFile": "62-2PE.usfm",
+      "name": "2 Peter",
+      "greekShortTitle": "Πέτρου β´",
+      "sortOrder": 22,
+      "chapterVerseCounts": [
+        21,
+        22,
+        18
+      ]
+    },
+    {
+      "id": 62,
+      "usfmCode": "1JN",
+      "usfmFile": "63-1JN.usfm",
+      "name": "1 John",
+      "greekShortTitle": "Ἰωάννου ά",
+      "sortOrder": 23,
+      "chapterVerseCounts": [
+        10,
+        29,
+        24,
+        21,
+        21
+      ]
+    },
+    {
+      "id": 63,
+      "usfmCode": "2JN",
+      "usfmFile": "64-2JN.usfm",
+      "name": "2 John",
+      "greekShortTitle": "Ἰωάννου β´",
+      "sortOrder": 24,
+      "chapterVerseCounts": [
+        13
+      ]
+    },
+    {
+      "id": 64,
+      "usfmCode": "3JN",
+      "usfmFile": "65-3JN.usfm",
+      "name": "3 John",
+      "greekShortTitle": "Ἰωάννου γ´",
+      "sortOrder": 25,
+      "chapterVerseCounts": [
+        14
+      ]
+    },
+    {
+      "id": 65,
+      "usfmCode": "JUD",
+      "usfmFile": "66-JUD.usfm",
+      "name": "Jude",
+      "greekShortTitle": "Ἰούδα",
+      "sortOrder": 26,
+      "chapterVerseCounts": [
+        25
+      ]
+    },
+    {
+      "id": 66,
+      "usfmCode": "REV",
+      "usfmFile": "67-REV.usfm",
+      "name": "Revelation",
+      "greekShortTitle": "Ἀποκάλυψις Ἰωάννου",
+      "sortOrder": 27,
+      "chapterVerseCounts": [
+        20,
+        29,
+        22,
+        11,
+        14,
+        17,
+        17,
+        13,
+        21,
+        11,
+        19,
+        17,
+        18,
+        20,
+        8,
+        21,
+        18,
+        24,
+        21,
+        15,
+        27,
+        21
+      ]
+    }
+  ]
+}
