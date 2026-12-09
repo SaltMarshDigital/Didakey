@@ -297,7 +297,14 @@ public static class ContentSeeder
                 $"SELECT setval(pg_get_serial_sequence('{Quote(table)}', 'Id'), COALESCE((SELECT max(\"Id\") FROM {Quote(table)}), 0) + 1, false)", ct);
         }
 
+        // Bulk-loaded tables have no planner statistics until autovacuum gets to them, and without
+        // them PostgreSQL picks plans that scan every token once per lemma. Analyse in the same
+        // transaction so the API's first queries after the commit already have statistics, and a
+        // failed seed leaves the old statistics in place.
+        await Exec(conn, tx, $"ANALYZE {string.Join(", ", ContentTables.Append("ContentReleases").Select(Quote))}", ct);
+
         await tx.CommitAsync(ct);
+        report.Analyzed = true;
         report.ContentVersion = version;
         report.Written = true;
         report.WriteTime = sw.Elapsed;
