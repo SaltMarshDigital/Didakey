@@ -44,7 +44,7 @@ Getting the project ready for ongoing development.
 | F5 | Automatic deploy to the staging site | ✅ | PR #3 |
 | F6 | Branch protection on `master` | ✅ | Pull request and passing CI required |
 | F7 | This master plan | ✅ | |
-| F8 | Clear the 38 lint warnings in existing code | 📋 | Mostly unused variables |
+| F8 | Clear the 38 lint warnings in existing code | ✅ | PR #5. Lint now fails on any warning |
 | F9 | Unique usernames enforced by the database | 📋 | Two simultaneous sign-ups with one name can both succeed today |
 | F10 | Bring older docs in line with the code | 📋 | `SETUP_GUIDE.md` and `docs/app-map.md` describe earlier behavior |
 | F11 | Choose a license for the repository | 📋 | None today, and the repository is public |

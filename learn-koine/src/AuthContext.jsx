@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import { createContext, useState, useContext, useEffect } from 'react';
 import axios from 'axios';
 import { AUTH_ENABLED } from './authConfig';
 import { API_BASE_URL } from './api/config';

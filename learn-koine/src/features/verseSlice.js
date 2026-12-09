@@ -58,7 +58,7 @@ const verseSlice = createSlice({
     mode: "definite articles",
   },
   reducers: {
-    checkVerseSlice: (state, action) => {
+    checkVerseSlice: () => {
       console.log("check verse slice");
     },
 
@@ -67,12 +67,12 @@ const verseSlice = createSlice({
       state.reference = action.payload[0];
     },
 
-    randomVerse: (state, action) => {
+    randomVerse: (state) => {
       let randomVerse = getRandomVerse(organizeText(greekText));
       state.verse = randomVerse[1];
       state.reference = randomVerse[0];
     },
-    clearVerse: (state, action) => {
+    clearVerse: (state) => {
       state.verse = "";
       state.reference = "";
     },

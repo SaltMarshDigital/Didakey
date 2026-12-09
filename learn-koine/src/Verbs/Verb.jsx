@@ -242,7 +242,6 @@ const VerbMenu = ({
   verbCharacteristics,
   setVerbCharacteristics,
   setActiveVerbCharacteristics,
-  verbType,
   autoAdvance,
   setAutoAdvance,
   optionsOpen,

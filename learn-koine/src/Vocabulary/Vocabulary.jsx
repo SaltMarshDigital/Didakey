@@ -37,7 +37,6 @@ export default function Vocabulary() {
   const suppressCardClick = useRef(false);
   const activeDeck = isLearnedDeckActive ? learnedDeck : deck;
   const currentWord = activeDeck[deckIndex];
-  const currentRareBook = category?.type === "book" ? category.bookName : "";
   const currentBookFrequency = category?.type === "book" ? category.getBookFrequency(currentWord) : null;
   const currentNtFrequency = currentWord ? Number(vocabListObj[currentWord]?.frequency) : null;
   const gestureCue = Math.abs(dragOffset.x) >= 75

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import "./Word.css";
 import { useSelector, useDispatch } from "react-redux";
 import { selectWordSlice, selectCurrentWordIndex } from "../features/wordSlice";
