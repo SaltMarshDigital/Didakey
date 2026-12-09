@@ -1,17 +1,20 @@
 # LearnGreekAPI Backend
 
-This is the .NET 10 Web API backend for the Learn Greek application. It provides JWT-based authentication for user login and registration.
+This is the .NET 10 Web API backend for the Learn Greek application. It provides JWT-based authentication for user login and registration, and saves each signed-in user's verse high scores. The frontend only calls it when sign-in is turned on (`VITE_AUTH_ENABLED=true`); see the [authentication setup guide](../SETUP_GUIDE.md).
 
 ## Features
 
 - JWT-based authentication
 - PostgreSQL storage through Entity Framework Core
-- CORS enabled for frontend integration
-- Register and Login endpoints
+- CORS origins from configuration (`Cors:AllowedOrigins`; in Development, `http://localhost:5173` and `http://localhost:3000` when unset)
+- Register and Login endpoints, rate limited per client address
+- Verse-score endpoints for the signed-in user
+- Health check and a `--migrate` command for deploys
 
 ## Prerequisites
 
 - .NET 10 SDK installed (or use the installed version in `~/.dotnet`)
+- PostgreSQL, with the settings under [Configuration](#configuration)
 
 ## Running the Backend
 
@@ -29,6 +32,8 @@ dotnet run
 The API will start on `http://localhost:5092`
 
 ## API Endpoints
+
+Login and register share a rate limit per client address (10 a minute by default); extra attempts get `429`.
 
 ### POST /api/auth/register
 Register a new user.
@@ -68,6 +73,29 @@ Login an existing user.
 }
 ```
 
+### Verse scores
+
+All `/api/VerseScores` endpoints need an `Authorization: Bearer <token>` header and act only on the signed-in user's scores. A score is:
+
+```json
+{
+  "id": "guid",
+  "verseReference": "40001001",
+  "score": 150,
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z"
+}
+```
+
+- `GET /api/VerseScores` - all of the user's scores
+- `GET /api/VerseScores/{verseReference}` - one score, or `404` if none
+- `POST /api/VerseScores` with `{ "verseReference": "40001001", "score": 150 }` - saves a new score (`201`), or returns the existing one (`200`), raising it only when the new score is higher
+- `DELETE /api/VerseScores/{verseReference}` - `204`, or `404` if none
+
+### GET /api/health
+
+Returns `200 {"status":"ok"}` when the API can reach the database, `503` otherwise.
+
 ## Configuration
 
 Keep database credentials and JWT signing keys out of tracked files. For local development, initialize .NET user-secrets once from `backend/LearnGreekAPI`:
@@ -93,8 +121,10 @@ The repository ignores `appsettings.json` for local overrides. Do not commit rea
 ## Deploying
 
 - **Migrations:** run `dotnet LearnGreekAPI.dll --migrate` before starting a new version. It applies pending migrations and exits.
-- **Health check:** `GET /api/health` returns `200 {"status":"ok"}` when the API can reach the database, `503` otherwise.
+- **Health check:** `GET /api/health` (see [above](#get-apihealth)).
 - **Reverse proxy:** the API trusts `X-Forwarded-For` and `X-Forwarded-Proto` from a proxy on the same host, so rate limiting sees the real client address.
+
+How the staging site is deployed is described in [Deploying](../docs/deploy.md).
 
 ## Notes
 
