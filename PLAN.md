@@ -58,8 +58,8 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
-| C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | 🚧 | [Design document](learn-koine/docs/design/content-schema.md) written (PR #9). Three owner decisions pending, listed below |
-| C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | 📋 | Needs C1 |
+| C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | ✅ | [Design document](learn-koine/docs/design/content-schema.md), PR #9. Decisions recorded below |
+| C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | 🚧 | Three parts: content tables and migration; seed inputs exported from the bundled files; the seed command itself |
 | C3 | Read API for verses, word parsing, lexicon and vocabulary | 📋 | Needs C1 |
 | C4 | Parsing Practice reads from the API | 📋 | Needs C3 |
 | C5 | Vocabulary reads from the API | 📋 | Needs C3 |
@@ -74,15 +74,14 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 - **Guest mode stays, and guests get content from the API.** Guest means "no account", not "no server". Content endpoints are public and read-only. There is no bundled fallback. Production therefore needs the API before this workstream ships there (R1).
 - **The database is the source of truth.** The source files seed it and stay in the repository as the record of where the text came from. Corrections are made in the database and keep an edit history, so the original value is never lost.
 - **All content moves now, grammar reference data included:** verses, word parsing, lexicon, vocabulary lists, and the articles, pronouns, prepositions, conjunctions, adverbs and paradigms.
+- **The text is seeded from the newer edition in `SR-usfm/`** (decided after the design). It changes 213 words in 201 verses compared with what the site shows today; verse references and saved scores are unaffected.
+- **Answers are graded against each word's parsing in its verse** for nouns, adjectives, pronouns and verbs (decided after the design). Articles stay lenient: any case the form can have is accepted.
 - **No offline requirement for the website.** Responses carry a content version so clients can cache and refresh. That leaves room for offline study in the native apps (N) without redesigning the API.
 
 **Open decisions**
 
 - Who may correct content, and whether a correction is reviewed before learners see it (C8).
-- From the design ([section 8](learn-koine/docs/design/content-schema.md#8-risks-and-open-questions)), needed before C2 starts:
-  - Switch to the newer text edition in `SR-usfm/`? It changes 213 words in 201 verses compared with what the site shows today.
-  - Grade answers against each word's parsing in its verse? Today one spelling has one parsing, which is wrong in context for about 8.7% of words; grading in context is more correct and stricter.
-  - Confirm the source and license of the glosses before the content API is public.
+- Confirm the license and required attribution of the glosses (the README credits the OpenGNT lexicons) before the content API is public. Does not block building it.
 
 ### N. Native iOS and Android apps
 
