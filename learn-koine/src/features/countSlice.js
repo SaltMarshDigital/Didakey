@@ -8,7 +8,7 @@ const countSlice = createSlice({
     conjuctions: 0, allConjFound: false, foundConj: 0,
     prepositions: 0, allPrepFoud: false, foundPrep: 0},
   reducers: {
-    clearArticleCount: (state, action) => {
+    clearArticleCount: (state) => {
       state.targetWords = 0;
       state.foundTargetWord = 0;
       state.allTargetsFound = false;
@@ -19,7 +19,7 @@ const countSlice = createSlice({
     setAllArticlesFound: (state, action) => {
       state.allTargetsFound = action.payload
     },
-    incrementFoundArticles: (state, action) => {
+    incrementFoundArticles: (state) => {
       state.foundTargetWord += 1;
       if(state.targetWords === state.foundTargetWord) {
         state.allTargetsFound = true;

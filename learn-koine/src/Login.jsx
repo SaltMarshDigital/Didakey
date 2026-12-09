@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import { useAuth } from "./AuthContext";
 import "./Login.css";
 
@@ -11,7 +10,6 @@ function Login({ onCancel }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
   const { login, register } = useAuth();
 
   const handleSubmit = async (event) => {

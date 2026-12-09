@@ -82,7 +82,7 @@ export const verseScoreApi = {
       }
       
       return true;
-    } catch (error) {
+    } catch {
       return true;
     }
   },

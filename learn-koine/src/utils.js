@@ -37,7 +37,7 @@ function isAuthenticated() {
 
   try {
     return Boolean(localStorage.getItem("token"));
-  } catch (error) {
+  } catch {
     return false;
   }
 }

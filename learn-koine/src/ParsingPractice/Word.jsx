@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { setWord, setCurrentWordIndex } from "../features/wordSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { incrementFoundArticles } from "../features/countSlice";
 import { setParsingArticle } from "../features/parsingSlice";
-import { selectVerseMode, setMode } from "../features/verseSlice";
+import { setMode } from "../features/verseSlice";
 import { parseWord } from "../greek_text/parseLexicon";
 import {
   resetFoundWords,
@@ -11,7 +11,6 @@ import {
   setCurrentScore,
 } from "../features/scoreSlice";
 import { scoringFunction } from "../utils";
-import ToolkitPopup from "./ToolkitPopup.jsx";
 
 const wrongPick = "\u2718";
 const correctPick = "\u2713";
@@ -38,7 +37,6 @@ const Word = (props) => {
   const [indicator, setIndicator] = useState("o");
   const [highlight, setHighlight] = useState("");
   const dispatch = useDispatch();
-  const verseMode = useSelector(selectVerseMode);
   const scoreOjbect = useSelector(selectScoreSlice);
 
   const { blankGrid, setArticleGrid, word, reset, setReset, verseReference, setShowPopup, setPopupPosition, setPopupCallback, wordIndex, wordParsingState, setWordParsingState } =
@@ -99,9 +97,12 @@ const Word = (props) => {
       setPopupCallback(() => handleModeSelect);
       setShowPopup(true);
     }, 0);
+    // handleModeSelect is declared below this callback; adding it (or reordering) would
+    // change when the popup callback is refreshed, so it is left out to keep behavior unchanged.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wordIndex, wordParsingState, dispatch, setShowPopup, setPopupPosition, setPopupCallback, word.word]);
 
-  const handleModeSelect = useCallback((selectedMode, modeId) => {
+  const handleModeSelect = useCallback((selectedMode) => {
     setShowPopup(false);
 
     // Don't allow changing mode if already parsed correctly
@@ -196,6 +197,9 @@ const Word = (props) => {
     }
     dispatch(setWord(wordData));
     dispatch(setCurrentWordIndex(wordIndex));
+    // correctGuess is recreated every render and setArticleGrid is a parent setter; adding them
+    // would change how often this callback is recreated, so they are left out to keep behavior unchanged.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wordIndex, wordParsingState, dispatch, setShowPopup, word.word, scoreOjbect, verseReference, blankGrid, reset, setReset, setWordParsingState]);
 
   return (
