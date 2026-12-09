@@ -1,5 +1,12 @@
 # Verse Score Database Migration
 
+> **Historical notes.** This records how verse scores moved into the database when it was done. Parts no longer match the code:
+> - Database scores are used only when sign-in is on (`VITE_AUTH_ENABLED=true`) and the learner is signed in. Otherwise high scores are still kept in browser local storage (see `src/utils.js`).
+> - The API's dev URL is `http://localhost:5092/api` (see `src/api/config.js`), not port 5193 as written below.
+> - Deploys apply migrations with `LearnGreekAPI --migrate`; see [Deploying](docs/deploy.md).
+>
+> For the current endpoints, see the [backend README](backend/README.md#verse-scores).
+
 This document describes the migration of verse scores from browser localStorage to the database.
 
 ## Overview

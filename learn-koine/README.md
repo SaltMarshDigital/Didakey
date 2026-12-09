@@ -6,8 +6,8 @@ students become better translators by practicing parsing verses and identifying 
 ## Tech Stack
 
 - **Frontend**: React with Vite, React Router, Redux Toolkit
-- **Backend**: .NET 10 Web API with JWT authentication
-- **Hosting**: Netlify (frontend)
+- **Backend**: .NET 10 Web API with JWT authentication and PostgreSQL (EF Core)
+- **Hosting**: production at <https://www.didakey.net> on Netlify (frontend only, guest mode); staging at <https://didakey.droplet.smdhub.ws> (full stack, sign-in on), deployed on every merge to `master`. See [Deploying](docs/deploy.md).
 
 ## Getting Started
 
@@ -26,7 +26,7 @@ npm install
 
 #### 2. Start the Backend API
 
-Open a terminal and run:
+The backend is only needed with sign-in turned on (see Authentication below). It needs PostgreSQL, a connection string and a JWT key; see [Configuration](backend/README.md#configuration). Open a terminal and run:
 
 ```bash
 cd backend/LearnGreekAPI
@@ -46,19 +46,30 @@ npm run dev
 
 The frontend will run on `http://localhost:5173`
 
+### Environment
+
+Copy `.env.example` to `.env.local` for local settings:
+- `VITE_AUTH_ENABLED` - `true` turns on sign-in, registration and saved scores (needs the backend). Off by default.
+- `VITE_API_BASE_URL` - API base URL. Defaults to `http://localhost:5092/api` in dev and same-origin `/api` in production builds.
+- `VITE_ADSENSE_CLIENT` - Google AdSense publisher ID. Ads load only when it is set.
+
 ### Authentication
 
-The application now includes user authentication:
-- The home page ("/") is public and accessible to everyone
-- All other routes (vocabulary, parsing, verbs, about) require login
-- Users can register or login from the login page
-- User and score data are stored in PostgreSQL
-- Authentication is off by default; set `VITE_AUTH_ENABLED=true` to turn it on (see `.env.example`)
+Authentication is off by default (guest mode): every page is open and progress is kept in browser local storage. With `VITE_AUTH_ENABLED=true`:
+- The home page shows a "Sign in / Register" button that opens the sign-in form on the home page (there is no `/login` route)
+- Study pages stay open to visitors who have not signed in; they study as guests
+- User accounts and a signed-in user's verse high scores are stored in PostgreSQL
+
+See the [authentication setup guide](SETUP_GUIDE.md) for details.
 
 ### API Endpoints
 
 - `POST /api/auth/register` - Register a new user
 - `POST /api/auth/login` - Login with username and password
+- `GET`, `POST /api/VerseScores` and `GET`, `DELETE /api/VerseScores/{verseReference}` - the signed-in user's verse high scores
+- `GET /api/health` - health check
+
+Details are in the [backend README](backend/README.md#api-endpoints).
 
 ## Checks
 
@@ -83,7 +94,7 @@ learn-koine/
 │       └── Program.cs     # App configuration
 ├── src/
 │   ├── AuthContext.jsx    # Authentication context
-│   ├── Login.jsx          # Login/Register page
+│   ├── Login.jsx          # Sign-in / register form shown on the home page
 │   ├── ProtectedRoute.jsx # Route protection wrapper
 │   └── ...                # Other React components
 └── ...
