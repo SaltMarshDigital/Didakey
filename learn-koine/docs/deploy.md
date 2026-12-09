@@ -36,3 +36,25 @@ Server-side settings (database connection, JWT key, listen address) live only in
 ## Database migrations
 
 Add EF Core migrations as usual and commit them. The deploy applies pending migrations before the new version starts. A migration that fails aborts the deploy and leaves the running version untouched, but migrations that already ran are not undone on rollback, so keep schema changes backward compatible with the previous release.
+
+## Seeding content
+
+Deploys do not seed Greek content. A new database (staging today) is seeded once, by hand, after the deploy that brings the content migration has run. The release folders hold only `web/` and `api/`, not the seed inputs, so copy them to the server first (about 18 MB) from a checkout of the commit being deployed:
+
+```bash
+ssh root@167.71.100.78 'mkdir -p /var/www/didakey/shared/seed'
+rsync -a --delete SR-usfm content-seed root@167.71.100.78:/var/www/didakey/shared/seed/
+```
+
+Then on the server, with the service's settings loaded:
+
+```bash
+cd /var/www/didakey/current/api
+set -a; . /var/www/didakey/shared/.env; set +a
+./LearnGreekAPI --seed-content --source /var/www/didakey/shared/seed --dry-run
+./LearnGreekAPI --seed-content --source /var/www/didakey/shared/seed --report /var/www/didakey/shared/seed/report.txt
+```
+
+The seed runs in one transaction and takes a few seconds; the running site keeps working while it does. It ends with `ANALYZE` on the content tables, so no separate `ANALYZE` or `VACUUM` is needed afterwards. It refuses to run a second time. To replace content later (new seed inputs or seed logic) add `--reseed`; if editors have changed content since, it is refused unless `--discard-edits` is given too, which loses those changes. Options are listed in the [backend README](../backend/README.md#seeding-greek-content).
+
+The database role in `.env` must own the content tables (it does if it ran the migrations); it does not need superuser rights.

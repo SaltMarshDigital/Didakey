@@ -25,6 +25,18 @@ jobs:
     name: Test, build and deploy
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: learn-koine
@@ -48,6 +60,8 @@ jobs:
           npm test
 
       - name: Backend tests
+        env:
+          DIDAKEY_TEST_POSTGRES: Host=localhost;Port=5432;Username=postgres;Password=postgres
         run: dotnet test learn-koine.sln --configuration Release
 
       - name: Build frontend
