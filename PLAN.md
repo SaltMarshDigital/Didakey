@@ -60,7 +60,7 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 | --- | --- | --- | --- |
 | C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | ✅ | [Design document](learn-koine/docs/design/content-schema.md), PR #9. Decisions recorded below |
 | C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | 🚧 | Three parts: content tables and migration ✅ PR #12; seed inputs exported from the bundled files ✅ PR #13 ([`content-seed/`](content-seed/README.md)); the seed command itself |
-| C3 | Read API for verses, word parsing, lexicon and vocabulary | 📋 | Needs C1 |
+| C3 | Read API for verses, word parsing, lexicon and vocabulary | 🚧 | [Implementation design](learn-koine/docs/design/content-api.md), PR #14. Built in slices C3.1 to C3.6 for the website (C3.1 to C3.3 unblock C4), then C3.7 to C3.10 for native apps and MCP |
 | C4 | Parsing Practice reads from the API | 📋 | Needs C3 |
 | C5 | Vocabulary reads from the API | 📋 | Needs C3 |
 | C6 | Verb Practice reads from the API | 📋 | Needs C3 |
@@ -81,6 +81,7 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 **Open decisions**
 
 - Who may correct content, and whether a correction is reviewed before learners see it (C8).
+- Vocative words in Parsing Practice: with in-context grading a vocative is graded as vocative, but the grids give the vocative marker no click handler. The API design recommends making it a clickable case choice in C4.
 - Confirm the license and required attribution of the glosses (the README credits the OpenGNT lexicons) before the content API is public. Does not block building it.
 
 ### N. Native iOS and Android apps
