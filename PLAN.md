@@ -46,7 +46,7 @@ Getting the project ready for ongoing development.
 | F7 | This master plan | ✅ | |
 | F8 | Clear the 38 lint warnings in existing code | ✅ | PR #5. Lint now fails on any warning |
 | F9 | Unique usernames enforced by the database | ✅ | PR #7. Unique ignoring case and surrounding spaces |
-| F10 | Bring older docs in line with the code | 📋 | `SETUP_GUIDE.md` and `docs/app-map.md` describe earlier behavior |
+| F10 | Bring older docs in line with the code | ✅ | PR #8 |
 | F11 | Choose a license for the repository | 📋 | None today, and the repository is public |
 | F12 | Verified TLS certificate for the database connection | 📋 | Staging trusts a self-signed certificate |
 
@@ -107,10 +107,12 @@ Progress that follows the learner everywhere. **Requirement:** an account holds 
 | A1 | Sign-in, registration and saved verse scores | ✅ | Live on staging. Not on production |
 | A2 | Sync all learner progress to the account: vocabulary progress, resume location and verb settings | 📋 | Stored only in the browser today. Blocks N3 and M4 |
 | A3 | Password reset | 📋 | Needs an email address on the account and a way to send mail |
-| A4 | Longer-lived sessions | 📋 | Sign-in expires after 24 hours |
+| A4 | Longer-lived sessions (refresh tokens, "remember me") | 📋 | Sign-in expires after 24 hours |
 | A5 | Learner profile | 💡 | Fields not decided |
 | A6 | Which settings belong to the account, the device, or the whole app | 💡 | [Open question](learn-koine/docs/future/directions.md#settings-as-data) |
 | A7 | Passkey sign-in | 📋 | Works on the web and in the native apps |
+| A8 | Password strength rules | 💡 | Today the only rule is at least 8 characters. From the old setup-guide checklist |
+| A9 | Email address on the account, with verification | 💡 | Needed by A3. From the old setup-guide checklist |
 
 **Open decisions**
 
