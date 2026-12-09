@@ -1,9 +1,8 @@
 name: CI
 
+# Pushes to master are checked by the Deploy workflow before it ships.
 on:
   pull_request:
-  push:
-    branches: [master]
 
 concurrency:
   group: ci-${{ github.ref }}
