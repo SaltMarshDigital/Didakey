@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using LearnGreekAPI.Models.Data;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using LearnGreekAPI.Models;
 
@@ -12,11 +13,13 @@ public class UserService : IUserService
 {
     private readonly IConfiguration _configuration;
     private readonly AppDbContext _context;
+    private readonly IPasswordHasher<User> _passwordHasher;
 
-    public UserService(IConfiguration configuration, AppDbContext context)
+    public UserService(IConfiguration configuration, AppDbContext context, IPasswordHasher<User> passwordHasher)
     {
         _configuration = configuration;
         _context = context;
+        _passwordHasher = passwordHasher;
     }
 
     public Task<User?> GetUserByUsername(string username)
@@ -24,26 +27,38 @@ public class UserService : IUserService
         var user = _context.Users.FirstOrDefault(u => u.Username.ToLower() == username.ToLower());
         return Task.FromResult(user);
     }
-    //TODO: User Id should just be a guid.
     public async Task<User> CreateUser(string username, string password)
     {
-      Console.WriteLine("Creating user: " + username);
         var user = new User
         {
             Id = Guid.NewGuid(),
             Username = username,
-            PasswordHash = HashPassword(password),
             CreatedAt = DateTime.UtcNow
         };
+        user.PasswordHash = _passwordHasher.HashPassword(user, password);
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
         return user;
     }
 
-    public Task<bool> ValidatePassword(User user, string password)
+    public async Task<bool> ValidatePassword(User user, string password)
     {
-        var hashedPassword = HashPassword(password);
-        return Task.FromResult(user.PasswordHash == hashedPassword);
+        var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
+
+        // Accounts created before salted hashing was introduced hold a bare
+        // SHA-256 digest. Accept it once and upgrade it in place.
+        if (result == PasswordVerificationResult.Failed && MatchesLegacyHash(user.PasswordHash, password))
+        {
+            result = PasswordVerificationResult.SuccessRehashNeeded;
+        }
+
+        if (result == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.PasswordHash = _passwordHasher.HashPassword(user, password);
+            await _context.SaveChangesAsync();
+        }
+
+        return result != PasswordVerificationResult.Failed;
     }
 
     public string GenerateJwtToken(User user)
@@ -75,10 +90,11 @@ public class UserService : IUserService
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
-    private static string HashPassword(string password)
+    private static bool MatchesLegacyHash(string storedHash, string password)
     {
-        using var sha256 = SHA256.Create();
-        var bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
-        return Convert.ToBase64String(bytes);
+        var legacyHash = Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(password)));
+        return CryptographicOperations.FixedTimeEquals(
+            Encoding.UTF8.GetBytes(storedHash),
+            Encoding.UTF8.GetBytes(legacyHash));
     }
 }

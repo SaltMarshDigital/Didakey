@@ -96,7 +96,7 @@ Frontend runs on: `http://localhost:5173`
 - [ ] Implement refresh tokens
 - [ ] Add password strength requirements
 - [ ] Add email verification
-- [ ] Use BCrypt for password hashing
+- [x] Use a salted password hash (ASP.NET Core PasswordHasher)
 - [ ] Add "Remember me" functionality
 - [ ] Add password reset flow
 - [ ] Add user profile management
