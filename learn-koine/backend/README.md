@@ -96,6 +96,13 @@ All `/api/VerseScores` endpoints need an `Authorization: Bearer <token>` header 
 
 Returns `200 {"status":"ok"}` when the API can reach the database, `503` otherwise.
 
+### Content API: `/api/v1`
+
+Public, read-only Greek content (plan item C3; contracts and rules in [`docs/design/content-api.md`](../docs/design/content-api.md)). No sign-in, `GET` only, open to any origin (CORS `*`, no credentials), compressed with Brotli or gzip when asked, and limited per client address (600 a minute, bursts of 120). Responses carry `contentVersion`, a weak `ETag` (send it back in `If-None-Match` for a `304`) and `Cache-Control`; `?v=<current version>` makes a response cacheable for a year. Errors are `application/problem+json` with a stable `type` such as `content-unavailable` (`503`, before the content is seeded), `rate-limited` (`429`, with `Retry-After`) or `not-found`.
+
+- `GET /api/v1/content/version` - content versions per area (`text`, `vocabulary`, `grammar`) and source attribution
+- `GET /api/v1/books` - the 27 books with `chapterLastVerses` and `missingVerses`
+
 ## Configuration
 
 Keep database credentials and JWT signing keys out of tracked files. For local development, initialize .NET user-secrets once from `backend/LearnGreekAPI`:
@@ -115,6 +122,8 @@ ASP.NET Core loads these values automatically in Development. In a production en
 | `ASPNETCORE_URLS` | yes | Address to listen on, e.g. `http://127.0.0.1:5092` |
 | `Cors__AllowedOrigins` | no | Comma-separated origins allowed to call the API from a browser. Not needed when the site and API share an origin. |
 | `RateLimiting__AuthPermitsPerMinute` | no | Login and register attempts allowed per client address per minute (default 10) |
+| `RateLimiting__ContentPermitsPerMinute`, `RateLimiting__ContentBurst` | no | Content API requests per client address: sustained per minute (default 600) and burst (default 120) |
+| `Content__SnapshotRefreshSeconds` | no | How often the content API re-checks the content version in the database (default 30) |
 
 The repository ignores `appsettings.json` for local overrides. Do not commit real credentials in it. The API exits at startup when the database connection string or a sufficiently long JWT key is missing.
 

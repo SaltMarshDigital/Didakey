@@ -88,8 +88,7 @@ C4 can start when C3.1 to C3.3 are merged, C5 after C3.4, C6 after C3.5, C9 afte
 Builds everything the other slices copy, with the two simplest endpoints.
 
 - `ContentSnapshotStore` (section 9.2), `[ContentCache]` filter (9.3), `ContentControllerBase` (7.2), `ContentProblems` and the `/api/v1` fallback (10.5), the `content` rate-limit policy (10.2), the `PublicContent` CORS policy (10.3), response compression for `/api/v1` (10.1), the JSON encoder setting (10.7), `VerseReference` and book aliases (5.7, unit-tested here because the alias table lives in the snapshot), `public partial class Program` for tests.
-- New test project `LearnGreekAPI.IntegrationTests` with the PostgreSQL fixture (11.2). Until the C2 seed command is merged, the fixture may insert the few rows C3.1 needs (`ContentReleases`, `ContentAreas`, three books, a handful of verses with a gap); C3.2 switches it to the real seed.
-- CI change described in 11.4 (made in this slice's pull request, not in this design).
+- Endpoint tests in `LearnGreekAPI.IntegrationTests` (11.2). *As built:* the project, its PostgreSQL fixture on the real C2 seed and the CI change of 11.4 already came with C2, so C3.1 only adds `ContentApiFactory`/`ContentApiFixture` and the tests.
 
 Acceptance:
 
@@ -103,6 +102,33 @@ Acceptance:
 - [ ] Responses are Brotli- or gzip-compressed when asked; Greek text appears unescaped in JSON.
 - [ ] A test enumerates all endpoints under `api/v1` and asserts each has the `content` rate-limit policy, the `PublicContent` CORS policy and `AllowAnonymous`.
 - [ ] Unit tests for `VerseReference` (every case in 5.7) and alias uniqueness across the 27 books.
+
+#### C3.1 as built: patterns to copy and divergences
+
+**Adding an endpoint (C3.2 onwards).**
+
+1. Controller in `Controllers/Content/`, `sealed`, deriving from `ContentControllerBase`, `[Route("api/v1/…")]`. Copy `BooksController.cs` (snapshot only) or the `VersesController` sketch in 7.2 (with a query service).
+2. On each action: `[HttpGet(...)]`, `[ContentCache(ContentAreaIds.X, …)]` (areas in `ETag` order; `Cacheable = false` for random endpoints), and `[ProducesResponseType]` for 200, 304, the 4xx it returns, 429 and 503.
+3. Errors: add a slug to `ContentProblemTypes` and a factory to `ContentProblems` (both in `Content/Api/ContentProblems.cs`), return `Problem(ContentProblems.X(...))`. Never `NotFound()`/`BadRequest()`: they are not `problem+json` with our slugs.
+4. Body: a `XResponse(int ContentVersion, …)` record in `Content/Dtos/`, built with `ContentVersion` and `Snapshot` from the base class. Query services go in `Content/Queries/` and are registered in `AddContentApi`.
+5. If the change alters an existing response's fields, bump `ContentApiShape.ShapeRevision`.
+6. Tests: an endpoint class in `LearnGreekAPI.IntegrationTests` with `[Collection(ContentApiCollection.Name)]` taking `ContentApiFixture` (copy `ContentApiFoundationTests`): `fixture.Factory.CreateClient()`, `HttpAssert.JsonAsync`/`ProblemAsync`, and `Commands.Reset()` then `Commands.Count` for the number of SQL commands (warm the snapshot with one request first). `EveryV1EndpointHasTheContentPolicies` checks the new action's policies and `[ContentCache]` automatically. Pure helpers get unit tests in `LearnGreekAPI.Tests/Content/Api/` (`TestContent.Snapshot` is a database-free snapshot of the 27 real books).
+
+**Divergences from the rest of this document** (the sections below are updated to match):
+
+| # | Design said | As built | Why |
+| --- | --- | --- | --- |
+| 1 | `AddContentApi(builder.Configuration)` | `AddContentApi()`; settings are read from `IConfiguration` in DI when first needed | Settings given by a test host (`WebApplicationFactory`) then always apply. |
+| 2 | `AddProblemDetails()`, `ContentProblems.ToResult(problem, HttpContext)` returning `ObjectResult` | No `AddProblemDetails()`. `ContentProblems.WriteAsync` writes every content error; actions return `ContentProblemResult` (`IActionResult`). | `[Produces("application/json")]` on the base class would rewrite an `ObjectResult`'s content type to `application/json`; one writer also serves the filter, the fallback, the rate limiter and the exception handler. Leaving `AddProblemDetails()` out keeps the auth and score endpoints' error behaviour exactly as before. |
+| 3 | `ContentSnapshot` record with `CheckedAt` | `ContentSnapshot` class (`Create(areas, BookRow[], VerseIndexEntry[])`, no database); the store keeps the re-check time | The snapshot stays immutable when only the check time moves. |
+| 4 | The fallback answers 404 `not-found` | 404 `not-found` for GET; any other method gets 405 `method-not-allowed` with `Allow: GET` (new slug) | The fallback also catches `POST /api/v1/books` and `HEAD /api/v1/books` (MVC does not map HEAD to GET), which would otherwise say 404 for a path that exists. |
+| 5 | `Vary: Accept-Encoding` on 304 | Also on every 2xx content response | The compression middleware adds it only when it compresses. |
+| 6 | `v` present and not an integer → 400 | Also 400 when `v` is repeated or does not fit an `int` | |
+| 7 | Unit-test `[ContentCache]` with a fake store | Its rules (`ContentCacheRules`: `ETag`, `If-None-Match`, `v`, `Cache-Control`) are unit-tested; the filter itself is tested end to end on the seeded database | No interface needed for the store; the end-to-end tests cover the 304, 503 and 400 paths. |
+| 8 | `ContentQueryParameters.cs` in C3.1's layout | Not created: C3.1's only parameter is `v` (`ContentCacheRules.TryParseV`). C3.2 creates it for `include`. | |
+| 9 | Book alias test: "108 keys map to exactly 27 books" | 108 aliases, no key naming two books; distinct keys are fewer (Acts is both OSIS code and name) | |
+| 10 | — | `ContentSeedBuilder.OsisCodes` is public, so the alias test uses the seed's OSIS codes without a database | |
+| 11 | Filter order unspecified | `[ContentCache]` runs before `[ApiController]`'s model-state filter, so 503 and 304 come before a 400 | |
 
 ### C3.2 Verses
 
@@ -727,23 +753,26 @@ LearnGreekAPI/
     FormsController.cs                 api/v1/forms
   Content/                             (exists from C2: GreekText, ContentModel, ContentVocabulary)
     Api/
-      ContentApiServiceCollectionExtensions.cs   AddContentApi(), UseContentApi(), MapContentApiFallback()
-      ContentSnapshot.cs, ContentSnapshotStore.cs
-      ContentCacheAttribute.cs                    the caching filter
-      ContentProblems.cs                          slugs and factories
-      ContentQueryParameters.cs                   parsing of enums, repeatables, exclude lists
+      ContentApiServiceCollectionExtensions.cs   AddContentApi(), UseContentApi(), MapContentApiFallback(), ContentApiPaths
+      ContentApiShape.cs                          ShapeRevision, ContentAreaIds
+      ContentAttribution.cs                       sources and licences for content/version
+      ContentSnapshot.cs, ContentSnapshotStore.cs  snapshot, BookCatalog, BookInfo, VerseIndex; the singleton store
+      ContentCacheAttribute.cs                    the caching filter, ContentCacheRules, HttpContext helpers
+      ContentProblems.cs                          slugs (ContentProblemTypes), factories, writer, ContentProblemResult
+      ContentRateLimiting.cs                      content policy partition, OnRejected, ContentRateLimitSettings
+      ContentQueryParameters.cs                   (from C3.2) parsing of enums, repeatables, exclude lists
       VerseReference.cs, BookAliases.cs
     Queries/                           one class per area, scoped, takes AppDbContext
       VerseQueries.cs, WordListQueries.cs, VocabularyQueries.cs, FormQueries.cs, ParadigmQueries.cs
     Dtos/                              records, one file per area
-      VerseDtos.cs, ParsingDto.cs, GrammarDtos.cs, VocabularyDtos.cs, FormDtos.cs, VersionDtos.cs
+      VersionDtos.cs, BookDtos.cs (C3.1), VerseDtos.cs, ParsingDto.cs, GrammarDtos.cs, VocabularyDtos.cs, FormDtos.cs
     Legacy/
       LegacyParse.cs                   5.1–5.5; deleted with legacyParse in C7
 ```
 
 Naming: controller `XController`, query service `XQueries` with `GetXAsync`/`ListXAsync`, response DTO `XResponse` (the envelope with `ContentVersion`), payload DTO `XDto`. Area names are constants in `ContentAreaIds` (`Text`, `Vocabulary`, `Grammar`, `All`) matching `ContentVocabulary.AreaIds`.
 
-**Routing.** Each content controller has `[Route("api/v1/…")]`. The existing `[Route("api/[controller]")]` controllers are untouched; there is no overlap because no controller is named `V1`. `Program.cs` gains three lines: `builder.Services.AddContentApi(builder.Configuration);`, `app.UseContentApi();` (right after `UseForwardedHeaders`), and `app.MapContentApiFallback();` after `MapControllers`. Policy names go next to the existing `RateLimitPolicies.Auth` (`RateLimitPolicies.Content`) and a new `CorsPolicies.PublicContent`.
+**Routing.** Each content controller has `[Route("api/v1/…")]`. The existing `[Route("api/[controller]")]` controllers are untouched; there is no overlap because no controller is named `V1`. `Program.cs` gains three lines: `builder.Services.AddContentApi();`, `app.UseContentApi();` (right after `UseForwardedHeaders`), and `app.MapContentApiFallback();` after `MapControllers`. Policy names go next to the existing `RateLimitPolicies.Auth` (`RateLimitPolicies.Content`) and a new `CorsPolicies.PublicContent` (with `CorsPolicies.AllowFrontend`), all at the end of `Program.cs`, which also declares `public partial class Program;`.
 
 ### 7.2 One endpoint end to end
 
@@ -761,7 +790,7 @@ public abstract class ContentControllerBase : ControllerBase
     protected ContentSnapshot Snapshot => HttpContext.GetContentSnapshot();
     protected int ContentVersion => HttpContext.GetContentVersion();
 
-    protected ObjectResult Problem(ContentProblem problem) => ContentProblems.ToResult(problem, HttpContext);
+    protected IActionResult Problem(ContentProblem problem) => ContentProblems.ToResult(problem);
 }
 ```
 
@@ -893,23 +922,28 @@ Database connections: the default Npgsql pool is enough. No compiled queries or 
 ### 9.2 `ContentSnapshotStore`
 
 ```csharp
-public sealed record ContentSnapshot(
-    IReadOnlyDictionary<string, int> AreaVersions,   // text, vocabulary, grammar, all
-    BookCatalog Books,                               // 27 books, aliases, chapter last verses, missing verses
-    VerseIndex Verses,                               // 7,914 (Ref, BookId, Chapter, VerseNumber, TokenCount), sorted by Ref
-    DateTimeOffset CheckedAt);
+public sealed class ContentSnapshot
+{
+    IReadOnlyDictionary<string, int> AreaVersions;  // text, vocabulary, grammar, all
+    BookCatalog Books;                              // 27 books, aliases, chapter last verses, missing verses
+    VerseIndex Verses;                              // 7,914 (Ref, BookId, Chapter, VerseNumber, TokenCount), sorted by Ref
+    static ContentSnapshot Create(areaVersions, IEnumerable<BookRow>, IEnumerable<VerseIndexEntry>);  // no database
+    int VersionOf(IEnumerable<string> areas);       // highest of the areas' versions
+}
 ```
 
+The time of the last re-check is kept by the store, not the snapshot.
+
 - **Singleton**, registered by `AddContentApi`. `GetAsync(ct)` returns the current snapshot if it was checked less than `Content:SnapshotRefreshSeconds` ago (default 30); otherwise it re-checks.
-- **Re-check** (behind a `SemaphoreSlim`, so one request does it and the others wait for the result): `SELECT "Id","Version" FROM "ContentAreas"` (4 rows). If the `all` version is unchanged, only `CheckedAt` moves. If it changed (or on first load): reload books (27 rows) and the verse index (`SELECT "Ref","BookId","Chapter","VerseNumber","TokenCount" FROM "Verses" ORDER BY "Ref"`, about 10 ms), build a new immutable snapshot and swap it in with one reference assignment. Requests in flight keep the snapshot they started with.
+- **Re-check** (behind a `SemaphoreSlim`, so one request does it and the others wait for the result): `SELECT "Id","Version" FROM "ContentAreas"` (4 rows). If the area versions are unchanged, only the re-check time moves. If it changed (or on first load): reload books (27 rows) and the verse index (`SELECT "Ref","BookId","Chapter","VerseNumber","TokenCount" FROM "Verses" ORDER BY "Ref"`, about 10 ms), build a new immutable snapshot and swap it in with one reference assignment. Requests in flight keep the snapshot they started with.
 - **Empty database** (no `ContentAreas` rows): `GetAsync` returns `null`; the filter answers 503 `content-unavailable`.
 - **Database down during a re-check**: keep serving the previous snapshot, log a warning, retry on the next request after 5 seconds. With no previous snapshot: 503.
-- **`Invalidate()`**: sets `CheckedAt` to the past so the next request re-checks. C8's edit service calls it after committing; the 30-second re-check covers the seed command, other processes and a future second instance.
+- **`Invalidate()`**: sets the next re-check time to the past so the next request re-checks. C8's edit service calls it after committing; the 30-second re-check covers the seed command, other processes and a future second instance.
 - Startup does not block on it; the first content request loads it.
 
 ### 9.3 `[ContentCache(params string[] areas)]`
 
-An `IAsyncActionFilter` (attribute implementing `IFilterFactory`, so it resolves the store from DI). Properties: `Areas`, `Cacheable` (default `true`; `false` for random endpoints), `MaxAgeSeconds` (default 300; 60 for `content/version`).
+An `IAsyncActionFilter` (attribute implementing `IFilterFactory`, so it resolves the store from DI), ordered before `[ApiController]`'s model-state filter. Its pure rules are `ContentCacheRules`. Properties: `Areas`, `Cacheable` (default `true`; `false` for random endpoints), `MaxAgeSeconds` (default 300; 60 for `content/version`).
 
 Before the action:
 
@@ -918,12 +952,12 @@ Before the action:
 3. If not `Cacheable`: set `Cache-Control: no-store`, run the action, stop.
 4. `etag = W/"r{ShapeRevision}-{area}{version}-…"` (areas in the order declared), e.g. `W/"r1-text40-grammar12"`. `ShapeRevision` is a constant in `ContentApiShape.cs`, bumped by any pull request that changes a response shape.
 5. If `If-None-Match` contains `etag` (weak comparison, list or `*`): return `304` with `ETag`, `Cache-Control` and `Vary: Accept-Encoding`, no body. The action, and therefore the database, is not touched.
-6. If `v` is present and not an integer: 400 `invalid-parameter`.
+6. If `v` is present and not an integer (digits only, fits an `int`, not repeated): 400 `invalid-parameter`.
 
 After the action, for 2xx results:
 
-- `ETag: etag`.
-- `Cache-Control: public, max-age=31536000, immutable` when `v` equals `version`; otherwise `public, max-age={MaxAgeSeconds}, stale-while-revalidate=86400`.
+- `ETag: etag`, `Vary: Accept-Encoding`.
+- `Cache-Control: public, max-age=31536000, immutable` when `v` equals `version` (a 304 gets the same value); otherwise `public, max-age={MaxAgeSeconds}, stale-while-revalidate=86400`.
 
 For 4xx and 5xx results: `Cache-Control: no-store`, no `ETag`.
 
@@ -952,7 +986,7 @@ Nothing has to change in nginx for C3 to work; nginx is not edited by this work.
 
 A second policy beside the existing `auth` one, registered by `AddContentApi` through `services.Configure<RateLimiterOptions>`:
 
-- **Policy `content`**: per-partition token bucket, `TokenLimit` 120 (burst), `TokensPerPeriod` 10 every second (600 a minute sustained), `QueueLimit` 0. Numbers from configuration: `RateLimiting:ContentPermitsPerMinute` (600) and `RateLimiting:ContentBurst` (120). One Parsing Practice verse is one or two requests, a Verb Practice batch is one, so a student never comes near it; it stops a scraper or a runaway agent loop.
+- **Policy `content`**: per-partition token bucket, `TokenLimit` 120 (burst), `TokensPerPeriod` 10 every second (600 a minute sustained), `QueueLimit` 0. Numbers from configuration: `RateLimiting:ContentPermitsPerMinute` (600) and `RateLimiting:ContentBurst` (120). The bucket adds whole tokens: `max(1, perMinute / 60)` per period, the period chosen to give the per-minute rate (5 a minute is 1 token every 12 seconds). One Parsing Practice verse is one or two requests, a Verb Practice batch is one, so a student never comes near it; it stops a scraper or a runaway agent loop.
 - **Partition key**: `HttpContext.Connection.RemoteIpAddress` after `UseForwardedHeaders` (nginx on loopback is trusted by default, so this is the real client). IPv4: the address. IPv6: the /64 prefix (one household or phone gets a /64). No address: `"unknown"` (tests only).
 - **429**: `OnRejected` writes, only for paths under `/api/v1`, `application/problem+json` with `type: "rate-limited"`, `status: 429`, `title: "Too many requests"`, `detail` naming the limit, header `Retry-After` from the lease's `RetryAfter` metadata (seconds, rounded up), `Cache-Control: no-store`. Other paths keep today's empty 429.
 - The MCP server will call from one address on behalf of many students; M3 adds an exemption (a server key or its address) then. Not in C3.
@@ -970,7 +1004,7 @@ The website slices take no Greek input (references, ids and enumerations only). 
 
 ### 10.5 Errors
 
-`builder.Services.AddProblemDetails()`, plus, for `/api/v1` only, `UseExceptionHandler()` (500 → `internal-error`, no stack trace outside Development) and the fallback route for unknown paths. `[ApiController]`'s automatic 400 is replaced, for content controllers, by an `InvalidModelStateResponseFactory` that emits `invalid-parameter`.
+For `/api/v1` only: `UseExceptionHandler` (500 → `internal-error`, never a stack trace) and the fallback route (404 `not-found` for GET to an unknown path, 405 `method-not-allowed` with `Allow: GET` for any other method). Every content error is written by `ContentProblems.WriteAsync` (as built, no `AddProblemDetails()`; see C3.1 divergence 2), with `Cache-Control: no-store`. `[ApiController]`'s automatic 400 is replaced, for content controllers, by an `InvalidModelStateResponseFactory` that emits `invalid-parameter`.
 
 Body (`application/problem+json`):
 
@@ -1004,6 +1038,7 @@ Stable slugs:
 | `word-list-not-found` | 404 | Unknown word list id |
 | `paradigm-not-found` | 404 | Unknown paradigm id |
 | `not-found` | 404 | No endpoint at this path under `/api/v1` |
+| `method-not-allowed` | 405 | Any method other than GET under `/api/v1` (`Allow: GET`) |
 | `rate-limited` | 429 | 10.2 |
 | `content-unavailable` | 503 | Content not seeded, or database unreachable with no snapshot |
 | `internal-error` | 500 | Unhandled exception |
@@ -1029,7 +1064,7 @@ System.Text.Json's default encoder escapes every non-ASCII character (`"Βίβλ
 | `VerseReference` and book aliases | Table of inputs → result or slug, every row of 5.7; alias uniqueness |
 | `LegacyParse` | Table of hand-built `Parsing` objects → exact expected strings, at least one per row of 5.2; article string key order and spacing from `jsonb`-ordered input |
 | Compatibility predicates | The C# port of every check in 5.4 (`CompatibilityChecks.cs`, shared with the contract test), run over the hand-built parsings |
-| `[ContentCache]` | `DefaultHttpContext` + a fake store: 304 path does not invoke the action; header values; `v` rules; `no-store` path |
+| `[ContentCache]` | As built: `ContentCacheRules` (`ETag`, `If-None-Match`, `v`, `Cache-Control`) as unit tests; the filter end to end in the integration tests (304 with no SQL command, 503, 400) |
 | Query parameter parsing | Enumerations, repeatable and comma lists, `exclude` limits, `type`/`voice` expansion |
 | Facet computation | Pure function from `(parsing columns, count)` rows to facets; checked against brute-force filtering |
 | Random selection | `VerseIndex` filtering and exhaustion rules with a seeded `Random` |
@@ -1037,7 +1072,7 @@ System.Text.Json's default encoder escapes every non-ASCII character (`"Βίβλ
 
 ### 11.2 Endpoint tests against PostgreSQL: `LearnGreekAPI.IntegrationTests`
 
-A new test project in `learn-koine.sln`, referencing the API project and `Microsoft.AspNetCore.Mvc.Testing` (`WebApplicationFactory<Program>`; C3.1 adds `public partial class Program;`).
+A test project in `learn-koine.sln` (created by C2), referencing the API project and `Microsoft.AspNetCore.Mvc.Testing` (`WebApplicationFactory<Program>`; C3.1 adds `public partial class Program;`). As built: `ContentApiFactory` (the API in the Production environment on a given database, settings overridable per factory, SQL commands counted) and `ContentApiFixture` (the seeded database plus one shared factory, collection `ContentApiCollection`).
 
 - **Connection**: environment variable `DIDAKEY_TEST_POSTGRES` (a server connection string with rights to create databases); default `Host=localhost;Port=5432;Username=postgres;Password=postgres`. If it cannot connect, the fixture fails with a message giving the one-line Docker command (`docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16`). No silent skipping: skipped tests rot.
 - **Seed: the full real seed, once.** A collection fixture computes a hash of the migrations' ids, `SR-usfm/` and the C2 seed input files, and uses the database `didakey_test_<first 12 hex of hash>`. If it exists and carries that hash (`COMMENT ON DATABASE`), it is reused; otherwise it is created, migrated, and seeded by calling the C2 seed as a library (`ContentSeeder.SeedAsync(connectionString, sourceRoot)`; C2 is asked to expose this beside the `--seed-content` command). A PostgreSQL advisory lock around creation lets two local runs share it safely. Content endpoints are read-only, so all tests share one seeded database and run in parallel.
@@ -1057,7 +1092,7 @@ In C3.2, in the integration project:
 
 In C4, the frontend adds the mirror test: a Vitest file runs the real grid predicates (extracted into a small pure module as part of C4) over a recorded API response for a few verses.
 
-### 11.4 What CI needs (for C3.1's pull request to add; not edited here)
+### 11.4 What CI needs (done by C2: both workflows already start `postgres:16` and set `DIDAKEY_TEST_POSTGRES`)
 
 `.github/workflows/ci.yml`, job `backend`:
 
