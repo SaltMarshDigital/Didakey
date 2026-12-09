@@ -1,0 +1,132 @@
+# DidaKey master plan
+
+The single place that tracks where DidaKey is going and what is and isn't done.
+
+**Last updated:** 2026-12-09
+
+## How this plan works
+
+1. **Everything goes through the plan.** Every new idea or feature gets an entry here before work starts on it. If it isn't in the plan, add it first.
+2. **Reference the plan ID** (for example `C2`) in the pull request that does the work, and update the item's status in that same pull request.
+3. **Keep entries short.** An entry says what the item is, its status, and what it depends on. Longer reasoning lives in [`learn-koine/docs/future/`](learn-koine/docs/future/README.md): agreed direction in `directions.md`, unagreed proposals in `ideas.md`.
+4. **Don't fill open decisions by assumption.** List them under the workstream and settle them before the work that depends on them.
+
+### Status key
+
+| Mark | Meaning |
+| --- | --- |
+| ✅ | Done |
+| 🚧 | In progress |
+| 📋 | Planned: agreed, not started |
+| 💡 | Idea: not agreed yet |
+| ⏸️ | On hold |
+
+## Where we are
+
+- **Staging:** <https://didakey.droplet.smdhub.ws>, full stack with sign-in on. Every merge to `master` deploys there ([how](learn-koine/docs/deploy.md)).
+- **Production:** <https://www.didakey.net> on Netlify, frontend only, guest mode.
+- **Now:** project foundation is finished. No feature workstream has started.
+- **Next up:** [C. Greek content in the database](#c-greek-content-in-the-database), which the native apps depend on.
+
+## Workstreams
+
+### F. Foundation
+
+Getting the project ready for ongoing development.
+
+| ID | Item | Status | Notes |
+| --- | --- | --- | --- |
+| F1 | Move the repository to Salt Marsh Digital and clean it up | ✅ | PR #1 |
+| F2 | Lint, frontend tests, backend tests | ✅ | PR #1. ESLint, Vitest, xUnit |
+| F3 | CI on pull requests | ✅ | PR #1 |
+| F4 | Make the app deployable (config from environment, salted password hashing, health check, migrations) | ✅ | PR #2 |
+| F5 | Automatic deploy to the staging site | ✅ | PR #3 |
+| F6 | Branch protection on `master` | ✅ | Pull request and passing CI required |
+| F7 | This master plan | ✅ | |
+| F8 | Clear the 38 lint warnings in existing code | 📋 | Mostly unused variables |
+| F9 | Unique usernames enforced by the database | 📋 | Two simultaneous sign-ups with one name can both succeed today |
+| F10 | Bring older docs in line with the code | 📋 | `SETUP_GUIDE.md` and `docs/app-map.md` describe earlier behavior |
+| F11 | Choose a license for the repository | 📋 | None today, and the repository is public |
+| F12 | Verified TLS certificate for the database connection | 📋 | Staging trusts a self-signed certificate |
+
+### C. Greek content in the database
+
+Move the Greek text, lexicon and vocabulary out of the frontend bundle and into PostgreSQL, served by the API. Today about 6 MB of content ships inside the JavaScript bundle (`learn-koine/src/greek_text/`), and fixing a definition or a spelling needs a code release. Background: [Product direction](learn-koine/docs/future/directions.md#move-learning-content-to-data-storage).
+
+| ID | Item | Status | Notes |
+| --- | --- | --- | --- |
+| C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists) | 📋 | Settle the open decisions below first |
+| C2 | Import pipeline from the source files (`SR-usfm/`, lexicon) into the database, repeatable | 📋 | Needs C1 |
+| C3 | Read API for verses, word parsing, lexicon and vocabulary | 📋 | Needs C1 |
+| C4 | Parsing Practice reads from the API | 📋 | Needs C3 |
+| C5 | Vocabulary reads from the API | 📋 | Needs C3 |
+| C6 | Verb Practice reads from the API | 📋 | Needs C3 |
+| C7 | Remove the bundled data files and confirm the smaller bundle | 📋 | Needs C4 to C6 |
+| C8 | A way to correct content without a code release | 💡 | Editing workflow and review not decided |
+
+**Open decisions**
+
+- Does guest mode keep working without the API? Production is frontend-only today, so moving content behind the API changes what production needs to run.
+- Caching and offline behavior: how much content the client keeps, and what happens when the API is unreachable. The native apps (N) care about this too.
+- Is the database the source of truth, or is it rebuilt from the source files on each import? This decides how corrections (C8) work.
+- Does grammar reference data (articles, pronouns, prepositions, paradigms) move as well, or stay in code for now?
+
+### N. Native iOS and Android apps
+
+DidaKey as installable apps on the App Store and Google Play.
+
+| ID | Item | Status | Notes |
+| --- | --- | --- | --- |
+| N1 | Choose the approach | 📋 | See open decisions |
+| N2 | App shell with the three study areas | 📋 | Needs N1, and C3 for content |
+| N3 | Sign-in and synced progress in the apps | 📋 | Needs A2 |
+| N4 | Store accounts, listings, icons and screenshots | 📋 | |
+| N5 | Build and release pipeline (TestFlight, Play internal testing) | 📋 | Needs N2 |
+| N6 | Public store release | 📋 | Needs N3 to N5 |
+
+**Open decisions**
+
+- Approach: wrap the existing React app (Capacitor), rebuild the screens in React Native, or write fully native apps. This trades speed and code sharing against native feel.
+- Offline study: required at launch or not. Depends on the caching decision in C.
+- Guest mode in the apps, or sign-in required.
+- Whether the apps carry ads.
+
+### A. Accounts and learner progress
+
+Progress that follows the learner across devices. Background: [Product direction](learn-koine/docs/future/directions.md#account-based-learning-progress).
+
+| ID | Item | Status | Notes |
+| --- | --- | --- | --- |
+| A1 | Sign-in, registration and saved verse scores | ✅ | Live on staging. Not on production |
+| A2 | Sync vocabulary progress, resume location and verb settings to the account | 📋 | Stored only in the browser today |
+| A3 | Password reset | 📋 | Needs an email address on the account and a way to send mail |
+| A4 | Longer-lived sessions | 📋 | Sign-in expires after 24 hours |
+| A5 | Learner profile | 💡 | Fields not decided |
+| A6 | Which settings belong to the account, the device, or the whole app | 💡 | [Open question](learn-koine/docs/future/directions.md#settings-as-data) |
+
+### R. Production release
+
+Taking what is on staging to real users.
+
+| ID | Item | Status | Notes |
+| --- | --- | --- | --- |
+| R1 | Decide where production runs once it needs the API | 📋 | Netlify serves only the frontend today |
+| R2 | Production database with backups | 📋 | Needs R1 |
+| R3 | Point `didakey.net` at the full stack and turn accounts on | 📋 | Needs R1, R2 and A3 |
+| R4 | Keep ads working on production | 📋 | Netlify must set `VITE_ADSENSE_CLIENT` |
+
+### I. Ideas
+
+Not agreed. Details in [Ideas and open questions](learn-koine/docs/future/ideas.md).
+
+| ID | Item | Status | Notes |
+| --- | --- | --- | --- |
+| I1 | Official alphabet learning | 💡 | A hidden Phaser game exists at `/alphabet` |
+| I2 | Tools for learners' own AI agents | 💡 | Exploratory |
+
+## Adding to the plan
+
+- **A new idea:** add a row under [Ideas](#i-ideas) with the next free `I` number, and a short write-up in `learn-koine/docs/future/ideas.md` if it needs more than a line.
+- **An idea that gets agreed:** move it into a workstream (or start a new one with its own letter), give it that workstream's next number, and mark it 📋.
+- **Starting work:** mark the item 🚧. **Finishing:** mark it ✅ and note the pull request.
+- **IDs are permanent.** Don't renumber or reuse them; a dropped item stays in the table marked as dropped, with the reason.

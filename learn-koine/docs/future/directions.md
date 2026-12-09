@@ -2,7 +2,7 @@
 
 ## Account-based learning progress
 
-**Status:** Longer-term goal; not currently available in production.
+**Status:** Agreed goal; partly built. Tracked as workstream A in the [master plan](../../../PLAN.md).
 
 DidaKey should eventually support a learner account with sign-in and registration, a learner profile, and progress that stays associated with that learner's account. This would let learners return to their study activity across sessions without relying only on progress stored in one browser.
 
@@ -10,11 +10,11 @@ This direction supports the app's purpose by making ongoing vocabulary and parsi
 
 ## Current state
 
-The current experience defaults to guest mode. Some progress and preferences are stored in browser local storage. Authentication and backend code exists, but the user service currently stores users in memory and the account/progress experience is not a production-ready service. See the [App map](../app-map.md) for the current code paths.
+Production (didakey.net) runs in guest mode, with progress and preferences stored in browser local storage. The staging site runs the full stack: sign-in, registration and verse high scores are stored in PostgreSQL. Vocabulary progress, resume location and verb settings are still stored only in the browser. Status of each piece is tracked in the [master plan](../../../PLAN.md). See the [App map](../app-map.md) for the code paths.
 
 ## Move learning content to data storage
 
-**Status:** Longer-term direction; schema and migration approach are not yet defined.
+**Status:** Agreed direction and the next workstream; schema and migration approach are not yet defined. Tracked as workstream C in the [master plan](../../../PLAN.md).
 
 The app should become more data driven so updates to learning content do not require a code release.
 

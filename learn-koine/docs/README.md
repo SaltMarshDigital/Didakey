@@ -17,6 +17,7 @@ This documentation helps people and AI agents understand the app, find the code 
 
 ## Future plans
 
+- [Master plan](../../PLAN.md) — the tracker for every workstream: what is done, in progress and planned. New ideas and features are added there first.
 - [Future planning guide](future/README.md) — how agreed direction, proposals, and open questions are recorded.
 - [Product direction](future/directions.md) — longer-term goals for learner accounts and progress, data-driven content, and an open question about settings.
 - [Ideas and open questions](future/ideas.md) — proposals for official alphabet learning and personal-agent access, not yet committed to.
