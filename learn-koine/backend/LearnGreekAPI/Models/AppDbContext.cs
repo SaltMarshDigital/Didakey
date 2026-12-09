@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using LearnGreekAPI.Content;
 using LearnGreekAPI.Models.Data;
+using LearnGreekAPI.Models.Data.Content;
 
 namespace LearnGreekAPI.Models
 {
@@ -14,6 +16,24 @@ namespace LearnGreekAPI.Models
 
         required public DbSet<User> Users { get; set; }
         required public DbSet<VerseScore> VerseScores { get; set; }
+
+        // Content tables (plan item C2; configured in ContentModel).
+        public DbSet<Book> Books => Set<Book>();
+        public DbSet<Verse> Verses => Set<Verse>();
+        public DbSet<Lemma> Lemmas => Set<Lemma>();
+        public DbSet<Parsing> Parsings => Set<Parsing>();
+        public DbSet<WordForm> WordForms => Set<WordForm>();
+        public DbSet<Token> Tokens => Set<Token>();
+        public DbSet<VocabularyEntry> VocabularyEntries => Set<VocabularyEntry>();
+        public DbSet<VocabularyDeck> VocabularyDecks => Set<VocabularyDeck>();
+        public DbSet<VocabularyDeckEntry> VocabularyDeckEntries => Set<VocabularyDeckEntry>();
+        public DbSet<WordList> WordLists => Set<WordList>();
+        public DbSet<WordListItem> WordListItems => Set<WordListItem>();
+        public DbSet<Paradigm> Paradigms => Set<Paradigm>();
+        public DbSet<ParadigmCell> ParadigmCells => Set<ParadigmCell>();
+        public DbSet<ContentRelease> ContentReleases => Set<ContentRelease>();
+        public DbSet<ContentArea> ContentAreas => Set<ContentArea>();
+        public DbSet<ContentEdit> ContentEdits => Set<ContentEdit>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -33,6 +53,8 @@ namespace LearnGreekAPI.Models
             modelBuilder.Entity<VerseScore>()
                 .HasIndex(vs => new { vs.UserId, vs.VerseReference })
                 .IsUnique();
+
+            ContentModel.Configure(modelBuilder);
         }
     }
 }

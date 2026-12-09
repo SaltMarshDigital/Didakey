@@ -20,7 +20,816 @@ namespace LearnGreekAPI.Migrations
                 .HasAnnotation("ProductVersion", "10.0.13")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "pg_trgm");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Book", b =>
+                {
+                    b.Property<short>("Id")
+                        .HasColumnType("smallint");
+
+                    b.Property<short>("ChapterCount")
+                        .HasColumnType("smallint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("GreekShortTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("GreekTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("OsisCode")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<short>("SortOrder")
+                        .HasColumnType("smallint");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UsfmCode")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OsisCode")
+                        .IsUnique();
+
+                    b.HasIndex("UsfmCode")
+                        .IsUnique();
+
+                    b.ToTable("Books");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.ContentArea", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContentAreas", t =>
+                        {
+                            t.HasCheckConstraint("CK_ContentAreas_Id", "\"Id\" IN ('text', 'vocabulary', 'grammar', 'all')");
+                        });
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.ContentEdit", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ColumnName")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ContentVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("EditedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("EditedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("NewValue")
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("OldValue")
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("Operation")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<long?>("RevertsEditId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("RowId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TableName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentVersion");
+
+                    b.HasIndex("EditedByUserId");
+
+                    b.HasIndex("RevertsEditId");
+
+                    b.HasIndex("TableName", "RowId", "EditedAt");
+
+                    b.ToTable("ContentEdits", t =>
+                        {
+                            t.HasCheckConstraint("CK_ContentEdits_Operation", "\"Operation\" IN ('update', 'insert', 'delete')");
+                        });
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.ContentRelease", b =>
+                {
+                    b.Property<int>("Version")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Version"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("text");
+
+                    b.HasKey("Version");
+
+                    b.ToTable("ContentReleases", t =>
+                        {
+                            t.HasCheckConstraint("CK_ContentReleases_Kind", "\"Kind\" IN ('seed', 'edit')");
+                        });
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Lemma", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FoldKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Frequency")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Gloss")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("MatchKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PartOfSpeech")
+                        .HasColumnType("text");
+
+                    b.Property<int>("StrongNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<short>("StrongSuffix")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasDefaultValue((short)0);
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoldKey");
+
+                    b.HasIndex("Gloss")
+                        .HasDatabaseName("IX_Lemmas_Gloss_trgm");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Gloss"), "gin");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Gloss"), new[] { "gin_trgm_ops" });
+
+                    b.HasIndex("MatchKey");
+
+                    b.HasIndex("StrongNumber");
+
+                    b.HasIndex("Text", "StrongNumber", "StrongSuffix")
+                        .IsUnique();
+
+                    b.ToTable("Lemmas", t =>
+                        {
+                            t.HasCheckConstraint("CK_Lemmas_PartOfSpeech", "\"PartOfSpeech\" IN ('noun', 'adjective', 'article', 'pronoun', 'verb', 'adverb', 'conjunction', 'preposition', 'particle', 'interjection', 'indeclinable')");
+                        });
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Paradigm", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ColumnAxis")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ExampleLemma")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsSecondForm")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Mood")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RowAxis")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<short>("SortOrder")
+                        .HasColumnType("smallint");
+
+                    b.Property<string>("Tense")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Voice")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Paradigms", t =>
+                        {
+                            t.HasCheckConstraint("CK_Paradigms_ColumnAxis", "\"ColumnAxis\" IN ('person', 'number', 'case', 'gender')");
+
+                            t.HasCheckConstraint("CK_Paradigms_Kind", "\"Kind\" IN ('verb', 'noun', 'article', 'pronoun')");
+
+                            t.HasCheckConstraint("CK_Paradigms_Mood", "\"Mood\" IN ('indicative', 'subjunctive', 'optative', 'imperative', 'infinitive', 'participle')");
+
+                            t.HasCheckConstraint("CK_Paradigms_RowAxis", "\"RowAxis\" IN ('person', 'number', 'case', 'gender')");
+
+                            t.HasCheckConstraint("CK_Paradigms_Tense", "\"Tense\" IN ('present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect')");
+
+                            t.HasCheckConstraint("CK_Paradigms_Voice", "\"Voice\" IN ('active', 'middle', 'passive', 'middle-passive')");
+                        });
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.ParadigmCell", b =>
+                {
+                    b.Property<string>("ParadigmId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("RowKey")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ColumnKey")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Form")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Segments")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("ParadigmId", "RowKey", "ColumnKey");
+
+                    b.ToTable("ParadigmCells");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Parsing", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.PrimitiveCollection<string[]>("Cases")
+                        .HasColumnType("text[]");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.PrimitiveCollection<string[]>("Genders")
+                        .HasColumnType("text[]");
+
+                    b.Property<bool>("IsDeponent")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("IsSecondForm")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Mood")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Number")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PartOfSpeech")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<short?>("Person")
+                        .HasColumnType("smallint");
+
+                    b.Property<string>("Subtype")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Tense")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Voice")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Cases");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Cases"), "gin");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("Genders");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Genders"), "gin");
+
+                    b.HasIndex("PartOfSpeech", "Tense", "Voice", "Mood");
+
+                    b.ToTable("Parsings", t =>
+                        {
+                            t.HasCheckConstraint("CK_Parsings_Cases", "\"Cases\" <@ ARRAY['nominative', 'genitive', 'dative', 'accusative', 'vocative']::text[]");
+
+                            t.HasCheckConstraint("CK_Parsings_Genders", "\"Genders\" <@ ARRAY['masculine', 'feminine', 'neuter']::text[]");
+
+                            t.HasCheckConstraint("CK_Parsings_Mood", "\"Mood\" IN ('indicative', 'subjunctive', 'optative', 'imperative', 'infinitive', 'participle')");
+
+                            t.HasCheckConstraint("CK_Parsings_Number", "\"Number\" IN ('singular', 'plural')");
+
+                            t.HasCheckConstraint("CK_Parsings_PartOfSpeech", "\"PartOfSpeech\" IN ('noun', 'adjective', 'article', 'pronoun', 'verb', 'adverb', 'conjunction', 'preposition', 'particle', 'interjection', 'indeclinable')");
+
+                            t.HasCheckConstraint("CK_Parsings_Person", "\"Person\" BETWEEN 1 AND 3");
+
+                            t.HasCheckConstraint("CK_Parsings_Subtype", "\"Subtype\" IN ('personal', 'relative', 'demonstrative', 'reflexive', 'reciprocal', 'possessive', 'interrogative', 'indefinite', 'correlative', 'person', 'location', 'title', 'gentilic', 'comparative', 'superlative', 'numeral', 'negative', 'hebrew', 'aramaic')");
+
+                            t.HasCheckConstraint("CK_Parsings_Tense", "\"Tense\" IN ('present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect')");
+
+                            t.HasCheckConstraint("CK_Parsings_Voice", "\"Voice\" IN ('active', 'middle', 'passive', 'middle-passive')");
+                        });
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Token", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Gloss")
+                        .HasColumnType("text");
+
+                    b.Property<short>("Position")
+                        .HasColumnType("smallint");
+
+                    b.Property<string>("Prefix")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("");
+
+                    b.Property<string>("SourceMorph")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SourceStrong")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Suffix")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VerseId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WordFormId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WordFormId");
+
+                    b.HasIndex("VerseId", "Position")
+                        .IsUnique();
+
+                    b.ToTable("Tokens");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Verse", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<short>("BookId")
+                        .HasColumnType("smallint");
+
+                    b.Property<short>("Chapter")
+                        .HasColumnType("smallint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Ref")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<short>("TokenCount")
+                        .HasColumnType("smallint");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<short>("VerseNumber")
+                        .HasColumnType("smallint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Ref")
+                        .IsUnique();
+
+                    b.HasIndex("BookId", "Chapter", "VerseNumber")
+                        .IsUnique();
+
+                    b.ToTable("Verses");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.VocabularyDeck", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<short?>("BookId")
+                        .HasColumnType("smallint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("MaxFrequency")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("MinFrequency")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<short>("SortOrder")
+                        .HasColumnType("smallint");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId");
+
+                    b.ToTable("VocabularyDecks", t =>
+                        {
+                            t.HasCheckConstraint("CK_VocabularyDecks_Kind", "\"Kind\" IN ('frequency', 'book')");
+                        });
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.VocabularyDeckEntry", b =>
+                {
+                    b.Property<string>("DeckId")
+                        .HasColumnType("text");
+
+                    b.Property<int>("EntryId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("BookFrequency")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("DeckId", "EntryId");
+
+                    b.HasIndex("EntryId");
+
+                    b.ToTable("VocabularyDeckEntries");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.VocabularyEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FoldKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Frequency")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Gloss")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Headword")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("LemmaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("MatchKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoldKey");
+
+                    b.HasIndex("Headword")
+                        .IsUnique();
+
+                    b.HasIndex("LemmaId");
+
+                    b.HasIndex("MatchKey");
+
+                    b.ToTable("VocabularyEntries");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.WordForm", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FoldKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Frequency")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Gloss")
+                        .HasColumnType("text");
+
+                    b.Property<int>("LemmaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("MatchKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ParsingId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FoldKey");
+
+                    b.HasIndex("LemmaId");
+
+                    b.HasIndex("ParsingId");
+
+                    b.HasIndex("MatchKey", "LemmaId", "ParsingId")
+                        .IsUnique();
+
+                    b.ToTable("WordForms");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.WordList", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WordLists", t =>
+                        {
+                            t.HasCheckConstraint("CK_WordLists_Purpose", "\"Purpose\" IN ('quiz-gloss', 'reference')");
+                        });
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.WordListItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Data")
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("Gloss")
+                        .HasColumnType("text");
+
+                    b.Property<string>("MatchKey")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("ParsingId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UpdatedInVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("WordListId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParsingId");
+
+                    b.HasIndex("WordListId", "MatchKey")
+                        .IsUnique();
+
+                    b.ToTable("WordListItems");
+                });
 
             modelBuilder.Entity("LearnGreekAPI.Models.Data.User", b =>
                 {
@@ -82,6 +891,148 @@ namespace LearnGreekAPI.Migrations
                     b.ToTable("VerseScores");
                 });
 
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.ContentEdit", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.ContentRelease", "Release")
+                        .WithMany()
+                        .HasForeignKey("ContentVersion")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LearnGreekAPI.Models.Data.User", "EditedByUser")
+                        .WithMany()
+                        .HasForeignKey("EditedByUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.ContentEdit", "RevertsEdit")
+                        .WithMany()
+                        .HasForeignKey("RevertsEditId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("EditedByUser");
+
+                    b.Navigation("Release");
+
+                    b.Navigation("RevertsEdit");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.ParadigmCell", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.Paradigm", "Paradigm")
+                        .WithMany("Cells")
+                        .HasForeignKey("ParadigmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Paradigm");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Token", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.Verse", "Verse")
+                        .WithMany()
+                        .HasForeignKey("VerseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.WordForm", "WordForm")
+                        .WithMany()
+                        .HasForeignKey("WordFormId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Verse");
+
+                    b.Navigation("WordForm");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Verse", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.VocabularyDeck", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.Book", "Book")
+                        .WithMany()
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Book");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.VocabularyDeckEntry", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.VocabularyDeck", "Deck")
+                        .WithMany("Entries")
+                        .HasForeignKey("DeckId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.VocabularyEntry", "Entry")
+                        .WithMany()
+                        .HasForeignKey("EntryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Deck");
+
+                    b.Navigation("Entry");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.VocabularyEntry", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.Lemma", "Lemma")
+                        .WithMany()
+                        .HasForeignKey("LemmaId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Lemma");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.WordForm", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.Lemma", "Lemma")
+                        .WithMany()
+                        .HasForeignKey("LemmaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.Parsing", "Parsing")
+                        .WithMany()
+                        .HasForeignKey("ParsingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Lemma");
+
+                    b.Navigation("Parsing");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.WordListItem", b =>
+                {
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.Parsing", "Parsing")
+                        .WithMany()
+                        .HasForeignKey("ParsingId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("LearnGreekAPI.Models.Data.Content.WordList", "WordList")
+                        .WithMany("Items")
+                        .HasForeignKey("WordListId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Parsing");
+
+                    b.Navigation("WordList");
+                });
+
             modelBuilder.Entity("LearnGreekAPI.Models.Data.VerseScore", b =>
                 {
                     b.HasOne("LearnGreekAPI.Models.Data.User", "User")
@@ -91,6 +1042,21 @@ namespace LearnGreekAPI.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.Paradigm", b =>
+                {
+                    b.Navigation("Cells");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.VocabularyDeck", b =>
+                {
+                    b.Navigation("Entries");
+                });
+
+            modelBuilder.Entity("LearnGreekAPI.Models.Data.Content.WordList", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }
