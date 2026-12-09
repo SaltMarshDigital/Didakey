@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { wordUsages } from "../greek_text/greekLexiconObject";
 import { selectWordSlice, selectCurrentWordIndex } from "../features/wordSlice";
 import { selectVerbSlice } from "../features/verbSlice";
 import { selectVerseMode } from "../features/verseSlice";
@@ -14,11 +13,21 @@ import {
   setWrongWorth,
 } from "../features/scoreSlice";
 import { scoringFunction } from "../utils";
+import {
+  hasSecondaryEnding,
+  isVerbChoiceCorrect,
+  isVocativeOnly,
+  isVoiceChoiceCorrect,
+  verbKind,
+} from "../ParsingPractice/gradeAnswers";
 
 const VerbGrid = ({
   dispatch,
   setWord,
   randomVerb,
+  // The forms Verb Practice draws from (the bundled lexicon); Verb.jsx passes
+  // it so Parsing Practice, which shares this grid, does not load it.
+  verbSource,
   verbMode,
   reset,
   verbCharacteristics,
@@ -225,7 +234,7 @@ const VerbGrid = ({
 
 
     let nextVerb = randomVerb(
-      wordUsages,
+      verbSource,
       "parse",
       options.split(" "),
       exclusions
@@ -264,10 +273,7 @@ const VerbGrid = ({
   };
 
   const checkSecondaryEndings = async (e, tense) => {
-    if (
-      word.parse.includes(`${tense}, active, indicative, first, singular`) ||
-      word.parse.includes(`${tense}, active, indicative, third, plural`)
-    ) {
+    if (hasSecondaryEnding(word.parse, tense)) {
       const choice = e.target.innerHTML;
       let newClass = "";
 
@@ -373,7 +379,7 @@ const VerbGrid = ({
           }
           break;
         default:
-          if (word.parse.includes(e.target.innerHTML)) {
+          if (isVerbChoiceCorrect(word.parse, e.target.innerHTML)) {
             if (verbMode !== "parsing") {
               isParsed();
             } else {
@@ -404,24 +410,11 @@ const VerbGrid = ({
     }
   };
 
-  const isCorrectVoiceChoice = (choice) => {
-    const normalizedChoice = choice.toLowerCase();
-    const normalizedParse = word.parse.toLowerCase();
-    const isVoiceChoice = ["active", "middle", "passive", "deponent", "middle/passive"].includes(normalizedChoice);
-    if (!isVoiceChoice) return null;
-
-    if (verbMode === "parsing" && normalizedParse.includes("deponent")) {
-      return enableDeponentVerbs
-        ? normalizedChoice === "deponent"
-        : ["middle", "passive", "middle/passive"].includes(normalizedChoice);
-    }
-
-    if (normalizedChoice === "deponent") return normalizedParse.includes("deponent");
-    if (normalizedChoice === "middle/passive") {
-      return normalizedParse.includes("middle") || normalizedParse.includes("passive");
-    }
-    return normalizedParse.includes(normalizedChoice);
-  };
+  const isCorrectVoiceChoice = (choice) =>
+    isVoiceChoiceCorrect(word.parse, choice, {
+      parsingMode: verbMode === "parsing",
+      enableDeponentVerbs,
+    });
 
   const evaluateVerbAnswer = async (e) => {
     //check if button was already clicked
@@ -452,7 +445,8 @@ const VerbGrid = ({
     }
 
     const voiceAnswer = isCorrectVoiceChoice(choice);
-    const isCorrect = voiceAnswer === null ? word.parse.includes(choice) : voiceAnswer;
+    const isCorrect =
+      voiceAnswer === null ? isVerbChoiceCorrect(word.parse, choice) : voiceAnswer;
     if (isCorrect) {
       e.target.className = e.target.className + " correct";
       newClass = " correct";
@@ -491,11 +485,7 @@ const VerbGrid = ({
     }
   };
 
-  let isVocative = false;
-
-  if (word.parse.includes("Vocative") && !word.parse.includes("nominative")) {
-    isVocative = true;
-  }
+  const isVocative = isVocativeOnly(word.parse);
 
   return (
     <div>
@@ -603,11 +593,7 @@ const VerbStepOne = ({
       return;
     }
 
-    if (
-      !word.parse.includes("Participle") &&
-      !word.parse.includes("Infinitive") &&
-      word.parse.includes("Verb")
-    ) {
+    if (verbKind(word.parse) === "finite") {
       setIsRegularVerb(true);
       setIsInfinitive(false);
       setIsParticiple(false);
@@ -654,7 +640,7 @@ const VerbStepOne = ({
       return;
     }
 
-    if (word.parse.includes("Participle")) {
+    if (verbKind(word.parse) === "participle") {
       setIsParticiple(true);
       setIsInfinitive(false);
       setIsRegularVerb(false);
@@ -701,7 +687,7 @@ const VerbStepOne = ({
       return;
     }
 
-    if (word.parse.includes("Infinitive")) {
+    if (verbKind(word.parse) === "infinitive") {
       setIsInfinitive(true);
       setIsParticiple(false);
       setIsRegularVerb(false);
@@ -914,7 +900,13 @@ const CaseComponent = ({ onClick, isVocative, gridState = {} }) => {
   return (
     <div className="verb-cases">
       {isVocative ? (
-        <div className={"case-option vocative-participle"}>vocative</div>
+        // A word that is vocative in context: the marker is the case choice.
+        <div
+          className={"case-option vocative-participle" + (gridState["vocative"] || "")}
+          onClick={(e) => onClick(e)}
+        >
+          vocative
+        </div>
       ) : (
         <>
           <div className={"case-option" + (gridState["nominative"] || "")} onClick={(e) => onClick(e)}>

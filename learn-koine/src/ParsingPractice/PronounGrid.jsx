@@ -12,6 +12,11 @@ import {
   setWrongWorth,
 } from "../features/scoreSlice";
 import { scoringFunction } from "../utils";
+import {
+  isPronounChoiceCorrect,
+  pronounGridKind,
+  pronounMaxCorrect,
+} from "./gradeAnswers";
 
 const PronounGrid = ({ reset, verseReference, wordParsingState, setWordParsingState }) => {
   const word = useSelector(selectWordSlice);
@@ -22,13 +27,7 @@ const PronounGrid = ({ reset, verseReference, wordParsingState, setWordParsingSt
 
   const checkCase = async (e) => {
     let choice = e.target.innerHTML;
-    let isReflexiveOrPossessive =
-      word.parse.includes("Reflexive") || word.parse.includes("Possessive");
-    if (
-      (isReflexiveOrPossessive && scoreObject.correctFound >= 4) ||
-      (!isReflexiveOrPossessive && scoreObject.correctFound >= 3)
-    ) {
-      
+    if (scoreObject.correctFound >= pronounMaxCorrect(word.parse)) {
       return;
     }
     
@@ -38,7 +37,7 @@ const PronounGrid = ({ reset, verseReference, wordParsingState, setWordParsingSt
     
     let newClass = "";
     
-    if (word.parse.includes(choice)) {
+    if (isPronounChoiceCorrect(word.parse, choice)) {
       
       const newScore = await scoringFunction(scoreObject, "correct", verseReference);
       dispatch(setCurrentScore(newScore));
@@ -255,24 +254,17 @@ const PronounGrid = ({ reset, verseReference, wordParsingState, setWordParsingSt
     }
   }, [word, reset, dispatch, currentWordIndex, wordParsingState]);
 
-  let gridOption;
-  if (word.parse.includes("Reflexive")) {
-    gridOption = reflexivePronounGrid;
-  } else if (word.parse.includes("Possessive")) {
-    gridOption = possesiveGrid;
-  } else if (word.parse.includes("Personal")) {
-    if (["first", "second", "third"].some((e) => word.parse.includes(e))) {
-      gridOption = personalPronounWithPersonGrid;
-    } else {
-      gridOption = normalPronounGrid;
-    }
-  } else {
-    gridOption = normalPronounGrid;
-  }
+  const gridKind = pronounGridKind(word.parse);
+  const gridOption = {
+    reflexive: reflexivePronounGrid,
+    possessive: possesiveGrid,
+    "personal-with-person": personalPronounWithPersonGrid,
+    normal: normalPronounGrid,
+  }[gridKind];
 
   return (
     <div>
-      {word.parse.includes("pronoun") ? gridOption : <p>Pick a Pronoun</p>}
+      {gridKind ? gridOption : <p>Pick a Pronoun</p>}
     </div>
   );
 };

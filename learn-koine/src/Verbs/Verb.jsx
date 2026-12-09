@@ -205,6 +205,7 @@ const Verb = () => {
           dispatch={dispatch}
           setWord={setWord}
           randomVerb={randomVerb}
+          verbSource={wordUsages}
           verbMode={verbMode}
           verbCharacteristics={activeVerbCharacteristics}
           correctCount={correctCount}

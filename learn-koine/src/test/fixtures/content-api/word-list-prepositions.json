@@ -1,0 +1,652 @@
+{
+ "contentVersion": 1,
+ "wordList": {
+  "id": "prepositions",
+  "name": "Prepositions",
+  "description": "Prepositions with the gloss used by the preposition quiz",
+  "purpose": "quiz-gloss",
+  "itemCount": 80
+ },
+ "items": [
+  {
+   "id": 343,
+   "text": "απο",
+   "matchKey": "απο",
+   "gloss": "away from",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 344,
+   "text": "διʼ",
+   "matchKey": "διʼ",
+   "gloss": "through/because of",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 345,
+   "text": "διά",
+   "matchKey": "διά",
+   "gloss": "through/because of",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 346,
+   "text": "διὰ",
+   "matchKey": "διὰ",
+   "gloss": "through/because of",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 347,
+   "text": "εἰς",
+   "matchKey": "εἰς",
+   "gloss": "unto/toward",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 348,
+   "text": "εἴς",
+   "matchKey": "εἴς",
+   "gloss": "unto/toward",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 349,
+   "text": "εἵνεκεν",
+   "matchKey": "εἵνεκεν",
+   "gloss": "because of",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 350,
+   "text": "καθʼ",
+   "matchKey": "καθʼ",
+   "gloss": "according to",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 351,
+   "text": "κατ",
+   "matchKey": "κατ",
+   "gloss": "according to",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 352,
+   "text": "κατʼ",
+   "matchKey": "κατʼ",
+   "gloss": "according to",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 353,
+   "text": "κατά",
+   "matchKey": "κατά",
+   "gloss": "according to",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 354,
+   "text": "κατέναντι",
+   "matchKey": "κατέναντι",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 355,
+   "text": "κατενώπιον",
+   "matchKey": "κατενώπιον",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 356,
+   "text": "κατὰ",
+   "matchKey": "κατὰ",
+   "gloss": "according to",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 357,
+   "text": "μέχρι",
+   "matchKey": "μέχρι",
+   "gloss": "until",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 358,
+   "text": "μέχρις",
+   "matchKey": "μέχρις",
+   "gloss": "until",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 359,
+   "text": "μεθʼ",
+   "matchKey": "μεθʼ",
+   "gloss": "with/after",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 360,
+   "text": "μεθ᾿",
+   "matchKey": "μεθ᾿",
+   "gloss": "with/after",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 361,
+   "text": "μετʼ",
+   "matchKey": "μετʼ",
+   "gloss": "with/after",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 362,
+   "text": "μεταξὺ",
+   "matchKey": "μεταξὺ",
+   "gloss": "between/meanwhile",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 363,
+   "text": "μετὰ",
+   "matchKey": "μετὰ",
+   "gloss": "with/after",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 364,
+   "text": "πέραν",
+   "matchKey": "πέραν",
+   "gloss": "other side",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 365,
+   "text": "παρʼ",
+   "matchKey": "παρʼ",
+   "gloss": "from/with/beside",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 366,
+   "text": "παρ",
+   "matchKey": "παρ",
+   "gloss": "from/with/beside",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 367,
+   "text": "παρά",
+   "matchKey": "παρά",
+   "gloss": "from/with/beside",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 368,
+   "text": "παρεκτὸς",
+   "matchKey": "παρεκτὸς",
+   "gloss": "except",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 369,
+   "text": "παρὰ",
+   "matchKey": "παρὰ",
+   "gloss": "from/with/beside",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 370,
+   "text": "περί",
+   "matchKey": "περί",
+   "gloss": "about/concerning",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 371,
+   "text": "περὶ",
+   "matchKey": "περὶ",
+   "gloss": "about/concerning",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 372,
+   "text": "πλὴν",
+   "matchKey": "πλὴν",
+   "gloss": "but/however",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 373,
+   "text": "πρός",
+   "matchKey": "πρός",
+   "gloss": "to/with",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 374,
+   "text": "πρὸ",
+   "matchKey": "πρὸ",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 375,
+   "text": "πρὸς",
+   "matchKey": "πρὸς",
+   "gloss": "to/with",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 376,
+   "text": "σύν",
+   "matchKey": "σύν",
+   "gloss": "with",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 377,
+   "text": "σὺν",
+   "matchKey": "σὺν",
+   "gloss": "with",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 378,
+   "text": "χωρίς",
+   "matchKey": "χωρίς",
+   "gloss": "without",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 379,
+   "text": "χωρὶς",
+   "matchKey": "χωρὶς",
+   "gloss": "without",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 380,
+   "text": "ἀνθʼ",
+   "matchKey": "ἀνθʼ",
+   "gloss": "for",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 381,
+   "text": "ἀντὶ",
+   "matchKey": "ἀντὶ",
+   "gloss": "for",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 382,
+   "text": "ἀνὰ",
+   "matchKey": "ἀνὰ",
+   "gloss": "each",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 383,
+   "text": "ἀπʼ",
+   "matchKey": "ἀπʼ",
+   "gloss": "away from",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 384,
+   "text": "ἀπέναντι",
+   "matchKey": "ἀπέναντι",
+   "gloss": "opposite",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 385,
+   "text": "ἀπό",
+   "matchKey": "ἀπό",
+   "gloss": "away from",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 386,
+   "text": "ἀπὸ",
+   "matchKey": "ἀπὸ",
+   "gloss": "away from",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 387,
+   "text": "ἀφʼ",
+   "matchKey": "ἀφʼ",
+   "gloss": "away from",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 388,
+   "text": "ἄνευ",
+   "matchKey": "ἄνευ",
+   "gloss": "without",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 389,
+   "text": "ἄτερ",
+   "matchKey": "ἄτερ",
+   "gloss": "without",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 390,
+   "text": "ἄχρι",
+   "matchKey": "ἄχρι",
+   "gloss": "until",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 391,
+   "text": "ἄχρις",
+   "matchKey": "ἄχρις",
+   "gloss": "until",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 392,
+   "text": "ἐγγύς",
+   "matchKey": "ἐγγύς",
+   "gloss": "near",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 393,
+   "text": "ἐγγὺς",
+   "matchKey": "ἐγγὺς",
+   "gloss": "near",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 394,
+   "text": "ἐκ",
+   "matchKey": "ἐκ",
+   "gloss": "out from",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 395,
+   "text": "ἐκτὸς",
+   "matchKey": "ἐκτὸς",
+   "gloss": "outside/except",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 396,
+   "text": "ἐν",
+   "matchKey": "ἐν",
+   "gloss": "in/on/among",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 397,
+   "text": "ἐνώπιον",
+   "matchKey": "ἐνώπιον",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 398,
+   "text": "ἐνώπιόν",
+   "matchKey": "ἐνώπιόν",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 399,
+   "text": "ἐξ",
+   "matchKey": "ἐξ",
+   "gloss": "out from",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 400,
+   "text": "ἐπʼ",
+   "matchKey": "ἐπʼ",
+   "gloss": "upon/to/against",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 401,
+   "text": "ἐπάνω",
+   "matchKey": "ἐπάνω",
+   "gloss": "above",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 402,
+   "text": "ἐπέκεινα",
+   "matchKey": "ἐπέκεινα",
+   "gloss": "beyond",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 403,
+   "text": "ἐπί",
+   "matchKey": "ἐπί",
+   "gloss": "upon/to/against",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 404,
+   "text": "ἐπὶ",
+   "matchKey": "ἐπὶ",
+   "gloss": "upon/to/against",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 405,
+   "text": "ἐφʼ",
+   "matchKey": "ἐφʼ",
+   "gloss": "upon/to/against",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 406,
+   "text": "ἔμπροσθέν",
+   "matchKey": "ἔμπροσθέν",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 407,
+   "text": "ἔμπροσθεν",
+   "matchKey": "ἔμπροσθεν",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 408,
+   "text": "ἔν",
+   "matchKey": "ἔν",
+   "gloss": "in/on/among",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 409,
+   "text": "ἔναντι",
+   "matchKey": "ἔναντι",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 410,
+   "text": "ἔξω",
+   "matchKey": "ἔξω",
+   "gloss": "out/outside(r)",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 411,
+   "text": "ἕνεκα",
+   "matchKey": "ἕνεκα",
+   "gloss": "because of",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 412,
+   "text": "ἕνεκεν",
+   "matchKey": "ἕνεκεν",
+   "gloss": "because of",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 413,
+   "text": "ἕως",
+   "matchKey": "ἕως",
+   "gloss": "until",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 414,
+   "text": "ὀπίσω",
+   "matchKey": "ὀπίσω",
+   "gloss": "after",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 415,
+   "text": "ὑπʼ",
+   "matchKey": "ὑπʼ",
+   "gloss": "under/awayby",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 416,
+   "text": "ὑπεράνω",
+   "matchKey": "ὑπεράνω",
+   "gloss": "above",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 417,
+   "text": "ὑπερέκεινα",
+   "matchKey": "ὑπερέκεινα",
+   "gloss": "beyond",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 418,
+   "text": "ὑποκάτω",
+   "matchKey": "ὑποκάτω",
+   "gloss": "under",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 419,
+   "text": "ὑπό",
+   "matchKey": "ὑπό",
+   "gloss": "under/by",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 420,
+   "text": "ὑπὲρ",
+   "matchKey": "ὑπὲρ",
+   "gloss": "above/for",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 421,
+   "text": "ὑπὸ",
+   "matchKey": "ὑπὸ",
+   "gloss": "under/by",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 422,
+   "text": "ὑφʼ",
+   "matchKey": "ὑφʼ",
+   "gloss": "under",
+   "parsing": null,
+   "data": null
+  }
+ ]
+}

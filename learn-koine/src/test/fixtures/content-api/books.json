@@ -1,0 +1,634 @@
+{
+ "contentVersion": 1,
+ "books": [
+  {
+   "id": 40,
+   "usfm": "MAT",
+   "osis": "Matt",
+   "name": "Matthew",
+   "greekTitle": "Κατὰ Μαθθαῖον",
+   "greekShortTitle": "Μαθθαῖον",
+   "chapterLastVerses": [
+    25,
+    23,
+    17,
+    25,
+    48,
+    34,
+    29,
+    34,
+    38,
+    42,
+    30,
+    50,
+    58,
+    36,
+    39,
+    28,
+    27,
+    35,
+    30,
+    34,
+    46,
+    46,
+    39,
+    51,
+    46,
+    75,
+    66,
+    20
+   ],
+   "missingVerses": {
+    "16": [
+     3
+    ],
+    "17": [
+     21
+    ],
+    "18": [
+     11
+    ],
+    "23": [
+     14
+    ]
+   }
+  },
+  {
+   "id": 41,
+   "usfm": "MRK",
+   "osis": "Mark",
+   "name": "Mark",
+   "greekTitle": "Κατὰ Μᾶρκον",
+   "greekShortTitle": "Μᾶρκον",
+   "chapterLastVerses": [
+    45,
+    28,
+    35,
+    41,
+    43,
+    56,
+    37,
+    38,
+    50,
+    52,
+    33,
+    44,
+    37,
+    72,
+    47,
+    8
+   ],
+   "missingVerses": {
+    "7": [
+     16
+    ],
+    "9": [
+     44,
+     46
+    ],
+    "11": [
+     26
+    ],
+    "15": [
+     28
+    ]
+   }
+  },
+  {
+   "id": 42,
+   "usfm": "LUK",
+   "osis": "Luke",
+   "name": "Luke",
+   "greekTitle": "Κατὰ Λουκᾶν",
+   "greekShortTitle": "Λουκᾶν",
+   "chapterLastVerses": [
+    80,
+    52,
+    38,
+    44,
+    39,
+    49,
+    50,
+    56,
+    62,
+    42,
+    54,
+    59,
+    35,
+    35,
+    32,
+    31,
+    37,
+    43,
+    48,
+    47,
+    38,
+    71,
+    56,
+    53
+   ],
+   "missingVerses": {
+    "17": [
+     36
+    ],
+    "22": [
+     43,
+     44
+    ],
+    "23": [
+     17
+    ]
+   }
+  },
+  {
+   "id": 43,
+   "usfm": "JHN",
+   "osis": "John",
+   "name": "John",
+   "greekTitle": "Κατὰ Ἰωάννην",
+   "greekShortTitle": "Ἰωάννην",
+   "chapterLastVerses": [
+    51,
+    25,
+    36,
+    54,
+    47,
+    71,
+    52,
+    59,
+    41,
+    42,
+    57,
+    50,
+    38,
+    31,
+    27,
+    33,
+    26,
+    40,
+    42,
+    31,
+    25
+   ],
+   "missingVerses": {
+    "5": [
+     4
+    ],
+    "8": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  {
+   "id": 44,
+   "usfm": "ACT",
+   "osis": "Acts",
+   "name": "Acts",
+   "greekTitle": "Πράξεις Ἀποστόλων",
+   "greekShortTitle": "Πράξεις Ἀποστόλων",
+   "chapterLastVerses": [
+    26,
+    47,
+    26,
+    37,
+    42,
+    15,
+    60,
+    40,
+    43,
+    48,
+    30,
+    25,
+    52,
+    28,
+    41,
+    40,
+    34,
+    28,
+    40,
+    38,
+    40,
+    30,
+    35,
+    27,
+    27,
+    32,
+    44,
+    31
+   ],
+   "missingVerses": {
+    "8": [
+     37
+    ],
+    "15": [
+     34
+    ],
+    "24": [
+     7
+    ],
+    "28": [
+     29
+    ]
+   }
+  },
+  {
+   "id": 45,
+   "usfm": "ROM",
+   "osis": "Rom",
+   "name": "Romans",
+   "greekTitle": "Πρὸς Ῥωμαίους",
+   "greekShortTitle": "Ῥωμαίους",
+   "chapterLastVerses": [
+    32,
+    29,
+    31,
+    25,
+    21,
+    23,
+    25,
+    39,
+    33,
+    21,
+    36,
+    21,
+    14,
+    23,
+    33,
+    27
+   ],
+   "missingVerses": {
+    "16": [
+     24
+    ]
+   }
+  },
+  {
+   "id": 46,
+   "usfm": "1CO",
+   "osis": "1Cor",
+   "name": "1 Corinthians",
+   "greekTitle": "Πρὸς Κορινθίους α",
+   "greekShortTitle": "Κορινθίους ά",
+   "chapterLastVerses": [
+    31,
+    16,
+    23,
+    21,
+    13,
+    20,
+    40,
+    13,
+    27,
+    33,
+    34,
+    31,
+    13,
+    40,
+    58,
+    24
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 47,
+   "usfm": "2CO",
+   "osis": "2Cor",
+   "name": "2 Corinthians",
+   "greekTitle": "Πρὸς Κορινθίους β",
+   "greekShortTitle": "Κορινθίους β´",
+   "chapterLastVerses": [
+    24,
+    17,
+    18,
+    18,
+    21,
+    18,
+    16,
+    24,
+    15,
+    18,
+    33,
+    21,
+    13
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 48,
+   "usfm": "GAL",
+   "osis": "Gal",
+   "name": "Galatians",
+   "greekTitle": "Πρὸς Γαλάτας",
+   "greekShortTitle": "Γαλάτας",
+   "chapterLastVerses": [
+    24,
+    21,
+    29,
+    31,
+    26,
+    18
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 49,
+   "usfm": "EPH",
+   "osis": "Eph",
+   "name": "Ephesians",
+   "greekTitle": "Πρὸς Ἐφεσίους",
+   "greekShortTitle": "Ἐφεσίους",
+   "chapterLastVerses": [
+    23,
+    22,
+    21,
+    32,
+    33,
+    24
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 50,
+   "usfm": "PHP",
+   "osis": "Phil",
+   "name": "Philippians",
+   "greekTitle": "Πρὸς Φιλιππησίους",
+   "greekShortTitle": "Φιλιππησίους",
+   "chapterLastVerses": [
+    30,
+    30,
+    21,
+    23
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 51,
+   "usfm": "COL",
+   "osis": "Col",
+   "name": "Colossians",
+   "greekTitle": "Πρὸς Κολοσσαεῖς",
+   "greekShortTitle": "Κολοσσαεῖς",
+   "chapterLastVerses": [
+    29,
+    23,
+    25,
+    18
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 52,
+   "usfm": "1TH",
+   "osis": "1Thess",
+   "name": "1 Thessalonians",
+   "greekTitle": "Πρὸς Θεσσαλονικεῖς α",
+   "greekShortTitle": "Θεσσαλονικεῖς ά",
+   "chapterLastVerses": [
+    10,
+    20,
+    13,
+    18,
+    28
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 53,
+   "usfm": "2TH",
+   "osis": "2Thess",
+   "name": "2 Thessalonians",
+   "greekTitle": "Πρὸς Θεσσαλονικεῖς β",
+   "greekShortTitle": "Θεσσαλονικεῖς β´",
+   "chapterLastVerses": [
+    12,
+    17,
+    18
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 54,
+   "usfm": "1TI",
+   "osis": "1Tim",
+   "name": "1 Timothy",
+   "greekTitle": "Πρὸς Τιμόθεον α",
+   "greekShortTitle": "Τιμόθεον ά",
+   "chapterLastVerses": [
+    20,
+    15,
+    16,
+    16,
+    25,
+    21
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 55,
+   "usfm": "2TI",
+   "osis": "2Tim",
+   "name": "2 Timothy",
+   "greekTitle": "Πρὸς Τιμόθεον β",
+   "greekShortTitle": "Τιμόθεον β´",
+   "chapterLastVerses": [
+    18,
+    26,
+    17,
+    22
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 56,
+   "usfm": "TIT",
+   "osis": "Titus",
+   "name": "Titus",
+   "greekTitle": "Πρὸς Τίτον",
+   "greekShortTitle": "Τίτον",
+   "chapterLastVerses": [
+    16,
+    15,
+    15
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 57,
+   "usfm": "PHM",
+   "osis": "Phlm",
+   "name": "Philemon",
+   "greekTitle": "Πρὸς Φιλήμονα",
+   "greekShortTitle": "Φιλήμονα",
+   "chapterLastVerses": [
+    25
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 58,
+   "usfm": "HEB",
+   "osis": "Heb",
+   "name": "Hebrews",
+   "greekTitle": "Πρὸς Ἑβραίους",
+   "greekShortTitle": "Ἑβραίους",
+   "chapterLastVerses": [
+    14,
+    18,
+    19,
+    16,
+    14,
+    20,
+    28,
+    13,
+    28,
+    39,
+    40,
+    29,
+    25
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 59,
+   "usfm": "JAS",
+   "osis": "Jas",
+   "name": "James",
+   "greekTitle": "Ἰακώβου",
+   "greekShortTitle": "Ἰακώβου",
+   "chapterLastVerses": [
+    27,
+    26,
+    18,
+    17,
+    20
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 60,
+   "usfm": "1PE",
+   "osis": "1Pet",
+   "name": "1 Peter",
+   "greekTitle": "Πέτρου α",
+   "greekShortTitle": "Πέτρου ά",
+   "chapterLastVerses": [
+    25,
+    25,
+    22,
+    19,
+    14
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 61,
+   "usfm": "2PE",
+   "osis": "2Pet",
+   "name": "2 Peter",
+   "greekTitle": "Πέτρου β",
+   "greekShortTitle": "Πέτρου β´",
+   "chapterLastVerses": [
+    21,
+    22,
+    18
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 62,
+   "usfm": "1JN",
+   "osis": "1John",
+   "name": "1 John",
+   "greekTitle": "Ἰωάννου α",
+   "greekShortTitle": "Ἰωάννου ά",
+   "chapterLastVerses": [
+    10,
+    29,
+    24,
+    21,
+    21
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 63,
+   "usfm": "2JN",
+   "osis": "2John",
+   "name": "2 John",
+   "greekTitle": "Ἰωάννου β",
+   "greekShortTitle": "Ἰωάννου β´",
+   "chapterLastVerses": [
+    13
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 64,
+   "usfm": "3JN",
+   "osis": "3John",
+   "name": "3 John",
+   "greekTitle": "Ἰωάννου γ",
+   "greekShortTitle": "Ἰωάννου γ´",
+   "chapterLastVerses": [
+    15
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 65,
+   "usfm": "JUD",
+   "osis": "Jude",
+   "name": "Jude",
+   "greekTitle": "Ἰούδα",
+   "greekShortTitle": "Ἰούδα",
+   "chapterLastVerses": [
+    25
+   ],
+   "missingVerses": {}
+  },
+  {
+   "id": 66,
+   "usfm": "REV",
+   "osis": "Rev",
+   "name": "Revelation",
+   "greekTitle": "Ἀποκάλυψις Ἰωάννου",
+   "greekShortTitle": "Ἀποκάλυψις Ἰωάννου",
+   "chapterLastVerses": [
+    20,
+    29,
+    22,
+    11,
+    14,
+    17,
+    17,
+    13,
+    21,
+    11,
+    19,
+    18,
+    18,
+    20,
+    8,
+    21,
+    18,
+    24,
+    21,
+    15,
+    27,
+    21
+   ],
+   "missingVerses": {}
+  }
+ ]
+}

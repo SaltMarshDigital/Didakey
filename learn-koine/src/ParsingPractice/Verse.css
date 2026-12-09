@@ -371,3 +371,27 @@
   font-size: medium;
   height: 65px;
 }
+
+/* Loading and error states while a verse comes from the content API. */
+.verse-status {
+  margin: 1.5rem auto 0;
+  max-width: 32rem;
+  color: #c9ccd3;
+  font-size: 1.1em;
+}
+
+.verse-status-error p {
+  margin-bottom: 0.75rem;
+}
+
+.verse-status-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.verse-status-actions .button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

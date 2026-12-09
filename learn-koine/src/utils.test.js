@@ -11,31 +11,48 @@ import {
 
 // Auth is off by default, so these exercise the guest (localStorage) path.
 
+// scoreVerse takes the verse's words (toLegacyWord shape, or anything with a
+// `parse` string) since C4; it no longer looks words up in the bundled lexicon.
 describe("scoreVerse", () => {
-  it("scores nothing for an empty verse or unknown words", () => {
+  const nounParse = "N-NSM｜Noun, nominative, singular, masculine";
+  const articleParse =
+    '{"case":["genitive"],"number":"singular","gender":["masculine","neuter"]} definite article';
+
+  it("scores nothing for an empty verse or a word with no parse", () => {
     expect(scoreVerse([])).toBe(0);
+    expect(scoreVerse([{ word: "notgreek", parse: "" }])).toBe(0);
     expect(scoreVerse([{ word: "notgreek" }])).toBe(0);
   });
 
   it("adds the worth of each part of speech", () => {
-    const article = scoreVerse([{ word: "τοῦ" }]);
-    const noun = scoreVerse([{ word: "λόγος" }]);
-    expect(article).toBeGreaterThan(0);
-    expect(noun).toBeGreaterThan(0);
-    expect(scoreVerse([{ word: "τοῦ" }, { word: "λόγος" }])).toBe(
+    const article = scoreVerse([{ parse: articleParse }]);
+    const noun = scoreVerse([{ parse: nounParse }]);
+    expect(article).toBe(scoreDirectory["definite article"]);
+    expect(noun).toBe(scoreDirectory.Noun);
+    expect(scoreVerse([{ parse: articleParse }, { parse: nounParse }])).toBe(
       article + noun,
     );
   });
 
   it("scores conjunctions their configured points", () => {
-    for (const word of ["καί", "γάρ", "ἀλλά", "ὅτι"]) {
-      expect(scoreVerse([{ word }])).toBe(scoreDirectory.Conjunction);
-    }
+    expect(scoreVerse([{ parse: "CONJ｜Conjunction" }])).toBe(
+      scoreDirectory.Conjunction,
+    );
     expect(scoreDirectory.Conjunction).toBeGreaterThan(0);
   });
 
+  it("gives participles and infinitives the Verb points too", () => {
+    expect(
+      scoreVerse([{ parse: "V-PAP-NSM｜Verb, present, active, Participle, nominative, singular, masculine" }]),
+    ).toBe(scoreDirectory.Verb + scoreDirectory.Participle);
+    expect(scoreVerse([{ parse: "V-AAN｜Verb, aorist, active, Infinitive" }])).toBe(
+      scoreDirectory.Verb + scoreDirectory.Infinitive,
+    );
+  });
+
   // Keys match parse descriptions by case-sensitive substring, so a misspelt
-  // key silently scores 0. Every key must match a real lexicon description.
+  // key silently scores 0. Every key must match a real lexicon description
+  // (the bundled lexicon, still used by Verb Practice).
   const descriptions = Object.keys(wordUsages).map((w) => parseWord(w).parse);
   it.each(Object.keys(scoreDirectory))(
     "key %j matches at least one lexicon description",

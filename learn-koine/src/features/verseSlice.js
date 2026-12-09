@@ -1,79 +1,21 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { greekText } from "../greek_text/greekText";
-import { newTestament } from "../ParsingPractice/PickVerse.jsx";
 
-export const organizeText = (text) => {
-  // let verses = [];
-  let verses = {};
-  let key = "";
-  let value = "";
-
-  const textArray = text.split("\n");
-
-  for (let i = 0; i < textArray.length; i++) {
-    key = textArray[i].slice(0, 8);
-    value = textArray[i].slice(9);
-    verses[key] = value;
-    // verses.push({ index: i, reference: key, verse: value });
-  }
-  return verses;
-};
-
-const getRandomVerse = (theText) => {
-  let bookArray = Object.keys(newTestament);
-  let randomBook = Math.floor(Math.random() * bookArray.length + 1);
-  let randomChapter = Math.floor(
-    Math.random() * newTestament[bookArray[randomBook]].chapterVerseIndex.length
-  );
-  let randomVerse = Math.floor(
-    Math.random() *
-      newTestament[bookArray[randomBook]].chapterVerseIndex[randomChapter] +
-      1
-  );
-
-  let tempChapter = "";
-  let tempVerse = "";
-
-  if (randomChapter < 10) {
-    tempChapter = "0" + randomChapter;
-  } else {
-    tempChapter = randomChapter;
-  }
-
-  if (randomVerse < 10) {
-    tempVerse = "0" + randomVerse;
-  } else {
-    tempVerse = randomVerse;
-  }
-
-  let randomReference = randomBook + 40 + "0" + tempChapter + "0" + tempVerse;
-  return [randomReference, theText[randomReference]];
-};
-
+// The verse shown in Parsing Practice: the `verse` object from the content API
+// (`GET /api/v1/verses/{ref}`), or null before the first one loads.
 const verseSlice = createSlice({
   name: "verse",
   initialState: {
-    verse: "Selecting...",
+    verse: null,
     reference: "",
     mode: "definite articles",
   },
   reducers: {
-    checkVerseSlice: () => {
-      console.log("check verse slice");
-    },
-
     setVerse: (state, action) => {
-      state.verse = action.payload[1];
-      state.reference = action.payload[0];
-    },
-
-    randomVerse: (state) => {
-      let randomVerse = getRandomVerse(organizeText(greekText));
-      state.verse = randomVerse[1];
-      state.reference = randomVerse[0];
+      state.verse = action.payload;
+      state.reference = action.payload?.ref ?? "";
     },
     clearVerse: (state) => {
-      state.verse = "";
+      state.verse = null;
       state.reference = "";
     },
     setMode: (state, action) => {
@@ -82,8 +24,7 @@ const verseSlice = createSlice({
   },
 });
 
-export const { checkVerseSlice, randomVerse, clearVerse, setMode, setVerse } =
-  verseSlice.actions;
+export const { clearVerse, setMode, setVerse } = verseSlice.actions;
 
 export const selectVerseSlice = (state) => state.verse.verse;
 

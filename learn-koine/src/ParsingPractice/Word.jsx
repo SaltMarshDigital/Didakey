@@ -4,23 +4,16 @@ import { useDispatch, useSelector } from "react-redux";
 import { incrementFoundArticles } from "../features/countSlice";
 import { setParsingArticle } from "../features/parsingSlice";
 import { setMode } from "../features/verseSlice";
-import { parseWord } from "../greek_text/parseLexicon";
 import {
   resetFoundWords,
   selectScoreSlice,
   setCurrentScore,
 } from "../features/scoreSlice";
 import { scoringFunction } from "../utils";
+import { isAutoCorrectWord, matchesMode } from "./gradeAnswers";
 
 const wrongPick = "\u2718";
 const correctPick = "\u2713";
-
-function removePunctuation(str) {
-  //this is from ChatpGPT
-  const punctuationRegex = /[!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~˚“‘”’·ʼ]/g;
-  const punctuationRemoved = str.replace(punctuationRegex, "");
-  return punctuationRemoved;
-}
 
 const styleMap = {
   "definite article": "da",
@@ -72,7 +65,8 @@ const Word = (props) => {
 
     // If word was already parsed correctly, just load the word data without showing popup
     if (alreadyParsed && alreadyParsed.isCorrect) {
-      let wordData = parseWord(word.word);
+      // `word` is the verse word as toLegacyWord made it.
+      const wordData = word;
       if (wordData) {
         dispatch(setWord(wordData));
         dispatch(setCurrentWordIndex(wordIndex));
@@ -100,7 +94,7 @@ const Word = (props) => {
     // handleModeSelect is declared below this callback; adding it (or reordering) would
     // change when the popup callback is refreshed, so it is left out to keep behavior unchanged.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wordIndex, wordParsingState, dispatch, setShowPopup, setPopupPosition, setPopupCallback, word.word]);
+  }, [wordIndex, wordParsingState, dispatch, setShowPopup, setPopupPosition, setPopupCallback, word]);
 
   const handleModeSelect = useCallback((selectedMode) => {
     setShowPopup(false);
@@ -110,30 +104,10 @@ const Word = (props) => {
       return;
     }
 
-    let wordData = parseWord(word.word);
+    const wordData = word;
     dispatch(resetFoundWords());
 
-    if (!wordData) {
-      setIndicator(wrongPick);
-      setHighlight("-highlight-wrong");
-      dispatch(setWord(removePunctuation(word.word)));
-      dispatch(setCurrentScore(scoreOjbect.currentScore - 2));
-
-      // Save to session state
-      setWordParsingState(prev => ({
-        ...prev,
-        [wordIndex]: {
-          selectedMode: selectedMode,
-          isCorrect: false
-        }
-      }));
-      return;
-    }
-
-    if (
-      wordData.parse.includes("Interjection") ||
-      wordData.parse.includes("Hebrew transliterated word (indeclinable)")
-    ) {
+    if (isAutoCorrectWord(wordData.parse)) {
       setHighlight("-highlight-odd");
       setIndicator(correctPick);
       correctGuess(scoreOjbect, verseReference);
@@ -141,22 +115,7 @@ const Word = (props) => {
       return;
     }
 
-    let isCorrect = false;
-
-    if (selectedMode === "Noun and Adjective") {
-      if (
-        wordData.parse.includes("Noun") ||
-        wordData.parse.includes("Adjective")
-      ) {
-        isCorrect = true;
-      }
-    } else if (selectedMode === "Pronoun") {
-      if (wordData.parse.includes("pronoun")) {
-        isCorrect = true;
-      }
-    } else if (wordData.parse.includes(selectedMode)) {
-      isCorrect = true;
-    }
+    const isCorrect = matchesMode(wordData.parse, selectedMode);
 
     if (isCorrect) {
       setIndicator(correctPick);
@@ -200,13 +159,13 @@ const Word = (props) => {
     // correctGuess is recreated every render and setArticleGrid is a parent setter; adding them
     // would change how often this callback is recreated, so they are left out to keep behavior unchanged.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wordIndex, wordParsingState, dispatch, setShowPopup, word.word, scoreOjbect, verseReference, blankGrid, reset, setReset, setWordParsingState]);
+  }, [wordIndex, wordParsingState, dispatch, setShowPopup, word, scoreOjbect, verseReference, blankGrid, reset, setReset, setWordParsingState]);
 
   return (
     <div className={"verse-word" + highlight}>
       <p className={"indicator" + highlight}>{indicator}</p>
       <p className="inner-word" name={word.word} onClick={handleClick}>
-        {word.word}
+        {word.display ?? word.word}
       </p>
     </div>
   );
