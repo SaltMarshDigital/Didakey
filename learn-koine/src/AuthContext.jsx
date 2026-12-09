@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import axios from 'axios';
 import { AUTH_ENABLED } from './authConfig';
+import { API_BASE_URL } from './api/config';
 
 const AuthContext = createContext(null);
 
@@ -39,7 +40,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     try {
-      const response = await axios.post('http://localhost:5092/api/auth/login', {
+      const response = await axios.post(`${API_BASE_URL}/auth/login`, {
         username,
         password
       });
@@ -65,7 +66,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     try {
-      const response = await axios.post('http://localhost:5092/api/auth/register', {
+      const response = await axios.post(`${API_BASE_URL}/auth/register`, {
         username,
         password
       });

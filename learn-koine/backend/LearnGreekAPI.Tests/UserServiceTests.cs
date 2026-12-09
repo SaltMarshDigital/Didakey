@@ -1,7 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using LearnGreekAPI.Models;
+using LearnGreekAPI.Models.Data;
 using LearnGreekAPI.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +18,7 @@ public class UserServiceTests : IDisposable
 
     private readonly ServiceProvider _provider;
     private readonly UserService _service;
+    private readonly AppDbContext _context;
 
     public UserServiceTests()
     {
@@ -25,7 +30,8 @@ public class UserServiceTests : IDisposable
             .AddDbContext<AppDbContext>(o => o.UseInMemoryDatabase(Guid.NewGuid().ToString()))
             .BuildServiceProvider();
 
-        _service = new UserService(configuration, _provider.GetRequiredService<AppDbContext>());
+        _context = _provider.GetRequiredService<AppDbContext>();
+        _service = new UserService(configuration, _context, new PasswordHasher<User>());
     }
 
     public void Dispose() => _provider.Dispose();
@@ -56,6 +62,31 @@ public class UserServiceTests : IDisposable
 
         Assert.True(await _service.ValidatePassword(user, "correct horse"));
         Assert.False(await _service.ValidatePassword(user, "wrong horse"));
+    }
+
+    [Fact]
+    public async Task Same_password_gets_a_different_hash_per_user()
+    {
+        var first = await _service.CreateUser("zach", "correct horse");
+        var second = await _service.CreateUser("bryan", "correct horse");
+
+        Assert.NotEqual(first.PasswordHash, second.PasswordHash);
+    }
+
+    [Fact]
+    public async Task Legacy_sha256_hash_is_accepted_once_and_upgraded()
+    {
+        var legacyHash = Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes("correct horse")));
+        var user = new User { Id = Guid.NewGuid(), Username = "old-timer", PasswordHash = legacyHash };
+        _context.Users.Add(user);
+        await _context.SaveChangesAsync();
+
+        Assert.False(await _service.ValidatePassword(user, "wrong horse"));
+        Assert.Equal(legacyHash, user.PasswordHash);
+
+        Assert.True(await _service.ValidatePassword(user, "correct horse"));
+        Assert.NotEqual(legacyHash, user.PasswordHash);
+        Assert.True(await _service.ValidatePassword(user, "correct horse"));
     }
 
     [Fact]

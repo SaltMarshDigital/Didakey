@@ -9,6 +9,7 @@ import ErrorPage from "./error-page";
 import Loading from "./Loading";
 import { AuthProvider } from "./AuthContext";
 import ProtectedRoute from "./ProtectedRoute";
+import { loadAds } from "./ads";
 
 const Verse = lazy(() => import("./ParsingPractice/Verse.jsx"));
 const Vocabulary = lazy(() => import("./Vocabulary/Vocabulary.jsx"));
@@ -68,6 +69,8 @@ const router = createBrowserRouter([
     errorElement: <ErrorPage />,
   },
 ]);
+loadAds();
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>

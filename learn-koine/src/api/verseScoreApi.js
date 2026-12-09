@@ -1,6 +1,5 @@
 import { AUTH_ENABLED } from '../authConfig';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5092/api';
+import { API_BASE_URL } from './config';
 
 const ensureApiEnabled = () => {
   if (!AUTH_ENABLED) {
@@ -32,7 +31,7 @@ export const verseScoreApi = {
 
   async getScore(verseReference) {
     ensureApiEnabled();
-    const response = await fetch(`${API_BASE_URL}/VerseScores/${verseReference}`, {
+    const response = await fetch(`${API_BASE_URL}/VerseScores/${encodeURIComponent(verseReference)}`, {
       headers: getAuthHeaders(),
     });
     
@@ -69,7 +68,7 @@ export const verseScoreApi = {
     if (!AUTH_ENABLED) return true;
 
     try {
-      const response = await fetch(`${API_BASE_URL}/VerseScores/${verseReference}`, {
+      const response = await fetch(`${API_BASE_URL}/VerseScores/${encodeURIComponent(verseReference)}`, {
         method: 'DELETE',
         headers: getAuthHeaders(),
       });
