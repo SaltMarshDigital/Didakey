@@ -61,7 +61,7 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 | C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | ✅ | [Design document](learn-koine/docs/design/content-schema.md), PR #9. Decisions recorded below |
 | C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | ✅ | PRs #12 (tables), #13 (seed inputs in [`content-seed/`](content-seed/README.md)), #15 (`--seed-content` command). Staging still has to be seeded once by hand: see [deploy guide](learn-koine/docs/deploy.md#seeding-content) |
 | C3 | Read API for verses, word parsing, lexicon and vocabulary | 🚧 | [Implementation design](learn-koine/docs/design/content-api.md), PR #14. C3.1 (foundation, `content/version`, `books`) ✅ PR #16. C3.2 (verses) and C3.3 (word lists) ✅ PR #17, which unblocks C4. Built in slices C3.1 to C3.6 for the website (C3.1 to C3.3 unblock C4), then C3.7 to C3.10 for native apps and MCP |
-| C4 | Parsing Practice reads from the API | 📋 | Needs C3 |
+| C4 | Parsing Practice reads from the API | ✅ | PR #18. Must not reach production until production has an API (R). The grids still read `legacyParse`; moving them to the structured fields is a follow-up before C7 |
 | C5 | Vocabulary reads from the API | 📋 | Needs C3 |
 | C6 | Verb Practice reads from the API | 📋 | Needs C3 |
 | C7 | Remove the bundled data files and confirm the smaller bundle | 📋 | Needs C4 to C6 and C9 |
@@ -76,12 +76,12 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 - **All content moves now, grammar reference data included:** verses, word parsing, lexicon, vocabulary lists, and the articles, pronouns, prepositions, conjunctions, adverbs and paradigms.
 - **The text is seeded from the newer edition in `SR-usfm/`** (decided after the design). It changes 213 words in 201 verses compared with what the site shows today; verse references and saved scores are unaffected.
 - **Answers are graded against each word's parsing in its verse** for nouns, adjectives, pronouns and verbs (decided after the design). Articles stay lenient: any case the form can have is accepted.
+- **The vocative marker is a clickable case choice** in the Parsing Practice grids, so a word that is vocative in its verse can be scored (decided with the API design, built in C4).
 - **No offline requirement for the website.** Responses carry a content version so clients can cache and refresh. That leaves room for offline study in the native apps (N) without redesigning the API.
 
 **Open decisions**
 
 - Who may correct content, and whether a correction is reviewed before learners see it (C8).
-- Vocative words in Parsing Practice: with in-context grading a vocative is graded as vocative, but the grids give the vocative marker no click handler. The API design recommends making it a clickable case choice in C4.
 - Confirm the license and required attribution of the glosses (the README credits the OpenGNT lexicons) before the content API is public. Does not block building it.
 
 ### N. Native iOS and Android apps
