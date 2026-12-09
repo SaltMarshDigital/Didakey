@@ -28,7 +28,6 @@ import AdverbGrid from "./AdverbGrid.jsx";
 import ParticleGrid from "./ParticleGrid.jsx";
 import { setVerbType } from "../features/verbSlice";
 import HelpTool from "../HelpTool.jsx";
-import { scoreVerse } from "../utils";
 import ScoreBoard from "./ScoreBoard.jsx";
 import ToolkitPopup from "./ToolkitPopup.jsx";
 import { useAuth } from "../AuthContext.jsx";
@@ -310,8 +309,6 @@ const Verse = () => {
   //   () => filterTodos(todos, tab),
   //   [todos, tab]
   // );
-
-  let scoreMax = scoreVerse(verseArray);
 
   //close drop down menues on off-click
   useEffect(() => {

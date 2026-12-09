@@ -44,7 +44,7 @@ Getting the project ready for ongoing development.
 | F5 | Automatic deploy to the staging site | ✅ | PR #3 |
 | F6 | Branch protection on `master` | ✅ | Pull request and passing CI required |
 | F7 | This master plan | ✅ | |
-| F8 | Clear the 38 lint warnings in existing code | 📋 | Mostly unused variables |
+| F8 | Clear the 38 lint warnings in existing code | ✅ | PR #5. Lint now fails on any warning |
 | F9 | Unique usernames enforced by the database | ✅ | PR #7. Unique ignoring case and surrounding spaces |
 | F10 | Bring older docs in line with the code | 📋 | `SETUP_GUIDE.md` and `docs/app-map.md` describe earlier behavior |
 | F11 | Choose a license for the repository | 📋 | None today, and the repository is public |
@@ -56,21 +56,27 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
-| C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists) | 📋 | Settle the open decisions below first |
-| C2 | Import pipeline from the source files (`SR-usfm/`, lexicon) into the database, repeatable | 📋 | Needs C1 |
+| C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | 📋 | Decisions below are settled |
+| C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | 📋 | Needs C1 |
 | C3 | Read API for verses, word parsing, lexicon and vocabulary | 📋 | Needs C1 |
 | C4 | Parsing Practice reads from the API | 📋 | Needs C3 |
 | C5 | Vocabulary reads from the API | 📋 | Needs C3 |
 | C6 | Verb Practice reads from the API | 📋 | Needs C3 |
-| C7 | Remove the bundled data files and confirm the smaller bundle | 📋 | Needs C4 to C6 |
-| C8 | A way to correct content without a code release | 💡 | Editing workflow and review not decided |
+| C7 | Remove the bundled data files and confirm the smaller bundle | 📋 | Needs C4 to C6 and C9 |
+| C8 | A way to correct content without a code release, with edit history that keeps the original value | 📋 | Who may edit, and review before publishing, not decided |
+| C9 | Grammar reference data (articles, pronouns, prepositions, conjunctions, adverbs, paradigms) served from the API and used by the practice grids | 📋 | Needs C3 |
+| C10 | Content versioning so clients can cache and know when to refresh | 📋 | Part of the C3 API design |
+
+**Decisions (2026-12-09)**
+
+- **Guest mode stays, and guests get content from the API.** Guest means "no account", not "no server". Content endpoints are public and read-only. There is no bundled fallback. Production therefore needs the API before this workstream ships there (R1).
+- **The database is the source of truth.** The source files seed it and stay in the repository as the record of where the text came from. Corrections are made in the database and keep an edit history, so the original value is never lost.
+- **All content moves now, grammar reference data included:** verses, word parsing, lexicon, vocabulary lists, and the articles, pronouns, prepositions, conjunctions, adverbs and paradigms.
+- **No offline requirement for the website.** Responses carry a content version so clients can cache and refresh. That leaves room for offline study in the native apps (N) without redesigning the API.
 
 **Open decisions**
 
-- Does guest mode keep working without the API? Production is frontend-only today, so moving content behind the API changes what production needs to run.
-- Caching and offline behavior: how much content the client keeps, and what happens when the API is unreachable. The native apps (N) care about this too.
-- Is the database the source of truth, or is it rebuilt from the source files on each import? This decides how corrections (C8) work.
-- Does grammar reference data (articles, pronouns, prepositions, paradigms) move as well, or stay in code for now?
+- Who may correct content, and whether a correction is reviewed before learners see it (C8).
 
 ### N. Native iOS and Android apps
 
@@ -137,7 +143,7 @@ Taking what is on staging to real users.
 
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
-| R1 | Decide where production runs once it needs the API | 📋 | Netlify serves only the frontend today |
+| R1 | Decide where production runs once it needs the API | 📋 | Netlify serves only the frontend today. Must be settled before workstream C reaches production |
 | R2 | Production database with backups | 📋 | Needs R1 |
 | R3 | Point `didakey.net` at the full stack and turn accounts on | 📋 | Needs R1, R2 and A3 |
 | R4 | Keep ads working on production | 📋 | Netlify must set `VITE_ADSENSE_CLIENT` |

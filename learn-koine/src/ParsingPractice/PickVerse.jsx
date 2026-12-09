@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./PickVerse.css";
 import { organizeText } from "../features/verseSlice";
 import { greekText } from "../greek_text/greekText";

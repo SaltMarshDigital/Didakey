@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { wordUsages } from "./greek_text/greekLexiconObject";
 
 const vocabularyHelp = (
   <div>
@@ -928,102 +927,6 @@ const Paradigms = ({ tense }) => {
       </table>
     </div>
   );
-};
-
-const getVerbParadigmVoice = (voice, tense, mood) => {
-  const normalizedVoice = voice.toLowerCase();
-  const hasMiddle = normalizedVoice.includes("middle");
-  const hasPassive = normalizedVoice.includes("passive");
-
-  if (normalizedVoice.includes("deponent")) {
-    if (hasMiddle && hasPassive) return "Deponent (Middle/Passive)";
-    if (hasMiddle) return "Deponent (Middle)";
-    if (hasPassive) return "Deponent (Passive)";
-    return "Deponent";
-  }
-  const middleAndPassiveShareForms =
-    (tense === "present" && ["indicative", "subjunctive", "imperative"].includes(mood)) ||
-    (tense === "imperfect" && mood === "indicative") ||
-    (tense === "perfect" && ["indicative", "imperative"].includes(mood)) ||
-    (tense === "pluperfect" && mood === "indicative");
-  if (
-    middleAndPassiveShareForms &&
-    (normalizedVoice === "middle" || normalizedVoice === "passive")
-  ) {
-    return "Middle/Passive";
-  }
-  if (hasMiddle && hasPassive) return "Middle/Passive";
-  return voice.charAt(0).toUpperCase() + voice.slice(1);
-};
-
-const normalizeGreekCharacter = (character) =>
-  character.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-
-const renderGeneratedVerbForm = (word, paradigm, exampleForms) => {
-  if (!word) return <p>—</p>;
-
-  const characters = Array.from(word);
-  const otherForms = Array.from(exampleForms.values()).map((form) => Array.from(form));
-  let sharedStemLength = 0;
-  while (
-    otherForms.length &&
-    otherForms.every(
-      (form) =>
-        form.length > sharedStemLength &&
-        normalizeGreekCharacter(form[sharedStemLength]) ===
-        normalizeGreekCharacter(characters[sharedStemLength])
-    )
-  ) {
-    sharedStemLength += 1;
-  }
-
-  const suffixStart =
-    sharedStemLength > 0 && sharedStemLength < characters.length
-      ? sharedStemLength
-      : Math.max(characters.length - 1, 0);
-  const baseTense = paradigm.tense.replace(/^2nd /, "");
-  const hasAugment =
-    paradigm.mood === "indicative" &&
-    ["aorist", "imperfect", "pluperfect"].includes(baseTense) &&
-    ["ἐ", "ἔ", "ἠ", "ἤ", "ἦ"].includes(characters[0]);
-  const augmentLength = hasAugment ? 1 : 0;
-  const reduplicationStart = hasAugment ? 1 : 0;
-  const first = normalizeGreekCharacter(characters[reduplicationStart] || "");
-  const second = normalizeGreekCharacter(characters[reduplicationStart + 1] || "");
-  const repeated = normalizeGreekCharacter(characters[reduplicationStart + 2] || "");
-  const hasReduplication =
-    ["perfect", "pluperfect"].includes(baseTense) &&
-    /^[βγδζθκλμπρστφχ]$/.test(first) &&
-    /^[αεηιουω]$/.test(second) &&
-    first === repeated &&
-    reduplicationStart + 2 <= suffixStart;
-  const reduplicationEnd = hasReduplication ? reduplicationStart + 2 : 0;
-  const segments = [];
-
-  if (augmentLength) {
-    segments.push(<i key="augment" style={augmentStyle}>{characters.slice(0, augmentLength).join("")}</i>);
-  }
-  if (hasReduplication) {
-    segments.push(
-      <i key="reduplication" style={reduplicationStyle}>
-        {characters.slice(reduplicationStart, reduplicationEnd).join("")}
-      </i>
-    );
-  }
-
-  const rootStart = Math.max(augmentLength, reduplicationEnd);
-  if (suffixStart > rootStart) {
-    segments.push(<span key="root">{characters.slice(rootStart, suffixStart).join("")}</span>);
-  }
-  if (suffixStart < characters.length) {
-    segments.push(
-      <b key="ending" style={endingStyle}>
-        {characters.slice(suffixStart).join("")}
-      </b>
-    );
-  }
-
-  return <p>{segments}</p>;
 };
 
 const HelpTool = ({ pageName, className = "" }) => {

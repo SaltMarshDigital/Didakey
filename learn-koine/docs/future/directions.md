@@ -26,7 +26,7 @@ Production (didakey.net) runs in guest mode, with progress and preferences store
 
 ## Move learning content to data storage
 
-**Status:** Agreed direction and the next workstream; schema and migration approach are not yet defined. Tracked as workstream C in the [master plan](../../../PLAN.md).
+**Status:** Agreed direction and the next workstream. The main decisions (database as source of truth, guests served by the API, grammar reference data included, versioned responses for caching) are recorded under workstream C in the [master plan](../../../PLAN.md); the schema itself is not yet designed.
 
 The app should become more data driven so updates to learning content do not require a code release.
 

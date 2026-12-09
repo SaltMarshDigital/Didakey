@@ -28,7 +28,6 @@ const VerbGrid = ({
   wordParsingState,
   setWordParsingState,
   autoAdvance: autoAdvanceProp,
-  setAutoAdvance: setAutoAdvanceProp,
   enableDeponentVerbs = true,
 }) => {
   const [checkParse, setCheckParse] = useState(
@@ -39,13 +38,13 @@ const VerbGrid = ({
   const [isParticiple, setIsParticiple] = useState(false);
   const [isInfinitive, setIsInfinitive] = useState(false);
 
-  const [verbTypeChosen, setVerbTypeChosen] = useState(false);
+  const [, setVerbTypeChosen] = useState(false);
 
   const [imperfectPerson, setImperfectPerson] = useState("");
   const [imperfectNumber, setImperfectNumber] = useState("");
 
   const [gridState, setGridState] = useState({});
-  const [localAutoAdvance, setLocalAutoAdvance] = useState(true);
+  const [localAutoAdvance] = useState(true);
   const autoAdvance = autoAdvanceProp ?? localAutoAdvance;
 
   const verbType = useSelector(selectVerbSlice);

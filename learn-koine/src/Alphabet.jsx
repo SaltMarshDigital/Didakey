@@ -16,7 +16,7 @@ const Alphabet = () => {
   const fieldRef = useRef();
   const [fieldWidth, setFieldWidth] = useState(0);
   const [targetLetter, setTargetLetter] = useState("");
-  const [letterIndex, setLetterIndex] = useState(0);
+  const [letterIndex] = useState(0);
   const [shorterArray, setShorterArray] = useState([]);
 
   useEffect(() => {
@@ -154,6 +154,9 @@ const Letter = ({ fieldWidth, shorterArray }) => {
         clearTimeout(animationTimeout);
       }
     };
+    // generateRandomValues and randomTime change on every animation cycle; adding them would
+    // restart this effect each cycle, so they are left out to keep the animation timing unchanged.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [makeRandomLetter, fieldWidth]);
 
   return (

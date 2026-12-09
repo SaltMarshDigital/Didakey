@@ -39,10 +39,10 @@ const wordSlice = createSlice({
         state.parse.person = "";
       }
     },
-    checkWordSlice: (state, action) => {
+    checkWordSlice: (state) => {
       console.log(state.word.word);
     },
-    clearWord: (state, action) => {
+    clearWord: (state) => {
       state.word = null;
       state.partOfSpeech = null;
       state.parse = "";
