@@ -6,15 +6,15 @@ students become better translators by practicing parsing verses and identifying 
 ## Tech Stack
 
 - **Frontend**: React with Vite, React Router, Redux Toolkit
-- **Backend**: .NET 8 Web API with JWT authentication
+- **Backend**: .NET 10 Web API with JWT authentication
 - **Hosting**: Netlify (frontend)
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js and npm
-- .NET 8 SDK (installed automatically during setup)
+- Node.js 24 (see `.nvmrc`) and npm
+- .NET 10 SDK
 
 ### Running the Application
 
@@ -34,7 +34,7 @@ export PATH="$HOME/.dotnet:$PATH"
 dotnet run
 ```
 
-The backend will run on `http://localhost:5000`
+The backend will run on `http://localhost:5092`
 
 #### 3. Start the Frontend
 
@@ -52,12 +52,24 @@ The application now includes user authentication:
 - The home page ("/") is public and accessible to everyone
 - All other routes (vocabulary, parsing, verbs, about) require login
 - Users can register or login from the login page
-- User data is stored in-memory (resets when backend restarts)
+- User and score data are stored in PostgreSQL
+- Authentication is off by default; set `VITE_AUTH_ENABLED=true` to turn it on (see `.env.example`)
 
 ### API Endpoints
 
 - `POST /api/auth/register` - Register a new user
 - `POST /api/auth/login` - Login with username and password
+
+## Checks
+
+Run these before opening a pull request; CI runs the same ones.
+
+```bash
+npm run lint      # ESLint
+npm test          # Vitest (frontend unit tests)
+npm run build     # production build
+dotnet test learn-koine.sln   # backend tests
+```
 
 ## Project Structure
 
