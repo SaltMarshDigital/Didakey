@@ -59,7 +59,7 @@ Move the Greek text, lexicon and vocabulary out of the frontend bundle and into 
 | ID | Item | Status | Notes |
 | --- | --- | --- | --- |
 | C1 | Design the content schema (books, verses, words and their parsing, lexicon entries, vocabulary lists, grammar reference data) and the read API shape | ✅ | [Design document](learn-koine/docs/design/content-schema.md), PR #9. Decisions recorded below |
-| C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | 🚧 | Three parts: content tables and migration ✅ PR #12; seed inputs exported from the bundled files ✅ PR #13 ([`content-seed/`](content-seed/README.md)); the seed command itself |
+| C2 | Seed command that fills an empty database from the source files (`SR-usfm/`, lexicon, grammar data), used for first load, local development and CI | ✅ | PRs #12 (tables), #13 (seed inputs in [`content-seed/`](content-seed/README.md)), #15 (`--seed-content` command). Staging still has to be seeded once by hand: see [deploy guide](learn-koine/docs/deploy.md#seeding-content) |
 | C3 | Read API for verses, word parsing, lexicon and vocabulary | 🚧 | [Implementation design](learn-koine/docs/design/content-api.md), PR #14. Built in slices C3.1 to C3.6 for the website (C3.1 to C3.3 unblock C4), then C3.7 to C3.10 for native apps and MCP |
 | C4 | Parsing Practice reads from the API | 📋 | Needs C3 |
 | C5 | Vocabulary reads from the API | 📋 | Needs C3 |
