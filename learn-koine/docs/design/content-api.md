@@ -149,8 +149,23 @@ Acceptance:
 
 - Acceptance:
   - [ ] `GET /api/v1/grammar/word-lists` lists the 6 lists with `itemCount`.
-  - [ ] `GET /api/v1/grammar/word-lists/prepositions` returns all 103 items in `SortOrder` with `gloss`; `pronouns` items carry a `parsing` object; `articles` items carry `data` as a JSON object (not a string).
+  - [ ] `GET /api/v1/grammar/word-lists/prepositions` returns all 80 items in `SortOrder` with `gloss` (103 before the seed merged duplicates by match key; lists: articles 25, pronouns 317, prepositions 80, conjunctions 74, adverbs 251, interjections 7, 754 items in all); `pronouns` items carry a `parsing` object; `articles` items carry `data` as a JSON object (not a string).
   - [ ] Unknown id → 404 `word-list-not-found`. `ETag` uses the `grammar` area.
+
+#### C3.3 as built
+
+`GrammarController` (`api/v1/grammar`, so C3.6 adds paradigms beside it), `WordListQueries` in `Content/Queries/`, `GrammarDtos.cs`, and `ParsingDto.cs` (the 4.3 `Parsing` shape; C3.2 reuses it). Tests: `ContentApiWordListTests`. Divergences and precisions:
+
+| # | Design said | As built | Why |
+| --- | --- | --- | --- |
+| 1 | 103 prepositions; largest list 371 items | 80 prepositions; `pronouns` is the largest list with 317 items; 754 items in 6 lists | The seed merged items whose match keys collide (capitalised duplicates). Numbers above corrected. |
+| 2 | `id` not matching `^[a-z-]{1,40}$` → 400 | 400 `invalid-parameter` with `errors.id` | Same slug as every other bad parameter. |
+| 3 | 404 `word-list-not-found` | Also carries an `id` extension member | Like `reference` on the verse errors. |
+| 4 | `word-lists/{id}`: 2 queries | 2 commands, 1 when the list does not exist; `itemCount` is the number of items returned (no count query) | |
+| 5 | `data` for articles | `data` is passed through for every item that has it: articles (`case`/`number`/`gender`), adverbs and interjections (`{"GN": "G55"}`, the source's Strong's number) | It is what the table holds; prepositions, conjunctions and pronouns have none. |
+| 6 | Items in `SortOrder` | `SortOrder`, then `Id` | `SortOrder` has gaps (positions in the source files before merging) but no ties; the tie-break keeps the order total anyway. |
+| 7 | Fixed list order | A list not named in 4.6 would follow the six, by id | None exists today. |
+| 8 | `Parsing.cases`/`genders` | Serialised from `string[]?` | Projected straight from the `text[]` columns. |
 
 ### C3.4 Vocabulary
 
@@ -362,7 +377,7 @@ No parameters. Areas: `grammar`.
 {
   "contentVersion": 12,
   "wordLists": [
-    { "id": "prepositions", "name": "Prepositions", "description": "…", "purpose": "quiz-gloss", "itemCount": 103 }
+    { "id": "prepositions", "name": "Prepositions", "description": "…", "purpose": "quiz-gloss", "itemCount": 80 }
   ]
 }
 ```
@@ -371,12 +386,12 @@ Order: `articles`, `pronouns`, `prepositions`, `conjunctions`, `adverbs`, `inter
 
 ### 4.7 `GET /api/v1/grammar/word-lists/{id}` (C3.3)
 
-`id`: `^[a-z-]{1,40}$`, else 400. Areas: `grammar`. No paging (largest list is 371 items, about 10 KB compressed).
+`id`: `^[a-z-]{1,40}$`, else 400. Areas: `grammar`. No paging (largest list is `pronouns`, 317 items, about 120 KB, 20 KB with Brotli).
 
 ```json
 {
   "contentVersion": 12,
-  "wordList": { "id": "prepositions", "name": "Prepositions", "description": "…", "purpose": "quiz-gloss", "itemCount": 103 },
+  "wordList": { "id": "prepositions", "name": "Prepositions", "description": "…", "purpose": "quiz-gloss", "itemCount": 80 },
   "items": [
     { "id": 501, "text": "διʼ", "matchKey": "διʼ", "gloss": "through/because of", "parsing": null, "data": null }
   ]
@@ -891,7 +906,7 @@ Rules: every query projects straight to rows or DTOs; no `Include` graphs (they 
 | `verses/{ref}` | 3 (1 with `include=text`) | verse row by `Ref`; tokens ⋈ word forms ⋈ lemmas ⋈ parsings where `VerseId` ordered by `Position`; word-list items where `WordListId IN ('articles','prepositions','conjunctions') AND MatchKey = ANY(@keys)` (skipped when the verse has none) | `IX_Verses_Ref` (unique); `IX_Tokens_VerseId_Position` (unique); PKs of `WordForms`, `Lemmas`, `Parsings`; `IX_WordListItems_WordListId_MatchKey` (unique) | about 1–3 ms; about 17 rows (max about 80) |
 | `verses/random` | pick in memory + as above | | | as above |
 | `grammar/word-lists` | 1 | lists with correlated `count(*)` of items | `IX_WordListItems_WordListId_MatchKey` (leading column) | < 1 ms |
-| `grammar/word-lists/{id}` | 2 | list row; items left-join parsings, `ORDER BY SortOrder` | same | ≤ 371 rows, about 2 ms |
+| `grammar/word-lists/{id}` | 2 | list row; items left-join parsings, `ORDER BY SortOrder` | same | ≤ 317 rows, about 2 ms |
 | `vocabulary/decks` | 1 | decks with correlated `count(*)` of entries, `ORDER BY SortOrder` | PK `(DeckId, EntryId)` prefix | 30 rows, < 1 ms |
 | `vocabulary/decks/{id}/entries` | 2 | deck row; deck entries ⋈ vocabulary entries where `DeckId`, `ORDER BY SortOrder` | PK `(DeckId, EntryId)` prefix | ≤ 249 rows, about 2 ms |
 | `forms/random` | 3 (2 without `exclude`) | `count(*)` of word forms ⋈ parsings with filters; `count(*)` again with `Id <> ALL(@exclude)`; sample `ORDER BY random() LIMIT @count` projecting form, lemma, parsing | `IX_WordForms_ParsingId`, `IX_WordForms_LemmaId` (EF's FK indexes); `Parsings` is about 1,100 rows (a filter on it is a scan of nothing) | 3–15 ms over ≤ 10,000 verb forms |

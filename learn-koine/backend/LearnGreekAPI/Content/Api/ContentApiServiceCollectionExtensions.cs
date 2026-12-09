@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using LearnGreekAPI.Content.Queries;
 using LearnGreekAPI.Controllers.Content;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
@@ -64,6 +65,9 @@ public static class ContentApiServiceCollectionExtensions
         });
         services.Configure<BrotliCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
         services.Configure<GzipCompressionProviderOptions>(o => o.Level = CompressionLevel.Fastest);
+
+        // Query services (7.1), one per area.
+        services.AddScoped<WordListQueries>();
 
         return services;
     }
