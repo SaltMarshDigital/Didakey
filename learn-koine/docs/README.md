@@ -15,6 +15,10 @@ This documentation helps people and AI agents understand the app, find the code 
 - [Verb practice](pages/verb-practice.md) — verb selection, answer checking, and settings.
 - Alphabet learning code is present but hidden from the normal learner-facing navigation for now.
 
+## Designs
+
+- [Content schema and read API](design/content-schema.md) — how the Greek content moves into the database and is served by the API (plan item C1).
+
 ## Future plans
 
 - [Master plan](../../PLAN.md) — the tracker for every workstream: what is done, in progress and planned. New ideas and features are added there first.
