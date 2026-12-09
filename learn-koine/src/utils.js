@@ -67,30 +67,33 @@ function writeGuestHighScores(scores) {
   }
 }
 
+// Points per part of speech. A word earns every key found as a substring of
+// its parse description (case-sensitive), so participles and infinitives
+// also earn the Verb points.
+export const scoreDirectory = {
+  Adjective: 3,
+  Noun: 3,
+  "Relative pronoun": 3,
+  "Demonstrative pronoun": 3,
+  "Reciprocal pronoun": 3,
+  "Personal pronoun": 3,
+  "Correlative pronoun": 3,
+  Adverb: 1,
+  Particle: 1,
+  "definite article": 3,
+  Conjunction: 4,
+  Verb: 5,
+  Participle: 5,
+  Infinitive: 2,
+  Preposition: 4,
+};
+
 export function scoreVerse(arrayStrings) {
   const parsedWordObjects = arrayStrings.map((word) => {
     return parseWord(word.word);
   });
 
   let score = 0;
-  const scoreDirectory = {
-    Adjective: 3,
-    Noun: 3,
-    "Relative pronoun": 3,
-    "Demonstrative pronoun": 3,
-    "Reciprocal pronoun": 3,
-    "Personal pronoun": 3,
-    "Correlative pronoun": 3,
-    Adverb: 1,
-    Particle: 1,
-    "definite article": 3,
-    Conjuction: 4,
-    Verb: 5,
-    Participle: 5,
-    Infinitive: 2,
-    Preposition: 4,
-  };
-
   const scoreKeys = Object.keys(scoreDirectory);
   for (let i = 0; i < parsedWordObjects.length; i++) {
     let wordParse = parsedWordObjects[i].parse;
