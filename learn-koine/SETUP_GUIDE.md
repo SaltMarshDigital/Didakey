@@ -2,7 +2,7 @@
 
 ## What Was Created
 
-### Backend (.NET 8 Web API)
+### Backend (.NET 10 Web API)
 
 **Location**: `backend/LearnGreekAPI/`
 
@@ -73,7 +73,7 @@ export PATH="$HOME/.dotnet:$PATH"
 dotnet run
 ```
 
-Backend runs on: `http://localhost:5000`
+Backend runs on: `http://localhost:5092`
 
 ### Terminal 2 - Frontend:
 ```bash

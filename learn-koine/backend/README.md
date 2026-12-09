@@ -1,6 +1,6 @@
 # LearnGreekAPI Backend
 
-This is the .NET 8 Web API backend for the Learn Greek application. It provides JWT-based authentication for user login and registration.
+This is the .NET 10 Web API backend for the Learn Greek application. It provides JWT-based authentication for user login and registration.
 
 ## Features
 
@@ -11,7 +11,7 @@ This is the .NET 8 Web API backend for the Learn Greek application. It provides 
 
 ## Prerequisites
 
-- .NET 8 SDK installed (or use the installed version in `~/.dotnet`)
+- .NET 10 SDK installed (or use the installed version in `~/.dotnet`)
 
 ## Running the Backend
 
@@ -26,7 +26,7 @@ export PATH="$HOME/.dotnet:$PATH"
 dotnet run
 ```
 
-The API will start on `http://localhost:5000`
+The API will start on `http://localhost:5092`
 
 ## API Endpoints
 

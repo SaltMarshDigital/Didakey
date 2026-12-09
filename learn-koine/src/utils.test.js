@@ -1,0 +1,69 @@
+import {
+  getOrSetHighScore,
+  removeHighscore,
+  scoreVerse,
+  scoringFunction,
+  setNewHighScore,
+} from "./utils";
+
+// Auth is off by default, so these exercise the guest (localStorage) path.
+
+describe("scoreVerse", () => {
+  it("scores nothing for an empty verse or unknown words", () => {
+    expect(scoreVerse([])).toBe(0);
+    expect(scoreVerse([{ word: "notgreek" }])).toBe(0);
+  });
+
+  it("adds the worth of each part of speech", () => {
+    const article = scoreVerse([{ word: "τοῦ" }]);
+    const noun = scoreVerse([{ word: "λόγος" }]);
+    expect(article).toBeGreaterThan(0);
+    expect(noun).toBeGreaterThan(0);
+    expect(scoreVerse([{ word: "τοῦ" }, { word: "λόγος" }])).toBe(
+      article + noun,
+    );
+  });
+});
+
+describe("guest high scores", () => {
+  it("defaults to 0", async () => {
+    expect(await getOrSetHighScore("John 1:1")).toBe(0);
+  });
+
+  it("only replaces a score with a higher one", async () => {
+    await setNewHighScore("John 1:1", 10);
+    await setNewHighScore("John 1:1", 4);
+    expect(await getOrSetHighScore("John 1:1")).toBe(10);
+    await setNewHighScore("John 1:1", 12);
+    expect(await getOrSetHighScore("John 1:1")).toBe(12);
+  });
+
+  it("removes a score without touching others", async () => {
+    await setNewHighScore("John 1:1", 10);
+    await setNewHighScore("John 1:2", 7);
+    await removeHighscore("John 1:1");
+    expect(await getOrSetHighScore("John 1:1")).toBe(0);
+    expect(await getOrSetHighScore("John 1:2")).toBe(7);
+  });
+
+  it("survives corrupted storage", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    localStorage.setItem("didakey.guestHighScores", "{not json");
+    expect(await getOrSetHighScore("John 1:1")).toBe(0);
+    vi.restoreAllMocks();
+  });
+});
+
+describe("scoringFunction", () => {
+  const score = { currentScore: 10, correctWorth: 3, wrongWorth: 2 };
+
+  it("adds for a correct choice and records the high score", async () => {
+    expect(await scoringFunction(score, "correct", "John 1:1")).toBe(13);
+    expect(await getOrSetHighScore("John 1:1")).toBe(13);
+  });
+
+  it("subtracts for a wrong choice", async () => {
+    expect(await scoringFunction(score, "wrong", "John 1:1")).toBe(8);
+    expect(await getOrSetHighScore("John 1:1")).toBe(0);
+  });
+});

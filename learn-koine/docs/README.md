@@ -27,6 +27,7 @@ This documentation helps people and AI agents understand the app, find the code 
 - [Setup guide](../SETUP_GUIDE.md) — existing setup and authentication notes. Verify details against the current code before relying on them.
 - [Verse score migration notes](../VERSE_SCORE_MIGRATION.md) — historical implementation and migration details for verse scores.
 - [Backend README](../backend/README.md) — backend-specific information.
+- [Debugging in Neovim](debugging-neovim.md) — full-stack debugging notes for LazyVim with nvim-dap.
 
 ## Keeping these guides useful
 
