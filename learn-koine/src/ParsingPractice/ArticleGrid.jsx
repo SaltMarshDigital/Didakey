@@ -11,6 +11,11 @@ import {
   setCurrentScore,
 } from "../features/scoreSlice";
 import { scoringFunction } from "../utils";
+import {
+  hasPersonAttribute as parseHasPerson,
+  isCaseGridChoiceCorrect,
+  isVocativeOnly,
+} from "./gradeAnswers";
 
 export const ArticleGrid = ({
   articleGrid,
@@ -34,22 +39,16 @@ export const ArticleGrid = ({
     }
   }, [dispatch, currentWordIndex, wordParsingState, setArticleGrid]);
 
-  let isVocative;
-
-  if (parse.includes("Vocative") && !parse.includes("nominative")) {
-    isVocative = true;
-  }
+  // The article grid is lenient because an article's `parse` (its
+  // `legacyParse`) lists every case, number and gender the form can have.
+  const isVocative = isVocativeOnly(parse);
 
   let masculineOrFirst = articleGrid.masculine;
   let feminineOrSecond = articleGrid.feminine;
   let neutereOrThird = articleGrid.neuter;
   let hasPersonAttribute = false;
 
-  if (
-    parse.includes("first") ||
-    parse.includes("second") ||
-    parse.includes("third")
-  ) {
+  if (parseHasPerson(parse)) {
     masculineOrFirst = articleGrid.first;
     feminineOrSecond = articleGrid.second;
     neutereOrThird = articleGrid.third;
@@ -71,7 +70,7 @@ export const ArticleGrid = ({
     
     let newArticleGrid;
     
-    if (wordCase.includes(target)) {
+    if (isCaseGridChoiceCorrect(wordCase, target)) {
       dispatch(increaseCorrect());
       const newScore = await scoringFunction(scoreObject, "correct", verseReference);
       dispatch(setCurrentScore(newScore));
@@ -102,7 +101,19 @@ export const ArticleGrid = ({
       <div className="cases">
         {isVocative && (
           <div className="vocative-container">
-            <div className={"case-option vocative"}>vocative</div>
+            <div
+              className={
+                "case-option vocative choice" +
+                (articleGrid.vocative === "-correct"
+                  ? " correct"
+                  : articleGrid.vocative === "-wrong"
+                    ? " wrong"
+                    : "")
+              }
+              onClick={(e) => checkCase(e)}
+            >
+              vocative
+            </div>
           </div>
         )}
         <div

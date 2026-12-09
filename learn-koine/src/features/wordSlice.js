@@ -1,14 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { greekArticles } from "../greek_text/greekArticles";
-import { wordUsages } from "../greek_text/greekLexiconObject";
-
-export const checkIfArticle = (word) => {
-  if (word in greekArticles) {
-    return true;
-  } else {
-    return false;
-  }
-};
+import { partOfSpeechFromParse } from "../ParsingPractice/legacyWord";
 
 const wordSlice = createSlice({
   name: "word",
@@ -18,26 +9,25 @@ const wordSlice = createSlice({
     parse: "",
     gNum: "",
     gloss: "",
+    quizGloss: null,
+    acceptedParsing: null,
     currentWordIndex: null,
   },
   reducers: {
+    // Payload: a word from `toLegacyWord` (Parsing Practice) or from the
+    // bundled lexicon (Verb Practice: `{ word, parse }`). The part of speech
+    // comes from the payload, or else from its parse string; nothing is looked
+    // up in bundled content.
     setWord: (state, action) => {
-      const { word, parse, gNum, gloss } = action.payload;
+      const { word, parse, gNum, gloss, partOfSpeech, quizGloss, acceptedParsing } =
+        action.payload;
       state.word = word;
-      state.parse = parse;
+      state.parse = parse ?? "";
       state.gNum = gNum;
       state.gloss = gloss;
-      let splitParseOnOR = wordUsages[word].parse.split("｜");
-      let splitOnComma = splitParseOnOR[1].split(", ");
-      state.partOfSpeech = splitOnComma[0];
-    },
-    isArticle: (state, action) => {
-      if (checkIfArticle(action.payload)) {
-        state.word = action.payload;
-        state.partOfSpeech = "definite article";
-        state.parse = greekArticles[action.payload];
-        state.parse.person = "";
-      }
+      state.partOfSpeech = partOfSpeech || partOfSpeechFromParse(parse);
+      state.quizGloss = quizGloss ?? null;
+      state.acceptedParsing = acceptedParsing ?? null;
     },
     checkWordSlice: (state) => {
       console.log(state.word.word);
@@ -48,6 +38,8 @@ const wordSlice = createSlice({
       state.parse = "";
       state.gNum = "";
       state.gloss = "";
+      state.quizGloss = null;
+      state.acceptedParsing = null;
       state.currentWordIndex = null;
     },
     setCurrentWordIndex: (state, action) => {
@@ -56,7 +48,7 @@ const wordSlice = createSlice({
   },
 });
 
-export const { isArticle, checkWordSlice, clearWord, setWord, setCurrentWordIndex } =
+export const { checkWordSlice, clearWord, setWord, setCurrentWordIndex } =
   wordSlice.actions;
 
 export const selectWordSlice = (state) => state.word; //returns an object {word: της, partOfSpeech: "article", gloss: "the"}

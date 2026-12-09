@@ -7,7 +7,7 @@ students become better translators by practicing parsing verses and identifying 
 
 - **Frontend**: React with Vite, React Router, Redux Toolkit
 - **Backend**: .NET 10 Web API with JWT authentication and PostgreSQL (EF Core)
-- **Hosting**: production at <https://www.didakey.net> on Netlify (frontend only, guest mode); staging at <https://didakey.droplet.smdhub.ws> (full stack, sign-in on), deployed on every merge to `master`. See [Deploying](docs/deploy.md).
+- **Hosting**: production at <https://www.didakey.net> on Netlify (frontend only, guest mode); staging at <https://didakey.droplet.smdhub.ws> (full stack, sign-in on), deployed on every merge to `master`. See [Deploying](docs/deploy.md). Since plan item C4, Parsing Practice needs the content API, so this frontend must not be deployed to production while production has no API.
 
 ## Getting Started
 
@@ -26,7 +26,7 @@ npm install
 
 #### 2. Start the Backend API
 
-The backend is only needed with sign-in turned on (see Authentication below). It needs PostgreSQL, a connection string and a JWT key; see [Configuration](backend/README.md#configuration). Open a terminal and run:
+Parsing Practice needs the backend: it reads the Greek text and parsings from the content API (`/api/v1`), so the database must be migrated and seeded first (see [Seeding Greek content](backend/README.md#seeding-greek-content)). Sign-in also needs it (see Authentication below). It needs PostgreSQL, a connection string and a JWT key; see [Configuration](backend/README.md#configuration). Open a terminal and run:
 
 ```bash
 cd backend/LearnGreekAPI
@@ -68,7 +68,7 @@ See the [authentication setup guide](SETUP_GUIDE.md) for details.
 - `POST /api/auth/login` - Login with username and password
 - `GET`, `POST /api/VerseScores` and `GET`, `DELETE /api/VerseScores/{verseReference}` - the signed-in user's verse high scores
 - `GET /api/health` - health check
-- `GET /api/v1/content/version`, `GET /api/v1/books` - public read-only Greek content (plan item C3, more endpoints to come)
+- `GET /api/v1/content/version`, `GET /api/v1/books`, `GET /api/v1/verses/{ref}`, `GET /api/v1/verses/random`, `GET /api/v1/grammar/word-lists[/{id}]` - public read-only Greek content (plan item C3). Parsing Practice reads all its content from these (plan item C4); Vocabulary and Verb Practice still use the bundled files in `src/greek_text/` until C5 and C6.
 
 Details are in the [backend README](backend/README.md#api-endpoints).
 

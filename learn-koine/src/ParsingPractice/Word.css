@@ -197,3 +197,9 @@
     margin-left: 0.1em;
   }
 }
+
+/* The vocative marker is a case choice when the word is vocative in context. */
+.cases .vocative.choice:hover,
+.vocative-participle:hover {
+  cursor: pointer;
+}

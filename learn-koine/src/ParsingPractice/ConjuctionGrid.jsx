@@ -1,9 +1,10 @@
 import "./Word.css";
-import { randomChoicesSelection } from "../greek_text/parseLexicon";
+import { randomChoicesSelection } from "../quizChoices";
 import { selectWordSlice, selectCurrentWordIndex } from "../features/wordSlice";
 import { useSelector, useDispatch } from "react-redux";
 import { useEffect, useMemo, useState } from "react";
-import { greekConjunctions } from "../greek_text/greekConjunctions";
+import { useWordListGlosses } from "./useWordListGlosses";
+import { isConjunctionWord, isQuizChoiceCorrect } from "./gradeAnswers";
 import {
   selectScoreSlice,
   setCorrectWorth,
@@ -22,16 +23,17 @@ const ConjuctionGrid = ({ reset, verseReference, wordParsingState, setWordParsin
   const scoreObject = useSelector(selectScoreSlice);
   const [gridState, setGridState] = useState({});
 
+  const isQuizWord = isConjunctionWord(word.parse);
+  // Distractors come from the whole conjunctions list, fetched once per page; the
+  // right answer is the word's own `quizGloss` from the verse.
+  const { glosses, error: listError, retry: retryList } = useWordListGlosses(
+    "conjunctions",
+  );
+
   const guessArray = useMemo(() => {
-    let array = [];
-    if (word.parse.includes("Conjunction")) {
-      array = randomChoicesSelection(
-        greekConjunctions,
-        greekConjunctions[word.word]
-      );
-      return array;
-    }
-  }, [word]);
+    if (!isQuizWord || !glosses || !word.quizGloss) return null;
+    return randomChoicesSelection(glosses, word.quizGloss) ?? null;
+  }, [word, isQuizWord, glosses]);
 
   useEffect(() => {
     dispatch(setCorrectWorth(25));
@@ -46,7 +48,7 @@ const ConjuctionGrid = ({ reset, verseReference, wordParsingState, setWordParsin
   }, [word, reset, dispatch, currentWordIndex, wordParsingState]);
 
   const checkCase = async (e) => {
-    let choice = e.target.innerHTML;
+    let choice = e.target.textContent;
     if (scoreObject.correctFound >= 1) {
       return;
     }
@@ -57,7 +59,7 @@ const ConjuctionGrid = ({ reset, verseReference, wordParsingState, setWordParsin
     
     let newClass = "";
     
-    if (choice === greekConjunctions[word.word]) {
+    if (isQuizChoiceCorrect(choice, word.quizGloss)) {
       newClass = " correct";
       e.target.className = e.target.className + newClass;
       dispatch(increaseCorrect());
@@ -89,7 +91,18 @@ const ConjuctionGrid = ({ reset, verseReference, wordParsingState, setWordParsin
   return (
     <div className="categories">
       <div className="cases-grid">
-        {word.parse.includes("Conjunction") ? (
+        {isQuizWord && !guessArray ? (
+          listError ? (
+            <>
+              <div className={"case-option"}>Couldn't load the choices.</div>
+              <div className={"case-option"} onClick={retryList}>
+                Retry
+              </div>
+            </>
+          ) : (
+            <div className={"case-option"}>Loading choices…</div>
+          )
+        ) : isQuizWord ? (
           guessArray.map((guess) => {
             return (
               <div

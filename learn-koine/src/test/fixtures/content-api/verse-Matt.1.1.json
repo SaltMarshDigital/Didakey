@@ -1,0 +1,308 @@
+{
+ "contentVersion": 1,
+ "verse": {
+  "ref": "40001001",
+  "osisRef": "Matt.1.1",
+  "book": {
+   "id": 40,
+   "osis": "Matt",
+   "name": "Matthew",
+   "greekShortTitle": "Μαθθαῖον"
+  },
+  "chapter": 1,
+  "verseNumber": 1,
+  "text": "Βίβλος γενέσεως ˚Ἰησοῦ ˚Χριστοῦ, υἱοῦ Δαυὶδ, υἱοῦ Ἀβραάμ:",
+  "previousRef": null,
+  "nextRef": "40001002",
+  "words": [
+   {
+    "position": 1,
+    "text": "Βίβλος",
+    "prefix": "",
+    "suffix": "",
+    "formId": 1,
+    "lemma": {
+     "id": 1,
+     "text": "βίβλος",
+     "strong": "G976",
+     "gloss": "book"
+    },
+    "gloss": "book",
+    "parsing": {
+     "code": "N-NSF",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "nominative"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "Noun, nominative, singular, feminine"
+    },
+    "legacyParse": "N-NSF｜Noun, nominative, singular, feminine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 2,
+    "text": "γενέσεως",
+    "prefix": "",
+    "suffix": "",
+    "formId": 2,
+    "lemma": {
+     "id": 2,
+     "text": "γένεσις",
+     "strong": "G1078",
+     "gloss": "origin"
+    },
+    "gloss": "origin",
+    "parsing": {
+     "code": "N-GSF",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "Noun, genitive, singular, feminine"
+    },
+    "legacyParse": "N-GSF｜Noun, genitive, singular, feminine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 3,
+    "text": "Ἰησοῦ",
+    "prefix": "˚",
+    "suffix": "",
+    "formId": 3,
+    "lemma": {
+     "id": 3,
+     "text": "Ἰησοῦς",
+     "strong": "G2424",
+     "gloss": "Jesus (or Joshua)"
+    },
+    "gloss": "Jesus (or Joshua)",
+    "parsing": {
+     "code": "N-GSM-P",
+     "partOfSpeech": "noun",
+     "subtype": "person",
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Noun, genitive, singular, masculine, Person"
+    },
+    "legacyParse": "N-GSM-P｜Noun, genitive, singular, masculine, Person",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 4,
+    "text": "Χριστοῦ",
+    "prefix": "˚",
+    "suffix": ",",
+    "formId": 4,
+    "lemma": {
+     "id": 4,
+     "text": "χριστός",
+     "strong": "G5547",
+     "gloss": "Christ"
+    },
+    "gloss": "Christ",
+    "parsing": {
+     "code": "N-GSM-T",
+     "partOfSpeech": "noun",
+     "subtype": "title",
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Noun, genitive, singular, masculine, Title"
+    },
+    "legacyParse": "N-GSM-T｜Noun, genitive, singular, masculine, Title",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 5,
+    "text": "υἱοῦ",
+    "prefix": "",
+    "suffix": "",
+    "formId": 5,
+    "lemma": {
+     "id": 5,
+     "text": "υἱός",
+     "strong": "G5207",
+     "gloss": "son"
+    },
+    "gloss": "son",
+    "parsing": {
+     "code": "N-GSM",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Noun, genitive, singular, masculine"
+    },
+    "legacyParse": "N-GSM｜Noun, genitive, singular, masculine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 6,
+    "text": "Δαυὶδ",
+    "prefix": "",
+    "suffix": ",",
+    "formId": 6,
+    "lemma": {
+     "id": 6,
+     "text": "Δαυίδ",
+     "strong": "G1138",
+     "gloss": "David"
+    },
+    "gloss": "David",
+    "parsing": {
+     "code": "N-GSM-P",
+     "partOfSpeech": "noun",
+     "subtype": "person",
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Noun, genitive, singular, masculine, Person"
+    },
+    "legacyParse": "N-GSM-P｜Noun, genitive, singular, masculine, Person",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 7,
+    "text": "υἱοῦ",
+    "prefix": "",
+    "suffix": "",
+    "formId": 5,
+    "lemma": {
+     "id": 5,
+     "text": "υἱός",
+     "strong": "G5207",
+     "gloss": "son"
+    },
+    "gloss": "son",
+    "parsing": {
+     "code": "N-GSM",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Noun, genitive, singular, masculine"
+    },
+    "legacyParse": "N-GSM｜Noun, genitive, singular, masculine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 8,
+    "text": "Ἀβραάμ",
+    "prefix": "",
+    "suffix": ":",
+    "formId": 7,
+    "lemma": {
+     "id": 7,
+     "text": "Ἀβραάμ",
+     "strong": "G11",
+     "gloss": "Abraham"
+    },
+    "gloss": "Abraham",
+    "parsing": {
+     "code": "N-GSM-P",
+     "partOfSpeech": "noun",
+     "subtype": "person",
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Noun, genitive, singular, masculine, Person"
+    },
+    "legacyParse": "N-GSM-P｜Noun, genitive, singular, masculine, Person",
+    "acceptedParsing": null,
+    "quizGloss": null
+   }
+  ]
+ }
+}

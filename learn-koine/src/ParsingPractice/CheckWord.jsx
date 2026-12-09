@@ -1,24 +1,11 @@
-// import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { selectVerseMode, setVerse } from "../features/verseSlice";
-import { clearWord, selectWordSlice } from "../features/wordSlice";
+import { useSelector } from "react-redux";
+import { selectVerseMode } from "../features/verseSlice";
+import { selectWordSlice } from "../features/wordSlice";
 import "./Word.css";
-import { getRandomVerse, organizeText } from "./Verse.jsx";
-import { greekText } from "../greek_text/greekText";
-import { decodeReference } from "./PassageNumber.jsx";
-import { newTestament } from "./PickVerse.jsx";
 
-const CheckWord = ({
-  children,
-  setArticleGrid,
-  blankGrid,
-  setChosenBook,
-  setChosenChapter,
-  setChosenVerse,
-}) => {
+const CheckWord = ({ children, onRandomVerse }) => {
   const { word, partOfSpeech, gloss } = useSelector(selectWordSlice);
   const verseMode = useSelector(selectVerseMode);
-  const dispatch = useDispatch();
 
   let selectedWord = "";
   let describeWord = ` - ${partOfSpeech}`;
@@ -60,22 +47,7 @@ const CheckWord = ({
         <button
           className="button"
           id="Random-Verse-Button"
-          onClick={() => {
-            let newRandomVerse = getRandomVerse(organizeText(greekText));
-
-            let referenceRaw = decodeReference(newRandomVerse[0]);
-
-            let books = Object.keys(newTestament);
-
-            setTimeout(() => {
-              dispatch(setVerse(newRandomVerse));
-              setChosenBook(books[referenceRaw.bookIndex]);
-              setChosenChapter(referenceRaw.chapterNumber);
-              setChosenVerse(referenceRaw.verseNumber);
-              setArticleGrid(blankGrid);
-              dispatch(clearWord());
-            }, 1);
-          }}
+          onClick={() => onRandomVerse()}
         >
           Random Verse
         </button>

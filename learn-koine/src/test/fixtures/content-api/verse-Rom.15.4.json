@@ -1,0 +1,792 @@
+{
+ "contentVersion": 1,
+ "verse": {
+  "ref": "45015004",
+  "osisRef": "Rom.15.4",
+  "book": {
+   "id": 45,
+   "osis": "Rom",
+   "name": "Romans",
+   "greekShortTitle": "Ῥωμαίους"
+  },
+  "chapter": 15,
+  "verseNumber": 4,
+  "text": "Ὅσα γὰρ προεγράφη, εἰς τὴν ἡμετέραν διδασκαλίαν ἐγράφη, ἵνα διὰ τῆς ὑπομονῆς καὶ διὰ τῆς παρακλήσεως τῶν Γραφῶν, τὴν ἐλπίδα ἔχωμεν.",
+  "previousRef": "45015003",
+  "nextRef": "45015005",
+  "words": [
+   {
+    "position": 1,
+    "text": "Ὅσα",
+    "prefix": "",
+    "suffix": "",
+    "formId": 13429,
+    "lemma": {
+     "id": 682,
+     "text": "ὅσος",
+     "strong": "G3745",
+     "gloss": "just as/how much"
+    },
+    "gloss": "just as/how much",
+    "parsing": {
+     "code": "K-NPN",
+     "partOfSpeech": "pronoun",
+     "subtype": "correlative",
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "nominative"
+     ],
+     "number": "plural",
+     "genders": [
+      "neuter"
+     ],
+     "description": "Correlative pronoun, nominative, plural, neuter"
+    },
+    "legacyParse": "K-NPN｜Correlative pronoun, nominative, plural, neuter",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 2,
+    "text": "γὰρ",
+    "prefix": "",
+    "suffix": "",
+    "formId": 173,
+    "lemma": {
+     "id": 105,
+     "text": "γάρ",
+     "strong": "G1063",
+     "gloss": "for"
+    },
+    "gloss": "for",
+    "parsing": {
+     "code": "CONJ",
+     "partOfSpeech": "conjunction",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Conjunction"
+    },
+    "legacyParse": "CONJ｜Conjunction",
+    "acceptedParsing": null,
+    "quizGloss": "for"
+   },
+   {
+    "position": 3,
+    "text": "προεγράφη",
+    "prefix": "",
+    "suffix": ",",
+    "formId": 13430,
+    "lemma": {
+     "id": 4080,
+     "text": "προγράφω",
+     "strong": "G4270",
+     "gloss": "to write/designate"
+    },
+    "gloss": "to write/designate",
+    "parsing": {
+     "code": "V-2API-3S",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "aorist",
+     "isSecondForm": true,
+     "voice": "passive",
+     "isDeponent": false,
+     "mood": "indicative",
+     "person": 3,
+     "cases": null,
+     "number": "singular",
+     "genders": null,
+     "description": "Verb, 2nd aorist, passive, indicative, third, singular"
+    },
+    "legacyParse": "V-2API-3S｜Verb, 2nd aorist, passive, indicative, third, singular",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 4,
+    "text": "εἰς",
+    "prefix": "",
+    "suffix": "",
+    "formId": 231,
+    "lemma": {
+     "id": 138,
+     "text": "εἰς",
+     "strong": "G1519",
+     "gloss": "unto/toward"
+    },
+    "gloss": "unto/toward",
+    "parsing": {
+     "code": "PREP",
+     "partOfSpeech": "preposition",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Preposition"
+    },
+    "legacyParse": "PREP｜Preposition",
+    "acceptedParsing": null,
+    "quizGloss": "unto/toward"
+   },
+   {
+    "position": 5,
+    "text": "τὴν",
+    "prefix": "",
+    "suffix": "",
+    "formId": 82,
+    "lemma": {
+     "id": 9,
+     "text": "ὁ",
+     "strong": "G3588",
+     "gloss": "the/this/who"
+    },
+    "gloss": "the/this/who",
+    "parsing": {
+     "code": "T-ASF",
+     "partOfSpeech": "article",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "accusative"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "definite article, accusative, singular, feminine"
+    },
+    "legacyParse": "{\"case\":[\"accusative\"],\"number\":\"singular\",\"gender\":[\"feminine\"]} definite article",
+    "acceptedParsing": {
+     "cases": [
+      "accusative"
+     ],
+     "numbers": [
+      "singular"
+     ],
+     "genders": [
+      "feminine"
+     ]
+    },
+    "quizGloss": null
+   },
+   {
+    "position": 6,
+    "text": "ἡμετέραν",
+    "prefix": "",
+    "suffix": "",
+    "formId": 13431,
+    "lemma": {
+     "id": 3000,
+     "text": "ἡμέτερος",
+     "strong": "G2251",
+     "gloss": "our"
+    },
+    "gloss": "our",
+    "parsing": {
+     "code": "S-1PASF",
+     "partOfSpeech": "pronoun",
+     "subtype": "possessive",
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": 1,
+     "cases": [
+      "accusative"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "Possessive pronoun, first, accusative, singular, feminine"
+    },
+    "legacyParse": "S-1PASF｜Possessive pronoun, first, accusative, singular, feminine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 7,
+    "text": "διδασκαλίαν",
+    "prefix": "",
+    "suffix": "",
+    "formId": 13432,
+    "lemma": {
+     "id": 1171,
+     "text": "διδασκαλία",
+     "strong": "G1319",
+     "gloss": "teaching"
+    },
+    "gloss": "teaching",
+    "parsing": {
+     "code": "N-ASF",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "accusative"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "Noun, accusative, singular, feminine"
+    },
+    "legacyParse": "N-ASF｜Noun, accusative, singular, feminine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 8,
+    "text": "ἐγράφη",
+    "prefix": "",
+    "suffix": ",",
+    "formId": 12802,
+    "lemma": {
+     "id": 152,
+     "text": "γράφω",
+     "strong": "G1125",
+     "gloss": "to write"
+    },
+    "gloss": "to write",
+    "parsing": {
+     "code": "V-2API-3S",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "aorist",
+     "isSecondForm": true,
+     "voice": "passive",
+     "isDeponent": false,
+     "mood": "indicative",
+     "person": 3,
+     "cases": null,
+     "number": "singular",
+     "genders": null,
+     "description": "Verb, 2nd aorist, passive, indicative, third, singular"
+    },
+    "legacyParse": "V-2API-3S｜Verb, 2nd aorist, passive, indicative, third, singular",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 9,
+    "text": "ἵνα",
+    "prefix": "",
+    "suffix": "",
+    "formId": 193,
+    "lemma": {
+     "id": 114,
+     "text": "ἵνα",
+     "strong": "G2443",
+     "gloss": "in order that/to"
+    },
+    "gloss": "in order that/to",
+    "parsing": {
+     "code": "CONJ",
+     "partOfSpeech": "conjunction",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Conjunction"
+    },
+    "legacyParse": "CONJ｜Conjunction",
+    "acceptedParsing": null,
+    "quizGloss": "in order that/to"
+   },
+   {
+    "position": 10,
+    "text": "διὰ",
+    "prefix": "",
+    "suffix": "",
+    "formId": 197,
+    "lemma": {
+     "id": 117,
+     "text": "διά",
+     "strong": "G1223",
+     "gloss": "through/because of"
+    },
+    "gloss": "through/because of",
+    "parsing": {
+     "code": "PREP",
+     "partOfSpeech": "preposition",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Preposition"
+    },
+    "legacyParse": "PREP｜Preposition",
+    "acceptedParsing": null,
+    "quizGloss": "through/because of"
+   },
+   {
+    "position": 11,
+    "text": "τῆς",
+    "prefix": "",
+    "suffix": "",
+    "formId": 25,
+    "lemma": {
+     "id": 9,
+     "text": "ὁ",
+     "strong": "G3588",
+     "gloss": "the/this/who"
+    },
+    "gloss": "the/this/who",
+    "parsing": {
+     "code": "T-GSF",
+     "partOfSpeech": "article",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "definite article, genitive, singular, feminine"
+    },
+    "legacyParse": "{\"case\":[\"genitive\"],\"number\":\"singular\",\"gender\":[\"feminine\"]} definite article",
+    "acceptedParsing": {
+     "cases": [
+      "genitive"
+     ],
+     "numbers": [
+      "singular"
+     ],
+     "genders": [
+      "feminine"
+     ]
+    },
+    "quizGloss": null
+   },
+   {
+    "position": 12,
+    "text": "ὑπομονῆς",
+    "prefix": "",
+    "suffix": "",
+    "formId": 13017,
+    "lemma": {
+     "id": 2359,
+     "text": "ὑπομονή",
+     "strong": "G5281",
+     "gloss": "perseverance"
+    },
+    "gloss": "perseverance",
+    "parsing": {
+     "code": "N-GSF",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "Noun, genitive, singular, feminine"
+    },
+    "legacyParse": "N-GSF｜Noun, genitive, singular, feminine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 13,
+    "text": "καὶ",
+    "prefix": "",
+    "suffix": "",
+    "formId": 17,
+    "lemma": {
+     "id": 14,
+     "text": "καί",
+     "strong": "G2532",
+     "gloss": "and"
+    },
+    "gloss": "and",
+    "parsing": {
+     "code": "CONJ",
+     "partOfSpeech": "conjunction",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Conjunction"
+    },
+    "legacyParse": "CONJ｜Conjunction",
+    "acceptedParsing": null,
+    "quizGloss": "and"
+   },
+   {
+    "position": 14,
+    "text": "διὰ",
+    "prefix": "",
+    "suffix": "",
+    "formId": 197,
+    "lemma": {
+     "id": 117,
+     "text": "διά",
+     "strong": "G1223",
+     "gloss": "through/because of"
+    },
+    "gloss": "through/because of",
+    "parsing": {
+     "code": "PREP",
+     "partOfSpeech": "preposition",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Preposition"
+    },
+    "legacyParse": "PREP｜Preposition",
+    "acceptedParsing": null,
+    "quizGloss": "through/because of"
+   },
+   {
+    "position": 15,
+    "text": "τῆς",
+    "prefix": "",
+    "suffix": "",
+    "formId": 25,
+    "lemma": {
+     "id": 9,
+     "text": "ὁ",
+     "strong": "G3588",
+     "gloss": "the/this/who"
+    },
+    "gloss": "the/this/who",
+    "parsing": {
+     "code": "T-GSF",
+     "partOfSpeech": "article",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "definite article, genitive, singular, feminine"
+    },
+    "legacyParse": "{\"case\":[\"genitive\"],\"number\":\"singular\",\"gender\":[\"feminine\"]} definite article",
+    "acceptedParsing": {
+     "cases": [
+      "genitive"
+     ],
+     "numbers": [
+      "singular"
+     ],
+     "genders": [
+      "feminine"
+     ]
+    },
+    "quizGloss": null
+   },
+   {
+    "position": 16,
+    "text": "παρακλήσεως",
+    "prefix": "",
+    "suffix": "",
+    "formId": 9906,
+    "lemma": {
+     "id": 2138,
+     "text": "παράκλησις",
+     "strong": "G3874",
+     "gloss": "encouragement"
+    },
+    "gloss": "encouragement",
+    "parsing": {
+     "code": "N-GSF",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "Noun, genitive, singular, feminine"
+    },
+    "legacyParse": "N-GSF｜Noun, genitive, singular, feminine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 17,
+    "text": "τῶν",
+    "prefix": "",
+    "suffix": "",
+    "formId": 187,
+    "lemma": {
+     "id": 9,
+     "text": "ὁ",
+     "strong": "G3588",
+     "gloss": "the/this/who"
+    },
+    "gloss": "the/this/who",
+    "parsing": {
+     "code": "T-GPF",
+     "partOfSpeech": "article",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "plural",
+     "genders": [
+      "feminine"
+     ],
+     "description": "definite article, genitive, plural, feminine"
+    },
+    "legacyParse": "{\"case\":[\"genitive\"],\"number\":\"plural\",\"gender\":[\"masculine\",\"feminine\",\"neuter\"]} definite article",
+    "acceptedParsing": {
+     "cases": [
+      "genitive"
+     ],
+     "numbers": [
+      "plural"
+     ],
+     "genders": [
+      "masculine",
+      "feminine",
+      "neuter"
+     ]
+    },
+    "quizGloss": null
+   },
+   {
+    "position": 18,
+    "text": "Γραφῶν",
+    "prefix": "",
+    "suffix": ",",
+    "formId": 11146,
+    "lemma": {
+     "id": 1403,
+     "text": "γραφή",
+     "strong": "G1124",
+     "gloss": "a writing"
+    },
+    "gloss": "a writing",
+    "parsing": {
+     "code": "N-GPF",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "genitive"
+     ],
+     "number": "plural",
+     "genders": [
+      "feminine"
+     ],
+     "description": "Noun, genitive, plural, feminine"
+    },
+    "legacyParse": "N-GPF｜Noun, genitive, plural, feminine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 19,
+    "text": "τὴν",
+    "prefix": "",
+    "suffix": "",
+    "formId": 82,
+    "lemma": {
+     "id": 9,
+     "text": "ὁ",
+     "strong": "G3588",
+     "gloss": "the/this/who"
+    },
+    "gloss": "the/this/who",
+    "parsing": {
+     "code": "T-ASF",
+     "partOfSpeech": "article",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "accusative"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "definite article, accusative, singular, feminine"
+    },
+    "legacyParse": "{\"case\":[\"accusative\"],\"number\":\"singular\",\"gender\":[\"feminine\"]} definite article",
+    "acceptedParsing": {
+     "cases": [
+      "accusative"
+     ],
+     "numbers": [
+      "singular"
+     ],
+     "genders": [
+      "feminine"
+     ]
+    },
+    "quizGloss": null
+   },
+   {
+    "position": 20,
+    "text": "ἐλπίδα",
+    "prefix": "",
+    "suffix": "",
+    "formId": 11962,
+    "lemma": {
+     "id": 3019,
+     "text": "ἐλπίς",
+     "strong": "G1680",
+     "gloss": "hope"
+    },
+    "gloss": "hope",
+    "parsing": {
+     "code": "N-ASF",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "accusative"
+     ],
+     "number": "singular",
+     "genders": [
+      "feminine"
+     ],
+     "description": "Noun, accusative, singular, feminine"
+    },
+    "legacyParse": "N-ASF｜Noun, accusative, singular, feminine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 21,
+    "text": "ἔχωμεν",
+    "prefix": "",
+    "suffix": ".",
+    "formId": 12807,
+    "lemma": {
+     "id": 82,
+     "text": "ἔχω",
+     "strong": "G2192",
+     "gloss": "to have/be"
+    },
+    "gloss": "to have/be",
+    "parsing": {
+     "code": "V-PAS-1P",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "present",
+     "isSecondForm": false,
+     "voice": "active",
+     "isDeponent": false,
+     "mood": "subjunctive",
+     "person": 1,
+     "cases": null,
+     "number": "plural",
+     "genders": null,
+     "description": "Verb, present, active, subjunctive, first, plural"
+    },
+    "legacyParse": "V-PAS-1P｜Verb, present, active, subjunctive, first, plural",
+    "acceptedParsing": null,
+    "quizGloss": null
+   }
+  ]
+ }
+}

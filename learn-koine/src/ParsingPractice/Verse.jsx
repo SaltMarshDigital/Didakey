@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import "./Verse.css";
 import CheckWord from "./CheckWord.jsx";
 import Word from "./Word.jsx";
@@ -8,21 +8,24 @@ import {
   selectVerseReference,
   setMode,
   selectVerseMode,
-  setVerse,
 } from "../features/verseSlice";
+import { clearWord } from "../features/wordSlice";
+import { resetFoundWords, setCurrentScore } from "../features/scoreSlice";
+import { getOrSetHighScore, removeHighscore } from "../utils";
+import { contentApi } from "../api/contentApi";
+import { toLegacyWord } from "./legacyWord";
+import { useVerseLoader } from "./useVerseLoader";
+import VerseStatus from "./VerseStatus.jsx";
 // import { setArticleCount } from "../features/countSlice";
 import { ArticleGrid } from "./ArticleGrid.jsx";
 import { PassageNumber } from "./PassageNumber.jsx";
 import Menu from "../Menu";
-// import { parseWord } from "../greek_text/parseLexicon";
 import "../Menu.css";
 import ConjuctionGrid from "./ConjuctionGrid.jsx";
 import PrepositionGrid from "./PrepositionGrid.jsx";
 import PronounGrid from "./PronounGrid.jsx";
 import VerbGrid from "../Verbs/VerbGrid.jsx";
 import PickVerse from "./PickVerse.jsx";
-import { newTestament } from "./PickVerse.jsx";
-import { greekText } from "../greek_text/greekText";
 // import Toolkit from "./Toolkit.jsx";
 import AdverbGrid from "./AdverbGrid.jsx";
 import ParticleGrid from "./ParticleGrid.jsx";
@@ -33,6 +36,22 @@ import ToolkitPopup from "./ToolkitPopup.jsx";
 import { useAuth } from "../AuthContext.jsx";
 import { AUTH_ENABLED } from "../authConfig.js";
 import { saveGuestResumeLocation } from "../guestProgress.js";
+
+const BLANK_GRID = {
+  vocative: "-clear",
+  nominative: "-clear",
+  genitive: "-clear",
+  dative: "-clear",
+  accusative: "-clear",
+  singular: "-clear",
+  plural: "-clear",
+  masculine: "-clear",
+  feminine: "-clear",
+  neuter: "-clear",
+  first: "-clear",
+  second: "-clear",
+  third: "-clear",
+};
 
 const GUEST_DEPONENT_SETTING_KEY = "didakey.guest.enableDeponentVerbs";
 
@@ -46,62 +65,36 @@ const readGuestDeponentSetting = () => {
   }
 };
 
-//make the verse an array:
-const arrayIffy = (verse) => {
-  let sentenceSplit = verse.split(" ");
-  let sentenceWords = sentenceSplit.map((word) => {
-    return {
-      word: word,
-    };
-  });
-  return sentenceWords;
+// "/parsing-verse/Matthew-1-1" or "/parsing-verse/1-Corinthians-01-01" →
+// "Matthew.1.1", "1Corinthians.1.1" (the API accepts the English book name
+// without spaces or hyphens). Anything else is sent as typed, so the API's
+// `invalid-reference` message explains it.
+export const referenceFromPath = (pathname) => {
+  let segment = pathname.replace(/^\/parsing-verse\/?/, "");
+  try {
+    segment = decodeURIComponent(segment);
+  } catch {
+    // keep it as it is
+  }
+  segment = segment.replace(/\/+$/, "");
+  if (!segment) return null;
+  const parts = segment.split("-");
+  if (parts.length >= 3) {
+    const [chapter, verse] = parts.slice(-2);
+    const book = parts.slice(0, -2).join("");
+    if (book && /^\d+$/.test(chapter) && /^\d+$/.test(verse)) {
+      return `${book}.${Number(chapter)}.${Number(verse)}`;
+    }
+  }
+  return segment;
 };
 
-export const organizeText = (text) => {
-  // let verses = [];
-  let verses = {};
-  let key = "";
-  let value = "";
+const pad2 = (n) => (n < 10 ? "0" + n : String(n));
 
-  const textArray = text.split("\n");
-
-  for (let i = 0; i < textArray.length; i++) {
-    key = textArray[i].slice(0, 8);
-    value = textArray[i].slice(9);
-    verses[key] = value;
-    // verses.push({ index: i, reference: key, verse: value });
-  }
-  return verses;
-};
-
-export const getRandomVerse = (theText) => {
-  let bookArr = Object.keys(newTestament);
-  let index = bookArr[Math.floor(Math.random() * bookArr.length)];
-
-  let randomBook = newTestament[index];
-
-  let chapters = randomBook.chapterVerseIndex;
-  let randomChapter = Math.floor(Math.random() * chapters.length);
-
-  let verse = Math.floor(
-    Math.random() * randomBook.chapterVerseIndex[randomChapter]
-  );
-
-  randomChapter++;
-  verse++;
-
-  if (randomChapter < 10) {
-    randomChapter = "0" + randomChapter;
-  }
-
-  if (verse < 10) {
-    verse = "0" + verse;
-  }
-
-  let reference = randomBook.code + "0" + randomChapter + "0" + verse;
-
-  return [reference, theText[reference]];
-};
+// The address bar form Parsing Practice has always written:
+// "/parsing-verse/1-Corinthians-01-01".
+export const pathForVerse = (verse) =>
+  `/parsing-verse/${verse.book.name.split(" ").join("-")}-${pad2(verse.chapter)}-${pad2(verse.verseNumber)}`;
 
 const Verse = () => {
   let [word] = useState("");
@@ -116,7 +109,7 @@ const Verse = () => {
 
   const [chosenBook, setChosenBook] = useState("");
   const [chosenChapter, setChosenChapter] = useState("");
-  const [chosenVerse, setChosenVerse] = useState(0);
+  const [chosenVerse, setChosenVerse] = useState("");
 
   //this is for VerbGrid. Must be set to false to stop random verb after correct guesses.
   const [correctCount, setCorrectCount] = useState(false);
@@ -128,6 +121,8 @@ const Verse = () => {
 
   // Word parsing state for the current session
   const [wordParsingState, setWordParsingState] = useState({});
+
+  const [articleGrid, setArticleGrid] = useState(BLANK_GRID);
 
   // Get verse data from Redux - must be before useEffect that uses verseReference
   const verse = useSelector(selectVerseSlice);
@@ -144,61 +139,33 @@ const Verse = () => {
     }
   }, [enableDeponentVerbs, authLoading, user]);
 
+  const { status, loadVerse, loadRandom, retry } = useVerseLoader();
+  const [books, setBooks] = useState(null);
+
+  // Books for the verse menus (memoised by contentApi for the page). If they
+  // could not be loaded, try again once a verse loads.
+  const haveBooks = books !== null;
   useEffect(() => {
-    function getVerseFromUrl(pathRaw) {
-      //check if numbered book
-      let path = pathRaw.slice(15);
+    if (haveBooks || status.state === "loading") return undefined;
+    let active = true;
+    contentApi.getBooks().then(
+      (body) => active && setBooks(body.books),
+      (error) => console.error("Unable to load books:", error),
+    );
+    return () => {
+      active = false;
+    };
+  }, [haveBooks, status.state]);
 
-      // let selection = path.split("-").join(" "); //removes hyphen
-      let selection = path.split("-");
-      let referenceCode = "";
-      let book = "";
-      let chapter = "";
-      let verse = "";
-      if (["1", "2", "3"].includes(selection[0])) {
-
-        book =
-          selection[0] +
-          " " +
-          selection[1].charAt(0).toUpperCase() +
-          selection[1].slice(1);
-
-        chapter = selection[2];
-        if (chapter.length < 2) {
-          chapter = "0" + chapter;
-        }
-
-        verse = selection[3];
-        if (verse.length < 2) {
-          verse = "0" + verse;
-        }
-      } else {
-        book = selection[0].charAt(0).toUpperCase() + selection[0].slice(1);
-
-        chapter = selection[1];
-        if (chapter.length < 2) {
-          chapter = "0" + chapter;
-        }
-
-        verse = selection[2];
-        if (verse.length < 2) {
-          verse = "0" + verse;
-        }
-      }
-
-      referenceCode = newTestament[book].code + "0" + chapter + "0" + verse;
-
-      //need this to get the text of the verse
-      let chosenVerseText = organizeText(greekText)[referenceCode];
-      return [referenceCode, chosenVerseText];
-    }
-
+  // First verse: the one in the address bar, else a random one.
+  useEffect(() => {
     const currentPath = window.location.pathname;
     const resumePath = currentPath === "/parsing-verse" ? "/parsing-verse/" : currentPath;
     saveGuestResumeLocation(resumePath);
-    if (currentPath === "/parsing-verse/" || currentPath === "/parsing-verse") {
-      const randomVerse = getRandomVerse(organizeText(greekText));
-      dispatch(setVerse(randomVerse));
+    const reference = referenceFromPath(currentPath);
+    if (reference) {
+      loadVerse(reference, "url");
+    } else {
       if (currentPath === "/parsing-verse") {
         window.history.replaceState(
           { set: "setting url" },
@@ -206,48 +173,56 @@ const Verse = () => {
           "/parsing-verse/"
         );
       }
-    } else {
-      let pickedVerse = getVerseFromUrl(currentPath);
-      dispatch(setVerse(pickedVerse));
+      loadRandom();
     }
     dispatch(setMode("definite article"));
     dispatch(setVerbType(""));
-  }, [dispatch]);
+  }, [dispatch, loadVerse, loadRandom]);
 
-  // Reset word parsing state whenever verse reference changes
+  // Verses picked with the menus, prev, next and the random buttons go in the
+  // address bar, so a reload or "continue where you left off" returns to them.
+  const showInAddressBar = (loaded) => {
+    if (loaded) {
+      window.history.replaceState({ new: "new" }, "", pathForVerse(loaded));
+      saveGuestResumeLocation(window.location.pathname);
+    }
+  };
+
+  const goToVerse = useCallback(
+    async (reference) => showInAddressBar(await loadVerse(reference)),
+    [loadVerse],
+  );
+
+  const goToRandomVerse = useCallback(
+    async () => showInAddressBar(await loadRandom()),
+    [loadRandom],
+  );
+
+  // A new verse starts clean: no word, grid, score or menu choice carried
+  // over, and the verse left behind keeps no saved score of 0.
+  const previousReference = useRef("");
   useEffect(() => {
     setWordParsingState({});
-  }, [verseReference]);
+    setArticleGrid(BLANK_GRID);
+    setChosenBook("");
+    setChosenChapter("");
+    setChosenVerse("");
+    dispatch(clearWord());
+    dispatch(setCurrentScore(0));
+    dispatch(resetFoundWords());
 
-  const [articleGrid, setArticleGrid] = useState({
-    nominative: "-clear",
-    genitive: "-clear",
-    dative: "-clear",
-    accusative: "-clear",
-    singular: "-clear",
-    plural: "-clear",
-    masculine: "-clear",
-    feminine: "-clear",
-    neuter: "-clear",
-    first: "-clear",
-    second: "-clear",
-    third: "-clear",
-  });
+    const left = previousReference.current;
+    previousReference.current = verseReference;
+    if (left && left !== verseReference) {
+      getOrSetHighScore(left).then((score) => {
+        if (score === 0) {
+          removeHighscore(left);
+        }
+      });
+    }
+  }, [verseReference, dispatch]);
 
-  const blankGrid = {
-    nominative: "-clear",
-    genitive: "-clear",
-    dative: "-clear",
-    accusative: "-clear",
-    singular: "-clear",
-    plural: "-clear",
-    masculine: "-clear",
-    feminine: "-clear",
-    neuter: "-clear",
-    first: "-clear",
-    second: "-clear",
-    third: "-clear",
-  };
+  const blankGrid = BLANK_GRID;
 
   let practiceGrid;
   switch (verseMode) {
@@ -303,7 +278,10 @@ const Verse = () => {
       );
   }
 
-  let verseArray = arrayIffy(verse);
+  const verseWords = useMemo(
+    () => (verse?.words ?? []).map(toLegacyWord),
+    [verse],
+  );
 
   // useMemo(
   //   () => filterTodos(todos, tab),
@@ -347,8 +325,11 @@ const Verse = () => {
         <ScoreBoard />
         <br></br>
         <PickVerse
-          setArticleGrid={setArticleGrid}
-          blankGrid={blankGrid}
+          books={books}
+          verse={verse}
+          onGo={goToVerse}
+          onPrev={goToVerse}
+          onNext={goToVerse}
           bookListIsOpen={bookListIsOpen}
           chapterListIsOpen={chapterListIsOpen}
           verseListIsOpen={verseListIsOpen}
@@ -363,10 +344,10 @@ const Verse = () => {
           setChosenVerse={setChosenVerse}
         />
         <div className="verse-sentence">
-          {verseArray.map((word, i) => {
+          {status.state === "ready" && verseWords.map((word, i) => {
             return (
               <Word
-                key={word.word + i}
+                key={verseReference + "-" + (word.position ?? i)}
                 word={word}
                 wordIndex={i}
                 setArticleGrid={setArticleGrid}
@@ -382,19 +363,13 @@ const Verse = () => {
               />
             );
           })}
+          <VerseStatus status={status} onRetry={retry} onRandom={goToRandomVerse} />
           <br></br>
           <br></br>
-          <PassageNumber />
+          {status.state === "ready" && <PassageNumber />}
           <br></br>
           <div>
-            <CheckWord
-              word={word}
-              setArticleGrid={setArticleGrid}
-              blankGrid={blankGrid}
-              setChosenBook={setChosenBook}
-              setChosenChapter={setChosenChapter}
-              setChosenVerse={setChosenVerse}
-            >
+            <CheckWord word={word} onRandomVerse={goToRandomVerse}>
               {practiceGrid}
             </CheckWord>
           </div>

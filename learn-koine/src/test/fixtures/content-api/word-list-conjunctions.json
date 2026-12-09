@@ -1,0 +1,604 @@
+{
+ "contentVersion": 1,
+ "wordList": {
+  "id": "conjunctions",
+  "name": "Conjunctions",
+  "description": "Conjunctions with the gloss used by the conjunction quiz",
+  "purpose": "quiz-gloss",
+  "itemCount": 74
+ },
+ "items": [
+  {
+   "id": 423,
+   "text": "Μήποτε",
+   "matchKey": "μήποτε",
+   "gloss": "lest",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 424,
+   "text": "Οὐκοῦν",
+   "matchKey": "οὐκοῦν",
+   "gloss": "so",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 425,
+   "text": "γάρ",
+   "matchKey": "γάρ",
+   "gloss": "for",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 426,
+   "text": "γὰρ",
+   "matchKey": "γὰρ",
+   "gloss": "for",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 427,
+   "text": "δʼ",
+   "matchKey": "δʼ",
+   "gloss": "but/and/then",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 428,
+   "text": "δέ",
+   "matchKey": "δέ",
+   "gloss": "but/and/then",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 429,
+   "text": "διό",
+   "matchKey": "διό",
+   "gloss": "therefore",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 430,
+   "text": "διόπερ",
+   "matchKey": "διόπερ",
+   "gloss": "for",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 431,
+   "text": "διότι",
+   "matchKey": "διότι",
+   "gloss": "because",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 432,
+   "text": "διὸ",
+   "matchKey": "διὸ",
+   "gloss": "therefore",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 433,
+   "text": "δὲ",
+   "matchKey": "δὲ",
+   "gloss": "but/and/then",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 434,
+   "text": "εἴπερ",
+   "matchKey": "εἴπερ",
+   "gloss": "if so/since",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 435,
+   "text": "εἴτε",
+   "matchKey": "εἴτε",
+   "gloss": "whether...or",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 436,
+   "text": "καί",
+   "matchKey": "καί",
+   "gloss": "and",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 437,
+   "text": "καίπερ",
+   "matchKey": "καίπερ",
+   "gloss": "although",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 438,
+   "text": "καίτοι",
+   "matchKey": "καίτοι",
+   "gloss": "and yet/although",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 439,
+   "text": "καίτοιγε",
+   "matchKey": "καίτοιγε",
+   "gloss": "and yet/although",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 440,
+   "text": "καθάπερ",
+   "matchKey": "καθάπερ",
+   "gloss": "just as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 441,
+   "text": "καθότι",
+   "matchKey": "καθότι",
+   "gloss": "as/just as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 442,
+   "text": "καθώς",
+   "matchKey": "καθώς",
+   "gloss": "as/just as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 443,
+   "text": "καθώσπερ",
+   "matchKey": "καθώσπερ",
+   "gloss": "as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 444,
+   "text": "καθὰ",
+   "matchKey": "καθὰ",
+   "gloss": "as/just as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 445,
+   "text": "καθὸ",
+   "matchKey": "καθὸ",
+   "gloss": "insofar as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 446,
+   "text": "καθὼς",
+   "matchKey": "καθὼς",
+   "gloss": "as/just as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 447,
+   "text": "καὶ",
+   "matchKey": "καὶ",
+   "gloss": "and",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 448,
+   "text": "κἂν",
+   "matchKey": "κἂν",
+   "gloss": "and/even if",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 449,
+   "text": "μέντοι",
+   "matchKey": "μέντοι",
+   "gloss": "yet",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 450,
+   "text": "μή πως",
+   "matchKey": "μήπως",
+   "gloss": "so that",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 451,
+   "text": "μήποτέ",
+   "matchKey": "μήποτέ",
+   "gloss": "lest",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 452,
+   "text": "μήτε",
+   "matchKey": "μήτε",
+   "gloss": "neither",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 453,
+   "text": "μηδʼ",
+   "matchKey": "μηδʼ",
+   "gloss": "nor",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 454,
+   "text": "μηδὲ",
+   "matchKey": "μηδὲ",
+   "gloss": "nor",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 455,
+   "text": "οὐδʼ",
+   "matchKey": "οὐδʼ",
+   "gloss": "and not",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 456,
+   "text": "οὐδέ",
+   "matchKey": "οὐδέ",
+   "gloss": "and not",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 457,
+   "text": "οὐδὲ",
+   "matchKey": "οὐδὲ",
+   "gloss": "and not",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 458,
+   "text": "οὔτε",
+   "matchKey": "οὔτε",
+   "gloss": "neither",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 459,
+   "text": "οὖν",
+   "matchKey": "οὖν",
+   "gloss": "therefore/then",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 460,
+   "text": "πρὶν",
+   "matchKey": "πρὶν",
+   "gloss": "before",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 461,
+   "text": "τε",
+   "matchKey": "τε",
+   "gloss": "and/both",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 462,
+   "text": "τοίνυν",
+   "matchKey": "τοίνυν",
+   "gloss": "then",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 463,
+   "text": "τοιγαροῦν",
+   "matchKey": "τοιγαροῦν",
+   "gloss": "therefore",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 464,
+   "text": "ἀλλʼ",
+   "matchKey": "ἀλλʼ",
+   "gloss": "but",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 465,
+   "text": "ἀλλά",
+   "matchKey": "ἀλλά",
+   "gloss": "but",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 466,
+   "text": "ἀλλὰ",
+   "matchKey": "ἀλλὰ",
+   "gloss": "but",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 467,
+   "text": "ἀλλ᾿",
+   "matchKey": "ἀλλ᾿",
+   "gloss": "but",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 468,
+   "text": "ἄρα",
+   "matchKey": "ἄρα",
+   "gloss": "therefore",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 469,
+   "text": "ἆρα",
+   "matchKey": "ἆρα",
+   "gloss": "no?",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 470,
+   "text": "Ἆρά",
+   "matchKey": "ἆρά",
+   "gloss": "no?",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 471,
+   "text": "ἐάνπερ",
+   "matchKey": "ἐάνπερ",
+   "gloss": "if indeed",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 472,
+   "text": "ἐπειδὴ",
+   "matchKey": "ἐπειδὴ",
+   "gloss": "since",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 473,
+   "text": "ἐπεὶ",
+   "matchKey": "ἐπεὶ",
+   "gloss": "since",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 474,
+   "text": "ἐπὰν",
+   "matchKey": "ἐπὰν",
+   "gloss": "when/as soon as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 475,
+   "text": "Ἐάν",
+   "matchKey": "ἐάν",
+   "gloss": "if",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 476,
+   "text": "Ἐπειδήπερ",
+   "matchKey": "ἐπειδήπερ",
+   "gloss": "since",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 477,
+   "text": "Ἐὰν",
+   "matchKey": "ἐὰν",
+   "gloss": "if",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 478,
+   "text": "ἡνίκα",
+   "matchKey": "ἡνίκα",
+   "gloss": "when",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 479,
+   "text": "ἢ",
+   "matchKey": "ἢ",
+   "gloss": "or",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 480,
+   "text": "ἤ",
+   "matchKey": "ἤ",
+   "gloss": "or",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 481,
+   "text": "ἤπερ",
+   "matchKey": "ἤπερ",
+   "gloss": "than",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 482,
+   "text": "ἤτοι",
+   "matchKey": "ἤτοι",
+   "gloss": "whether",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 483,
+   "text": "ἵνα",
+   "matchKey": "ἵνα",
+   "gloss": "in order that/to",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 484,
+   "text": "ὁσάκις",
+   "matchKey": "ὁσάκις",
+   "gloss": "whenever",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 485,
+   "text": "ὅθεν",
+   "matchKey": "ὅθεν",
+   "gloss": "whence",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 486,
+   "text": "ὅπου",
+   "matchKey": "ὅπου",
+   "gloss": "where(-ever)",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 487,
+   "text": "ὅπως",
+   "matchKey": "ὅπως",
+   "gloss": "that",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 488,
+   "text": "ὅταν",
+   "matchKey": "ὅταν",
+   "gloss": "when(-ever)",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 489,
+   "text": "ὅτε",
+   "matchKey": "ὅτε",
+   "gloss": "when",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 490,
+   "text": "ὅτι",
+   "matchKey": "ὅτι",
+   "gloss": "that/becaus/since",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 491,
+   "text": "ὡς",
+   "matchKey": "ὡς",
+   "gloss": "as/when",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 492,
+   "text": "ὡσεὶ",
+   "matchKey": "ὡσεὶ",
+   "gloss": "like/as/about",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 493,
+   "text": "ὡσπερεὶ",
+   "matchKey": "ὡσπερεὶ",
+   "gloss": "just as if",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 494,
+   "text": "ὥς",
+   "matchKey": "ὥς",
+   "gloss": "as/when",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 495,
+   "text": "ὥσπερ",
+   "matchKey": "ὥσπερ",
+   "gloss": "just as",
+   "parsing": null,
+   "data": null
+  },
+  {
+   "id": 496,
+   "text": "ὥστε",
+   "matchKey": "ὥστε",
+   "gloss": "so",
+   "parsing": null,
+   "data": null
+  }
+ ]
+}

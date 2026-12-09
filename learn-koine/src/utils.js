@@ -19,7 +19,6 @@
     preposition = guess definition out of 4
 */
 
-import { parseWord } from "./greek_text/parseLexicon";
 import { verseScoreApi } from "./api/verseScoreApi";
 import { AUTH_ENABLED } from "./authConfig";
 // import { selectVerseReference } from "./features/verseSlice";
@@ -88,18 +87,17 @@ export const scoreDirectory = {
   Preposition: 4,
 };
 
-export function scoreVerse(arrayStrings) {
-  const parsedWordObjects = arrayStrings.map((word) => {
-    return parseWord(word.word);
-  });
-
+// Most points a verse's words can add up to by part of speech. Takes the
+// verse's words as Parsing Practice holds them (`toLegacyWord`, or anything
+// with a `parse` string).
+export function scoreVerse(words) {
   let score = 0;
   const scoreKeys = Object.keys(scoreDirectory);
-  for (let i = 0; i < parsedWordObjects.length; i++) {
-    let wordParse = parsedWordObjects[i].parse;
-    for (let j = 0; j < scoreKeys.length; j++) {
-      if (wordParse.includes(scoreKeys[j])) {
-        score += scoreDirectory[scoreKeys[j]];
+  for (const word of words) {
+    const wordParse = word?.parse ?? "";
+    for (const key of scoreKeys) {
+      if (wordParse.includes(key)) {
+        score += scoreDirectory[key];
       }
     }
   }

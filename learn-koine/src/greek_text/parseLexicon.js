@@ -114,34 +114,7 @@ export const randomVerb = (obj, attribute, arr, exclusions) => {
   return { word: checkKey, parse: obj[checkKey][attribute] };
 };
 
-export const randomChoicesSelection = (obj, conjunctionGloss) => {
-  try {
-    let initialArray = [conjunctionGloss];
-    let initialGlossArray = conjunctionGloss.split("/");
-    while (initialArray.length < 4) {
-      const keys = Object.keys(obj);
-      let randomGloss = obj[keys[Math.floor(Math.random() * keys.length)]];
-
-      let glossArray = randomGloss.split("/");
-      if (
-        !glossArray.some((e) => initialArray.includes(e)) &&
-        !initialGlossArray.some((e) => glossArray.includes(e)) &&
-        !initialArray.includes(randomGloss)
-      ) {
-        initialArray.push(randomGloss);
-      }
-    }
-
-    //randomize the array
-    let randomArray = initialArray.slice();
-    for (let i = randomArray.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [randomArray[i], randomArray[j]] = [randomArray[j], randomArray[i]];
-    }
-    return randomArray;
-  } catch (error) {
-  }
-};
+export { randomChoicesSelection } from "../quizChoices";
 
 export const getRandomVerse = (theText, source) => {
   let bookArr = Object.keys(source);

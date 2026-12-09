@@ -1,0 +1,458 @@
+{
+ "contentVersion": 1,
+ "verse": {
+  "ref": "40008002",
+  "osisRef": "Matt.8.2",
+  "book": {
+   "id": 40,
+   "osis": "Matt",
+   "name": "Matthew",
+   "greekShortTitle": "Μαθθαῖον"
+  },
+  "chapter": 8,
+  "verseNumber": 2,
+  "text": "Καὶ ἰδοὺ, λεπρὸς προσελθὼν, προσεκύνει αὐτῷ λέγων, “˚Κύριε, ἐὰν θέλῃς, δύνασαί με καθαρίσαι.”",
+  "previousRef": "40008001",
+  "nextRef": "40008003",
+  "words": [
+   {
+    "position": 1,
+    "text": "Καὶ",
+    "prefix": "",
+    "suffix": "",
+    "formId": 17,
+    "lemma": {
+     "id": 14,
+     "text": "καί",
+     "strong": "G2532",
+     "gloss": "and"
+    },
+    "gloss": "and",
+    "parsing": {
+     "code": "CONJ",
+     "partOfSpeech": "conjunction",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Conjunction"
+    },
+    "legacyParse": "CONJ｜Conjunction",
+    "acceptedParsing": null,
+    "quizGloss": "and"
+   },
+   {
+    "position": 2,
+    "text": "ἰδοὺ",
+    "prefix": "",
+    "suffix": ",",
+    "formId": 156,
+    "lemma": {
+     "id": 94,
+     "text": "ὁράω",
+     "strong": "G3708",
+     "gloss": "see"
+    },
+    "gloss": "look!/behold!",
+    "parsing": {
+     "code": "INJ",
+     "partOfSpeech": "interjection",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Interjection"
+    },
+    "legacyParse": "INJ｜Interjection",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 3,
+    "text": "λεπρὸς",
+    "prefix": "",
+    "suffix": "",
+    "formId": 1365,
+    "lemma": {
+     "id": 730,
+     "text": "λεπρός",
+     "strong": "G3015",
+     "gloss": "leprous"
+    },
+    "gloss": "leprous",
+    "parsing": {
+     "code": "A-NSM",
+     "partOfSpeech": "adjective",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "nominative"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Adjective, nominative, singular, masculine"
+    },
+    "legacyParse": "A-NSM｜Adjective, nominative, singular, masculine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 4,
+    "text": "προσελθὼν",
+    "prefix": "",
+    "suffix": ",",
+    "formId": 588,
+    "lemma": {
+     "id": 345,
+     "text": "προσέρχομαι",
+     "strong": "G4334",
+     "gloss": "to come near/agree"
+    },
+    "gloss": "to come near/agree",
+    "parsing": {
+     "code": "V-2AAP-NSM",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "aorist",
+     "isSecondForm": true,
+     "voice": "active",
+     "isDeponent": false,
+     "mood": "participle",
+     "person": null,
+     "cases": [
+      "nominative"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Verb, 2nd aorist, active, Participle, nominative, singular, masculine"
+    },
+    "legacyParse": "V-2AAP-NSM｜Verb, 2nd aorist, active, Participle, nominative, singular, masculine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 5,
+    "text": "προσεκύνει",
+    "prefix": "",
+    "suffix": "",
+    "formId": 1366,
+    "lemma": {
+     "id": 144,
+     "text": "προσκυνέω",
+     "strong": "G4352",
+     "gloss": "to worship"
+    },
+    "gloss": "to worship",
+    "parsing": {
+     "code": "V-IAI-3S",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "imperfect",
+     "isSecondForm": false,
+     "voice": "active",
+     "isDeponent": false,
+     "mood": "indicative",
+     "person": 3,
+     "cases": null,
+     "number": "singular",
+     "genders": null,
+     "description": "Verb, imperfect, active, indicative, third, singular"
+    },
+    "legacyParse": "V-IAI-3S｜Verb, imperfect, active, indicative, third, singular",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 6,
+    "text": "αὐτῷ",
+    "prefix": "",
+    "suffix": "",
+    "formId": 162,
+    "lemma": {
+     "id": 16,
+     "text": "αὐτός",
+     "strong": "G846",
+     "gloss": "it/she/he"
+    },
+    "gloss": "it/she/he",
+    "parsing": {
+     "code": "P-DSM",
+     "partOfSpeech": "pronoun",
+     "subtype": "personal",
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "dative"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Personal pronoun, dative, singular, masculine"
+    },
+    "legacyParse": "P-DSM｜Personal pronoun, dative, singular, masculine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 7,
+    "text": "λέγων",
+    "prefix": "",
+    "suffix": ",",
+    "formId": 163,
+    "lemma": {
+     "id": 65,
+     "text": "λέγω",
+     "strong": "G3004",
+     "gloss": "to say"
+    },
+    "gloss": "call/say",
+    "parsing": {
+     "code": "V-PAP-NSM",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "present",
+     "isSecondForm": false,
+     "voice": "active",
+     "isDeponent": false,
+     "mood": "participle",
+     "person": null,
+     "cases": [
+      "nominative"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Verb, present, active, Participle, nominative, singular, masculine"
+    },
+    "legacyParse": "V-PAP-NSM｜Verb, present, active, Participle, nominative, singular, masculine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 8,
+    "text": "Κύριε",
+    "prefix": "“˚",
+    "suffix": ",",
+    "formId": 1310,
+    "lemma": {
+     "id": 96,
+     "text": "κύριος",
+     "strong": "G2962",
+     "gloss": "master"
+    },
+    "gloss": "master",
+    "parsing": {
+     "code": "N-VSM",
+     "partOfSpeech": "noun",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": [
+      "vocative"
+     ],
+     "number": "singular",
+     "genders": [
+      "masculine"
+     ],
+     "description": "Noun, Vocative, singular, masculine"
+    },
+    "legacyParse": "N-VSM｜Noun, Vocative, singular, masculine",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 9,
+    "text": "ἐὰν",
+    "prefix": "",
+    "suffix": "",
+    "formId": 640,
+    "lemma": {
+     "id": 373,
+     "text": "ἐάν",
+     "strong": "G1437",
+     "gloss": "if"
+    },
+    "gloss": "if",
+    "parsing": {
+     "code": "PRT",
+     "partOfSpeech": "particle",
+     "subtype": null,
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Particle"
+    },
+    "legacyParse": "PRT｜Particle",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 10,
+    "text": "θέλῃς",
+    "prefix": "",
+    "suffix": ",",
+    "formId": 1367,
+    "lemma": {
+     "id": 87,
+     "text": "θέλω",
+     "strong": "G2309",
+     "gloss": "to will/desire"
+    },
+    "gloss": "to will/desire",
+    "parsing": {
+     "code": "V-PAS-2S",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "present",
+     "isSecondForm": false,
+     "voice": "active",
+     "isDeponent": false,
+     "mood": "subjunctive",
+     "person": 2,
+     "cases": null,
+     "number": "singular",
+     "genders": null,
+     "description": "Verb, present, active, subjunctive, second, singular"
+    },
+    "legacyParse": "V-PAS-2S｜Verb, present, active, subjunctive, second, singular",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 11,
+    "text": "δύνασαί",
+    "prefix": "",
+    "suffix": "",
+    "formId": 1368,
+    "lemma": {
+     "id": 292,
+     "text": "δύναμαι",
+     "strong": "G1410",
+     "gloss": "be able"
+    },
+    "gloss": "be able",
+    "parsing": {
+     "code": "V-PNI-2S",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "present",
+     "isSecondForm": false,
+     "voice": "middle-passive",
+     "isDeponent": true,
+     "mood": "indicative",
+     "person": 2,
+     "cases": null,
+     "number": "singular",
+     "genders": null,
+     "description": "Verb, present, Middle or Passive deponent, indicative, second, singular"
+    },
+    "legacyParse": "V-PNI-2S｜Verb, present, Middle or Passive deponent, indicative, second, singular",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 12,
+    "text": "με",
+    "prefix": "",
+    "suffix": "",
+    "formId": 546,
+    "lemma": {
+     "id": 323,
+     "text": "με",
+     "strong": "G1473",
+     "gloss": "I/we"
+    },
+    "gloss": "I/we",
+    "parsing": {
+     "code": "P-1AS",
+     "partOfSpeech": "pronoun",
+     "subtype": "personal",
+     "tense": null,
+     "isSecondForm": false,
+     "voice": null,
+     "isDeponent": false,
+     "mood": null,
+     "person": 1,
+     "cases": [
+      "accusative"
+     ],
+     "number": "singular",
+     "genders": null,
+     "description": "Personal pronoun, first, accusative, singular"
+    },
+    "legacyParse": "P-1AS｜Personal pronoun, first, accusative, singular",
+    "acceptedParsing": null,
+    "quizGloss": null
+   },
+   {
+    "position": 13,
+    "text": "καθαρίσαι",
+    "prefix": "",
+    "suffix": ".”",
+    "formId": 1369,
+    "lemma": {
+     "id": 731,
+     "text": "καθαρίζω",
+     "strong": "G2511",
+     "gloss": "to clean"
+    },
+    "gloss": "to clean",
+    "parsing": {
+     "code": "V-AAN",
+     "partOfSpeech": "verb",
+     "subtype": null,
+     "tense": "aorist",
+     "isSecondForm": false,
+     "voice": "active",
+     "isDeponent": false,
+     "mood": "infinitive",
+     "person": null,
+     "cases": null,
+     "number": null,
+     "genders": null,
+     "description": "Verb, aorist, active, Infinitive"
+    },
+    "legacyParse": "V-AAN｜Verb, aorist, active, Infinitive",
+    "acceptedParsing": null,
+    "quizGloss": null
+   }
+  ]
+ }
+}

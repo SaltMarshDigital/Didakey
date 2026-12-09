@@ -23,7 +23,7 @@ Some combinations are invalid or have no matching lexicon entries. The page vali
 
 Guest verb options and the auto-advance preference are saved in browser local storage through [`src/guestProgress.js`](../../src/guestProgress.js). The page also saves `/verb` as the guest resume location. These preferences are local to the browser and are not currently account-synced.
 
-Parsing Practice reuses `VerbGrid.jsx` to practice a verb selected within a verse. Check the `verbMode` prop and the callers in `Verse.jsx` before changing shared answer or scoring behavior.
+Parsing Practice reuses `VerbGrid.jsx` to practice a verb selected within a verse. Check the `verbMode` prop and the callers in `Verse.jsx` before changing shared answer or scoring behavior. `Verb.jsx` passes the bundled lexicon to `VerbGrid` as `verbSource` (Parsing Practice passes none, so its route does not load the lexicon), and the grid's answer checks live in [`src/ParsingPractice/gradeAnswers.js`](../../src/ParsingPractice/gradeAnswers.js). A vocative participle's case is answered by clicking the vocative marker.
 
 ## Related guides
 
